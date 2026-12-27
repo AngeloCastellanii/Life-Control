@@ -1,4 +1,5 @@
 import { FINANCE_TYPE } from '../FinanceService/FinanceService.js';
+import { addDays, addMonths, toISO, todayISO } from '../../AppComponents/sections/plannerDates.js';
 
 const STORE = 'shopping';
 
@@ -16,29 +17,19 @@ const FREQUENCY_ORDER = {
    yearly: 3
 };
 
-export function todayISO() {
-   return new Date().toISOString().slice(0, 10);
-}
+export { todayISO };
 
 export function addPeriod(dateStr, frequency) {
-   const d = new Date(`${dateStr}T12:00:00`);
    switch (frequency) {
       case SHOPPING_FREQUENCY.DAILY:
-         d.setDate(d.getDate() + 1);
-         break;
-      case SHOPPING_FREQUENCY.WEEKLY:
-         d.setDate(d.getDate() + 7);
-         break;
+         return addDays(dateStr, 1);
       case SHOPPING_FREQUENCY.MONTHLY:
-         d.setMonth(d.getMonth() + 1);
-         break;
+         return addMonths(dateStr, 1);
       case SHOPPING_FREQUENCY.YEARLY:
-         d.setFullYear(d.getFullYear() + 1);
-         break;
+         return addMonths(dateStr, 12);
       default:
-         d.setDate(d.getDate() + 7);
+         return addDays(dateStr, 7);
    }
-   return d.toISOString().slice(0, 10);
 }
 
 function daysBetween(fromISO, toISO) {
@@ -276,7 +267,7 @@ export default class ShoppingService {
     * Reponer = marcar como comprado (checked), que reinicia nextDueAt.
     */
    getDailyReminderItems(reference = new Date()) {
-      const today = reference.toISOString().slice(0, 10);
+      const today = toISO(reference);
       return this.getDueItems().filter((item) => {
          const status = getDueStatus(item);
          if (status.state === 'done') {

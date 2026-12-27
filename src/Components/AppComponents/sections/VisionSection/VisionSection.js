@@ -1,4 +1,5 @@
 import { paintIconButton } from '../iconButtons.js';
+import { todayISO } from '../plannerDates.js';
 
 function formatTarget(iso) {
    if (!iso) {
@@ -35,10 +36,6 @@ function daysUntilLabel(iso, achieved) {
       return 'Hace 1 día';
    }
    return `Hace ${Math.abs(days)} días`;
-}
-
-function todayISO() {
-   return new Date().toISOString().slice(0, 10);
 }
 
 function getImages(item) {

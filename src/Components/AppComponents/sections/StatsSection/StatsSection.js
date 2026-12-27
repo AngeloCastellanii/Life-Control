@@ -1,4 +1,4 @@
-import { startOfWeek, todayISO } from '../plannerDates.js';
+import { startOfWeek, toISO, todayISO } from '../plannerDates.js';
 
 function money(value) {
    return `$${(Number(value) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -9,7 +9,7 @@ function monthPrefix(iso = todayISO()) {
 }
 
 function financeMonth(item) {
-   const ref = item.settledAt || item.dueDate || (item.createdAt ? item.createdAt.slice(0, 10) : null);
+   const ref = item.settledAt || item.dueDate || (item.createdAt ? toISO(new Date(item.createdAt)) : null);
    return ref ? ref.slice(0, 7) : null;
 }
 

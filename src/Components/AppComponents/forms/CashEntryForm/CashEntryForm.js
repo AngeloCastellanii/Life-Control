@@ -5,10 +5,7 @@ import {
    hideFormError,
    showFormError
 } from '../formHelpers.js';
-
-function todayISO() {
-   return new Date().toISOString().slice(0, 10);
-}
+import { todayISO } from '../../sections/plannerDates.js';
 
 export default class CashEntryForm extends HTMLElement {
    static props = {

@@ -1,6 +1,4 @@
-function todayISO() {
-   return new Date().toISOString().slice(0, 10);
-}
+import { todayISO } from './plannerDates.js';
 
 function daysBetween(fromISO, toISO) {
    const a = new Date(`${fromISO}T12:00:00`);

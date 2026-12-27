@@ -1,3 +1,5 @@
+import { addDays, todayISO } from '../../AppComponents/sections/plannerDates.js';
+
 const STORE = 'finances';
 const META_STORE = 'meta';
 const WALLET_ID = 'wallet';
@@ -113,7 +115,7 @@ export default class FinanceService {
    }
 
    getDueOnDate(isoDate) {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = todayISO();
       return this.getAll().filter((item) => {
          if (item.settled || !item.dueDate) {
             return false;
@@ -126,10 +128,8 @@ export default class FinanceService {
    }
 
    getUpcoming({ withinDays = 7, fromDate = null } = {}) {
-      const from = fromDate ?? new Date().toISOString().slice(0, 10);
-      const end = new Date(`${from}T12:00:00`);
-      end.setDate(end.getDate() + withinDays);
-      const endISO = end.toISOString().slice(0, 10);
+      const from = fromDate ?? todayISO();
+      const endISO = addDays(from, withinDays);
 
       return this.getAll()
          .filter((item) => !item.settled && item.dueDate && item.dueDate >= from && item.dueDate <= endISO)
@@ -173,7 +173,7 @@ export default class FinanceService {
    async recordCash({ description, amount, type, date, accountId, note = null }) {
       const trimmed = description?.trim();
       const value = Number(amount);
-      const when = date || new Date().toISOString().slice(0, 10);
+      const when = date || todayISO();
       const resolvedAccount = this.resolveAccountId(accountId);
       if (!trimmed || !Number.isFinite(value) || value <= 0 || !resolvedAccount) {
          return null;
@@ -276,7 +276,7 @@ export default class FinanceService {
          ...existing,
          accountId,
          settled: willBeSettled,
-         settledAt: willBeSettled ? new Date().toISOString().slice(0, 10) : null
+         settledAt: willBeSettled ? todayISO() : null
       };
       await this.storage.put(STORE, updated);
       await this.adjustAccount(accountId, this.walletDeltaFor(existing, willBeSettled));

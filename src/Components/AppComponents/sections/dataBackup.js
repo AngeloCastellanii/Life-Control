@@ -1,3 +1,5 @@
+import { todayISO } from './plannerDates.js';
+
 const BACKUP_VERSION = 1;
 const STORE_NAMES = ['domains', 'tasks', 'timeBlocks', 'finances', 'shopping', 'notes', 'habits', 'vision', 'paymentMethods', 'meta'];
 
@@ -31,7 +33,7 @@ export async function exportAppData(storage) {
 }
 
 export async function downloadJsonBackup(data) {
-   const date = new Date().toISOString().slice(0, 10);
+   const date = todayISO();
    const filename = `life-control-backup-${date}.json`;
    const json = JSON.stringify(data, null, 2);
    const blob = new Blob([json], { type: 'application/json' });

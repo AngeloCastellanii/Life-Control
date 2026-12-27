@@ -1,4 +1,4 @@
-import { todayISO } from '../../AppComponents/sections/plannerDates.js';
+import { addDays, addMonths, toISO, todayISO } from '../../AppComponents/sections/plannerDates.js';
 
 const STORE = 'tasks';
 
@@ -35,17 +35,16 @@ export function normalizeSteps(steps) {
 }
 
 function addPeriodISO(iso, recurrence) {
-   const d = new Date(`${iso}T12:00:00`);
    if (recurrence === TASK_RECURRENCE.DAILY) {
-      d.setDate(d.getDate() + 1);
-   } else if (recurrence === TASK_RECURRENCE.WEEKLY) {
-      d.setDate(d.getDate() + 7);
-   } else if (recurrence === TASK_RECURRENCE.MONTHLY) {
-      d.setMonth(d.getMonth() + 1);
-   } else {
-      return iso;
+      return addDays(iso, 1);
    }
-   return d.toISOString().slice(0, 10);
+   if (recurrence === TASK_RECURRENCE.WEEKLY) {
+      return addDays(iso, 7);
+   }
+   if (recurrence === TASK_RECURRENCE.MONTHLY) {
+      return addMonths(iso, 1);
+   }
+   return iso;
 }
 
 export default class TaskService {
@@ -273,7 +272,7 @@ export default class TaskService {
 
    /** Tareas pendientes vencidas que aún no recibieron aviso hoy. */
    getDueReminders(reference = new Date()) {
-      const today = reference.toISOString().slice(0, 10);
+      const today = toISO(reference);
       return this.getAll().filter((task) => {
          if (task.completed) {
             return false;

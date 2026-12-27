@@ -8,6 +8,7 @@
     "build:vercel": "pnpm run build && node scripts/prepare-vercel.mjs",
     "icons:generate": "node scripts/generate-icons.mjs",
     "start": "node server/index.js",
+    "test": "node --test tests/dates.test.js api/tests/public-env-resolver.test.js",
     "component:create": "node ./node_modules/slicejs-cli/client.js component create",
     "component:list": "node ./node_modules/slicejs-cli/client.js component list",
     "component:delete": "node ./node_modules/slicejs-cli/client.js component delete",

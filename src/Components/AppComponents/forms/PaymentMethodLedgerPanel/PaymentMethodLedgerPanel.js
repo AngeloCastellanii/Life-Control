@@ -1,4 +1,5 @@
 import { FINANCE_TYPE } from '../../sections/lifeControlConstants.js';
+import { toISO } from '../../sections/plannerDates.js';
 
 export default class PaymentMethodLedgerPanel extends HTMLElement {
    static props = {
@@ -278,7 +279,7 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
             bits.push(name);
          }
          bits.push(settled ? (isPay ? 'Pagado' : 'Cobrado') : 'Pendiente');
-         bits.push(this.formatDate(item.settledAt || item.dueDate || item.createdAt));
+         bits.push(this.formatDate(item.settledAt || item.dueDate || (item.createdAt && toISO(new Date(item.createdAt)))));
          meta.textContent = bits.join(' · ');
 
          body.append(title, meta);

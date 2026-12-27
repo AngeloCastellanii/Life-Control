@@ -1,24 +1,19 @@
 # Life Control
 
-Organizador personal web: tareas, planificador por bloques, finanzas, compras y dominios. Construido con **Slice.js** como proyecto del Proyecto 1 (paradigma de componentes).
+Organizador personal en PWA: tareas, tiempo, dinero, compras, notas, hábitos y metas. No tiene backend de datos: todo se guarda en el dispositivo (IndexedDB). Construido con **Slice.js** (Web Components), Tailwind CSS v4 y pnpm.
 
-**Demo:** *(actualizar tras desplegar en Vercel)*
+**Demo:** *(actualizar con la URL de Vercel)*
 
 ---
 
 ## Requisitos
 
-- **Node.js** ≥ 20
-- **pnpm** ≥ 9 (`corepack enable` si hace falta)
+- **Node.js** 22.x
+- **pnpm** 11 (`corepack enable` si hace falta)
 
-**Slice.js no se instala aparte.** Al clonar el repo, `pnpm install` descarga:
+Slice.js no se instala aparte: `pnpm install` descarga el framework y su CLI.
 
-- `slicejs-web-framework` — framework servido en `/Slice/Slice.js` por el servidor Express
-- `slicejs-cli` — CLI usada por los scripts `dev` y `build`
-
----
-
-## Clonar y ejecutar (desde cero)
+## Ejecutar
 
 ```powershell
 git clone https://github.com/AngeloCastellanii/Life-Control.git
@@ -27,171 +22,137 @@ pnpm install
 pnpm dev
 ```
 
-1. **`pnpm install`** — instala Slice, Express, Tailwind y el resto de dependencias en `node_modules/`.
-2. **`pnpm dev`** — compila CSS y levanta el servidor de desarrollo de Slice (`slicejs-cli dev` + `server/index.js`). La consola muestra la URL (por defecto `http://localhost:3001`).
+La app queda en `http://localhost:3001`.
 
-No hace falta `npm i -g slice` ni `slice init`: el proyecto ya está inicializado.
+`pnpm dev` y `pnpm run build` regeneran dos archivos versionados: `src/App/styleVersion.js` y `src/Styles/tailwind.css`.
 
-### Producción local
-
-```powershell
-pnpm run build
-pnpm start
-```
-
-`pnpm run build` genera la carpeta `dist/` con Slice CLI. `pnpm start` ejecuta `server/index.js`, que sirve `dist/` cuando `NODE_ENV=production`.
-
----
-
-## Despliegue (Vercel)
-
-La app se despliega como **sitio estático** en Vercel (CDN global, sin cold start). El build genera `dist/` y copia `Slice.js` al bundle.
-
-| Campo | Valor |
-|--------|--------|
-| Framework Preset | Other |
-| Build Command | `pnpm run build:vercel` |
-| Output Directory | `dist` |
-| Install Command | `pnpm install` |
-
-`vercel.json` ya incluye rewrites para rutas SPA (`/planner`, `/finances`, etc.) y el endpoint `/slice-env.json`.
-
-### Despliegue local con servidor Node (opcional)
-
-```powershell
-pnpm run build
-pnpm start
-```
-
-`pnpm start` ejecuta `server/index.js` (Express), útil para probar producción en local sin Vercel CLI.
-
-### Migrar desde Render
-
-1. Conecta el repositorio en [vercel.com](https://vercel.com) (importar desde GitHub).
-2. Vercel detectará `vercel.json` automáticamente.
-3. Despliega; la URL será algo como `life-control.vercel.app`.
-4. Opcional: configura dominio personalizado en el panel de Vercel.
-5. Puedes desactivar el servicio en Render cuando confirmes que Vercel funciona.
-
----
-
-## Vistas y rutas
-
-| Ruta | Vista |
-|------|--------|
-| `/` | Dashboard — resumen del día |
-| `/planner` | Planificador — día, semana, mes |
-| `/finances` | Finanzas — pagos y cobros |
-| `/shopping` | Compras — listas por frecuencia |
-| `/domains` | Dominios — etiquetas con color |
-| `/settings` | Perfil — nombre, tema, caché |
-
----
-
-## Entidades (IndexedDB: `life-control`)
-
-| Entidad | Atributos principales | Relación |
-|---------|----------------------|----------|
-| **Dominio** | `id`, `name`, `color` | Referenciado por tareas (`domainId`) |
-| **Tarea** | `title`, `urgency`, `minutes`, `startDate`, `dueDate`, `blockId`, `completed` | → dominio, → bloque de tiempo |
-| **Bloque de tiempo** | `label`, `start`, `end`, `rule`, `taskIds` | Contiene tareas asignadas |
-| **Finanza** | `description`, `amount`, `type`, `dueDate`, `settled` | — |
-| **Compra** | `name`, `frequency`, `lastDoneAt`, `nextDueAt` | — |
-| **Perfil** | `displayName` (store `meta`) | — |
-
----
-
-## API externa (R09)
-
-| Campo | Valor |
-|--------|--------|
-| Servicio | `ExchangeRateService` |
-| URL | `https://open.er-api.com/v6/latest/USD` |
-| Uso | Tasa USD → VES (o EUR) en el Dashboard |
-| Estados | `loading`, `success`, `error` con feedback visual |
-
-Documentación de la API: https://www.exchangerate-api.com/docs/free
-
----
-
-## Sistema de diseño (R05)
-
-### Tipografía
-
-- **Plus Jakarta Sans** (Google Fonts) — legible en móvil y escritorio.
-
-### Temas
-
-| Tema | Descripción |
-|------|-------------|
-| **Light** | Modo claro por defecto del framework, adaptado |
-| **Dark** | Modo oscuro — cumple R04 |
-| **Slice** | Tema propio: fondo verde menta `#d4dfd8`, acento `#3f7359`, superficies grises `#f0f1ef` / `#e4e5e3`, texto oscuro `#171717` |
-| **Obsidian** | Tema propio oscuro con acentos metálicos |
-
-La preferencia se guarda en `localStorage` (`sliceTheme`). Selector en **Perfil**.
-
-### Componentes visuales
-
-- Clases utilitarias **`.lc-*`** (`lc-card`, `lc-input`, `lc-view-hero`, etc.) en `src/Styles/lifeControl.components.css`.
-- **Tailwind CSS v4** para layout y utilidades.
-- Bordes redondeados (`--lc-radius-lg`, `--lc-radius-xl`) y sombras suaves alineadas al acento verde.
-
----
-
-## Arquitectura (R10)
-
-```
-src/Components/
-├── AppComponents/
-│   ├── sections/     # DashboardSection, PlannerSection, …
-│   ├── forms/        # TaskForm, FinanceForm, …
-│   ├── atoms/        # TaskCard, Fab, TimeBlock, …
-│   └── shell/        # AppShell, Sidebar, ModalShell
-├── Service/          # TaskService, FinanceService, ExchangeRateService, …
-└── Visual/           # MultiRoute, Route, Button, …
-```
-
-- **Estado global:** contexto `lifeControl` (Slice ContextManager).
-- **Eventos:** apertura/cierre de modales vía `ui:modal:open` / `ui:modal:close`.
-- **Servicios:** lógica de persistencia y API separada de las vistas.
-
----
-
-## PWA
-
-La app puede instalarse en el móvil (manifest + iconos en `src/images/`). Si tras un deploy no se ven cambios:
-
-1. Ir a **Perfil** → **Limpiar caché y recargar**, o  
-2. Eliminar el acceso directo y volver a **Añadir a pantalla de inicio**.
-
-Regenerar PNG desde el SVG del icono:
-
-```powershell
-pnpm run icons:generate
-```
-
----
-
-## Scripts útiles
+## Scripts
 
 | Comando | Descripción |
 |---------|-------------|
-| `pnpm dev` | Desarrollo (Tailwind + Slice dev server) |
-| `pnpm run build` | Build de producción → `dist/` |
-| `pnpm start` | Servidor Node en modo producción |
-| `pnpm run icons:generate` | Genera iconos PWA desde `src/images/icon.svg` |
+| `pnpm dev` | Compila CSS y levanta el servidor de desarrollo |
+| `pnpm test` | Pruebas de fechas y de variables de entorno |
+| `pnpm run build` | Build de producción en `dist/` |
+| `pnpm start` | Servidor Express (usa `dist/` si `NODE_ENV=production`) |
+| `pnpm run build:vercel` | Build más salida para Vercel |
+| `pnpm run icons:generate` | Iconos PWA desde `src/images/icon.svg` |
 
 ---
 
-## Documentación del proyecto
+## Navegación
 
-- **Progress.md** — avance detallado, cumplimiento R01–R10 e incidencias resueltas.
-- **PROPUESTA.md** — propuesta inicial del proyecto (si aplica en el repositorio del curso).
+La barra tiene cuatro vistas: **Dashboard, Planificador, Finanzas y Perfil**. Compras, Notas, Hábitos y Vision Board se abren desde las tarjetas del Dashboard.
+
+- **Buscar:** vistas y contenido (tareas, movimientos, compras, notas, hábitos, metas y dominios).
+- **Botón +:** crea el elemento de la vista actual.
+- **Enfoque:** botón flotante que muestra el bloque actual con sus tareas y cuenta regresiva. En Hábitos muestra los de hoy.
+- **Avisos:** botón flotante con los recordatorios entregados.
+- En móvil se cambia de vista deslizando. Doble toque en el logo mueve la barra arriba o abajo.
+
+## Secciones
+
+| Ruta | Sección | Qué hace |
+|------|---------|----------|
+| `/` | Dashboard | Saludo, capacidad del día, tipo de cambio con calculadora, tareas con filtros, pagos y compras pendientes, Vision Board y estadísticas con presupuesto por dominio |
+| `/planner` | Planificador | Día, semana y mes. Bloques de tiempo, tareas sin bloque, pagos y compras del día |
+| `/finances` | Finanzas | Métodos de pago, fondo total, registrar y descontar dinero, por pagar, por cobrar, hechos y movimientos por método |
+| `/shopping` | Compras | Listas diaria, semanal, mensual y anual, con precio y reposo |
+| `/notes` | Notas | Texto o lista, fijar, archivar, agregar al final y recordatorio |
+| `/habits` | Hábitos | Frecuencia, meta semanal, racha, récord, saltar, pausar y calendario |
+| `/vision` | Vision Board | Metas con hasta 4 fotos, fecha objetivo y estado de lograda |
+| `/settings` | Perfil | Nombre, tema, moneda, avisos, dominios, respaldo, limpiar caché y guía |
+| `/stats` | Estadísticas | Abre el Dashboard en el bloque de estadísticas |
+| `/focus` | Modo enfoque | Abre el panel de enfoque sobre el Dashboard |
+
+## Funciones
+
+- **Tareas:** urgencia, dominio, duración, fecha de inicio y tope, repetición diaria, semanal o mensual, franja horaria y pasos.
+- **Finanzas:** al marcar un movimiento como hecho se actualiza el saldo del método. Un método puede ser el fondo para repartir.
+- **Compras:** al marcar un artículo con precio se registra el egreso.
+- **Notas:** pegar texto con viñetas lo convierte en lista.
+- **Respaldo:** exporta e importa todos los datos en JSON. Importar reemplaza lo que haya en el dispositivo.
+- **Avisos:** tareas vencidas, compras, hábitos con hora y notas con recordatorio.
+- **Sin internet:** la app abre desde la caché y muestra la última tasa conocida.
+
+## Temas
+
+Se eligen en Perfil o en la guía inicial. La preferencia se guarda en `localStorage` (`sliceTheme`).
+
+| Tema | Nombre en la guía | Fondo | Acento |
+|------|-------------------|-------|--------|
+| `Light` (por defecto) | Claro | `#eef6ff` | `#2563eb` |
+| `Dark` | Oscuro | `#09090b` | `#3b82f6` |
+| `Pink` | Rosa | `#fff1f5` | `#db2777` |
+| `Purple` | Morado | `#f5f3ff` | `#7c3aed` |
+| `Wine` | Wine | `#ffffff` | `#6e1224` |
+| `Slice` | Verde | verde menta | `#3f7359` |
+| `Obsidian` | Obsidiana | `#121416` | `#536878` |
+
+El antiguo tema `DarkRed` pasa solo a `Wine`.
+
+---
+
+## Datos
+
+Base IndexedDB `life-control` (versión 6).
+
+| Store | Contenido |
+|-------|-----------|
+| `domains` | Etiquetas con color y presupuesto mensual |
+| `tasks` | Tareas, con `domainId` y `blockId` |
+| `timeBlocks` | Bloques con horario y regla (flexible o fijo) |
+| `finances` | Pagos y cobros, con `accountId` y `domainId` |
+| `paymentMethods` | Métodos de pago y saldo |
+| `shopping` | Artículos con frecuencia y próxima fecha |
+| `notes` | Notas y listas |
+| `habits` | Hábitos y días hechos o saltados |
+| `vision` | Metas e imágenes |
+| `meta` | Perfil y saldo total |
+
+Las preferencias de interfaz van en `localStorage` con prefijo `lc_`.
+
+Las fechas de calendario son texto `AAAA-MM-DD` en hora local. Usa `todayISO`, `toISO`, `addDays` y `addMonths` de `plannerDates.js`. No uses `toISOString()` para una fecha de calendario: devuelve UTC.
+
+## Tipo de cambio
+
+`ExchangeRateService` consulta `https://open.er-api.com/v6/latest/USD`. La moneda (VES, EUR o USD) se elige en Perfil. Documentación: https://www.exchangerate-api.com/docs/free
+
+## Arquitectura
+
+```
+src/
+├── App/            # index.html y arranque
+├── Components/
+│   ├── AppComponents/
+│   │   ├── sections/   # vistas y utilidades de dominio
+│   │   ├── forms/      # formularios y paneles del modal
+│   │   ├── atoms/      # TaskCard, TimeBlock, FocusOverlay…
+│   │   └── shell/      # Sidebar, ModalShell
+│   ├── Service/        # datos, recordatorios y tipo de cambio
+│   ├── Utils/          # duraciones y franjas horarias
+│   └── Visual/         # componentes base de Slice
+├── Themes/
+├── Styles/
+├── routes.js
+└── service-worker.js
+api/                # funciones de Vercel y middleware local
+server/             # Express: desarrollo y producción local
+scripts/            # build, Vercel e iconos
+tests/
+```
+
+- **Estado:** contexto `lifeControl`.
+- **Flujo:** la vista llama a un servicio, el servicio guarda en IndexedDB, actualiza el contexto y emite un evento.
+- **Modales:** eventos `ui:modal:open` y `ui:modal:close`.
+
+## Despliegue (Vercel)
+
+`vercel.json` define `pnpm run build:vercel` con salida en `dist`. El build elimina los bundles de Slice porque fallan en producción y la app carga módulos ES.
+
+Si tras un despliegue no ves cambios: **Perfil** → **Limpiar caché y recargar**.
 
 ---
 
 ## Autor
 
-Angelo Castellani — Proyecto 1, Life Control, programación basada en componentes (Slice.js).
-
+Angelo Castellani — Proyecto 1, programación basada en componentes (Slice.js). El avance y los fallos pendientes están en [Progress.md](Progress.md).
