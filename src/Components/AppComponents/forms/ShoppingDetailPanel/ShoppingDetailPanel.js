@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../../sections/undo.js';
 import { formatShortDate, getDueStatus } from '../../sections/shoppingDue.js';
 import { closeModal } from '../formHelpers.js';
 import { shoppingItemById } from '../../sections/shoppingLookup.js';
@@ -106,7 +107,7 @@ export default class ShoppingDetailPanel extends HTMLElement {
       if (!window.confirm(`¿Eliminar "${item.name}"?`)) {
          return;
       }
-      await this.shoppingService.remove(item.id);
+      await removeWithUndo('Artículo eliminado', () => this.shoppingService.remove(item.id));
       closeModal();
    }
 }

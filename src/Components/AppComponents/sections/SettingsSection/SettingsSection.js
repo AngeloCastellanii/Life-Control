@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../undo.js';
 import { clearAppCacheAndReload } from '../clearAppCache.js';
 import {
    downloadJsonBackup,
@@ -287,7 +288,7 @@ export default class SettingsSection extends HTMLElement {
          deleteBtn.setAttribute('aria-label', 'Eliminar');
          paintIconButton(deleteBtn, 'delete');
          deleteBtn.addEventListener('click', async () => {
-            const ok = await domainService?.remove(domain.id);
+            const ok = await removeWithUndo('Dominio eliminado', () => domainService?.remove(domain.id));
             if (!ok) {
                window.alert('Debe existir al menos un dominio. Las tareas se reasignan al eliminar uno.');
             }

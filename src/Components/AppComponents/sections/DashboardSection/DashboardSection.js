@@ -6,7 +6,8 @@ import {
    getDashboardTaskFilter,
    setDashboardTaskFilter
 } from '../plannerPrefs.js';
-import { budgetRows, computeStats, fillBudgetList, money } from '../statsSummary.js';
+import { budgetRows, computeStats, fillBudgetList, money, weeklySummary } from '../statsSummary.js';
+import { isBackupDue, readBackupInfo, snoozeBackupReminder } from '../backupReminder.js';
 import { getDueStatus } from '../shoppingDue.js';
 
 export default class DashboardSection extends HTMLElement {
@@ -45,6 +46,7 @@ export default class DashboardSection extends HTMLElement {
       this.$remindersTotal = this.querySelector('[data-role="reminders-total"]');
       this.$budgetList = this.querySelector('[data-role="budget-list"]');
       this.$budgetEmpty = this.querySelector('[data-role="budget-empty"]');
+      this.$backupCard = this.querySelector('[data-role="backup-card"]');
       this._taskFilter = getDashboardTaskFilter();
       this._capacityRing = null;
       slice.controller.setComponentProps(this, props);
@@ -70,6 +72,14 @@ export default class DashboardSection extends HTMLElement {
          });
          this.$visionBoard.appendChild(this._visionBoard);
       }
+
+      this.querySelector('[data-role="backup-go"]').addEventListener('click', () => {
+         slice.router?.navigate?.('/settings');
+      });
+      this.querySelector('[data-role="backup-later"]').addEventListener('click', () => {
+         snoozeBackupReminder();
+         this.$backupCard.hidden = true;
+      });
 
       this.$rateRetry.addEventListener('click', (event) => {
          event.stopPropagation();
@@ -109,11 +119,40 @@ export default class DashboardSection extends HTMLElement {
             exchangeRate: state?.exchangeRate ?? {},
             finances: state?.finances ?? [],
             shopping: state?.shopping ?? [],
-            notes: state?.notes ?? []
+            notes: state?.notes ?? [],
+            habits: state?.habits ?? []
          })
       );
 
       this.refreshFromState();
+   }
+
+   renderWeek() {
+      const state = slice.context.getState('lifeControl') ?? {};
+      const week = weeklySummary(state);
+      this.querySelector('[data-role="week-tasks"]').textContent = week.tasksDone;
+      this.querySelector('[data-role="week-spent"]').textContent = money(week.spent);
+      this.querySelector('[data-role="week-received"]').textContent = money(week.received);
+
+      const list = this.querySelector('[data-role="week-habits"]');
+      list.replaceChildren(
+         ...week.habits.map((habit) => {
+            const item = document.createElement('li');
+            const name = document.createElement('span');
+            name.textContent = habit.name;
+            const detail = document.createElement('span');
+            const days = habit.done === 1 ? '1 día' : `${habit.done} días`;
+            detail.textContent = `${days} · racha ${habit.streak}`;
+            item.append(name, detail);
+            return item;
+         })
+      );
+   }
+
+   renderBackupReminder() {
+      const state = slice.context.getState('lifeControl') ?? {};
+      const hasData = ['tasks', 'finances', 'shopping', 'notes', 'habits', 'vision'].some((key) => state[key]?.length);
+      this.$backupCard.hidden = !(isBackupDue(readBackupInfo()) && hasData);
    }
 
    async update() {
@@ -172,6 +211,8 @@ export default class DashboardSection extends HTMLElement {
       this.renderRate(exchangeRate);
       this.renderMoneyDue(finances, shopping);
       this.renderStats({ tasks, finances, domains, notes });
+      this.renderWeek();
+      this.renderBackupReminder();
       this.renderTaskView(pending, domains ?? [], tasks);
    }
 

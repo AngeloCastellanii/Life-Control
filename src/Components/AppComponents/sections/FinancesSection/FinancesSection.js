@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../undo.js';
 import { FINANCE_TYPE } from '../lifeControlConstants.js';
 
 export default class FinancesSection extends HTMLElement {
@@ -301,7 +302,7 @@ export default class FinancesSection extends HTMLElement {
       deleteBtn.setAttribute('aria-label', 'Eliminar');
       deleteBtn.addEventListener('click', (event) => {
          event.stopPropagation();
-         this.financeService?.remove?.(item.id);
+         removeWithUndo('Movimiento eliminado', () => this.financeService?.remove?.(item.id));
       });
       row.appendChild(deleteBtn);
 

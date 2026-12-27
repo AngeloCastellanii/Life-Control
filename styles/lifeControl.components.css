@@ -4425,3 +4425,108 @@
     }
   }
 }
+
+@layer components {
+  /* Aviso con opción de deshacer */
+  .lc-undo {
+    /* A la izquierda, para no tapar el botón + ni el de enfoque. */
+    @apply fixed bottom-6 left-4 flex items-center gap-3 rounded-full px-4 py-2 text-sm;
+    z-index: 600;
+    max-width: calc(100vw - 6.5rem);
+    background: #1f2937;
+    color: #fff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.3);
+  }
+
+  body:has(.app-shell--nav-bottom) .lc-undo {
+    bottom: 5.5rem;
+  }
+
+  .lc-undo__button {
+    @apply cursor-pointer border-0 bg-transparent p-1 text-sm font-bold underline;
+    color: #93c5fd;
+  }
+
+  /* Nombre de cada foto */
+  .vision-section__caption {
+    @apply pointer-events-none absolute bottom-1.5 left-1.5 z-10 truncate rounded-full px-2 py-0.5 text-xs font-semibold;
+    max-width: calc(100% - 3.5rem);
+    background: rgb(0 0 0 / 0.6);
+    color: #fff;
+  }
+
+  .vision-form__thumbs .vision-form__thumb {
+    @apply h-auto w-28 overflow-visible border-0;
+  }
+
+  .vision-form__frame {
+    @apply relative h-28 w-28 overflow-hidden rounded-xl;
+    border: 1px solid var(--tertiary-background-color);
+  }
+
+  .vision-form__caption {
+    @apply mt-1 w-full px-2 py-1 text-xs;
+  }
+
+  /* Dashboard: respaldo y resumen semanal */
+  .dashboard-section__backup {
+    @apply mb-4 flex flex-col gap-2 p-4 text-sm;
+  }
+
+  .dashboard-section__backup[hidden] {
+    display: none;
+  }
+
+  .dashboard-section__backup p {
+    @apply m-0;
+  }
+
+  .dashboard-section__backup-actions {
+    @apply flex gap-2;
+  }
+
+  .dashboard-section__week {
+    @apply my-4 flex flex-col gap-3 p-4;
+  }
+
+  .dashboard-section__week-grid {
+    @apply m-0 grid grid-cols-3 gap-2 text-center;
+  }
+
+  .dashboard-section__week-grid dt {
+    @apply text-xs;
+    color: var(--font-secondary-color);
+  }
+
+  .dashboard-section__week-grid dd {
+    @apply m-0 text-lg font-bold;
+  }
+
+  .dashboard-section__week-habits {
+    @apply m-0 flex list-none flex-col gap-1 p-0 text-sm;
+  }
+
+  .dashboard-section__week-habits li {
+    @apply flex justify-between gap-3;
+  }
+
+  /* Teléfonos estrechos: que los nombres de la barra quepan enteros */
+  @media (max-width: 480px) {
+    .sidebar .sidebar__item {
+      flex: 1 1 auto;
+    }
+
+    .sidebar .sidebar__link {
+      @apply px-1;
+      font-size: 0.6875rem;
+    }
+
+    .sidebar .sidebar__list {
+      @apply gap-0 px-0.5;
+    }
+
+    .sidebar .sidebar__brand {
+      @apply px-1.5;
+    }
+  }
+}

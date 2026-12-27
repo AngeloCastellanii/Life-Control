@@ -6,18 +6,11 @@ import {
    showFormError
 } from '../formHelpers.js';
 import { paintIconButton } from '../../sections/iconButtons.js';
+import { compressImage } from '../../sections/imageResize.js';
 
-const MAX_IMAGE_BYTES = 2.5 * 1024 * 1024;
+// Límite de entrada: antes de guardar, cada foto se reduce.
+const MAX_IMAGE_BYTES = 30 * 1024 * 1024;
 const MAX_IMAGES = 4;
-
-function readFileAsDataUrl(file) {
-   return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(file);
-   });
-}
 
 export default class VisionForm extends HTMLElement {
    static props = {
@@ -40,6 +33,7 @@ export default class VisionForm extends HTMLElement {
       this.$error = this.querySelector('[data-role="error"]');
       this._images = [];
       this._done = [];
+      this._captions = [];
       this._buttonsReady = false;
       slice.controller.setComponentProps(this, props);
    }
@@ -86,6 +80,7 @@ export default class VisionForm extends HTMLElement {
          this.$imageUrl.value = '';
          this._images = [];
          this._done = [];
+         this._captions = [];
          this.renderThumbs();
          hideFormError(this.$error);
       });
@@ -110,6 +105,7 @@ export default class VisionForm extends HTMLElement {
    removeAt(index) {
       this._images.splice(index, 1);
       this._done.splice(index, 1);
+      this._captions.splice(index, 1);
       this.renderThumbs();
    }
 
@@ -135,7 +131,22 @@ export default class VisionForm extends HTMLElement {
          paintIconButton(remove, 'delete');
          remove.addEventListener('click', () => this.removeAt(index));
 
-         li.append(img, remove);
+         const frame = document.createElement('div');
+         frame.className = 'vision-form__frame';
+         frame.append(img, remove);
+
+         const caption = document.createElement('input');
+         caption.type = 'text';
+         caption.className = 'lc-input vision-form__caption';
+         caption.maxLength = 40;
+         caption.placeholder = 'Nombre';
+         caption.setAttribute('aria-label', `Nombre de la foto ${index + 1}`);
+         caption.value = this._captions[index] ?? '';
+         caption.addEventListener('input', () => {
+            this._captions[index] = caption.value;
+         });
+
+         li.append(frame, caption);
          this.$thumbs.appendChild(li);
       });
    }
@@ -156,11 +167,11 @@ export default class VisionForm extends HTMLElement {
       hideFormError(this.$error);
       for (const file of files.slice(0, room)) {
          if (file.size > MAX_IMAGE_BYTES) {
-            showFormError(this.$error, `"${file.name}" supera 2.5 MB.`);
+            showFormError(this.$error, `"${file.name}" supera 30 MB.`);
             continue;
          }
          try {
-            const dataUrl = await readFileAsDataUrl(file);
+            const dataUrl = await compressImage(file);
             this._images.push(dataUrl);
          } catch {
             showFormError(this.$error, `No se pudo leer "${file.name}".`);
@@ -175,6 +186,7 @@ export default class VisionForm extends HTMLElement {
       this.$imageUrl.value = '';
       this._images = [];
       this._done = [];
+      this._captions = [];
       this.renderThumbs();
       if (this.visionId) {
          this.loadItem(this.visionId);
@@ -192,6 +204,7 @@ export default class VisionForm extends HTMLElement {
       this.$date.value = item.targetDate ?? '';
       this._images = [...(item.images?.length ? item.images : item.image ? [item.image] : [])];
       this._done = [...(item.imagesDone ?? [])];
+      this._captions = [...(item.captions ?? [])];
       this.renderThumbs();
    }
 
@@ -216,6 +229,7 @@ export default class VisionForm extends HTMLElement {
          description: this.$description.value.trim(),
          images: this._images,
          imagesDone: this._images.map((_, index) => Boolean(this._done[index])),
+         captions: this._images.map((_, index) => this._captions[index] ?? ''),
          targetDate: this.$date.value || null
       };
 

@@ -14,6 +14,14 @@
     </div>
   </header>
 
+  <div class="lc-card dashboard-section__backup" data-role="backup-card" hidden>
+    <p>Hace más de un mes que no guardas un respaldo. Tus datos solo están en este dispositivo.</p>
+    <div class="dashboard-section__backup-actions">
+      <button type="button" class="lc-btn-outline" data-role="backup-go">Respaldar</button>
+      <button type="button" class="lc-btn-ghost" data-role="backup-later">Más tarde</button>
+    </div>
+  </div>
+
   <div class="dashboard-section__launch" data-role="launch">
     <button type="button" class="lc-card dashboard-section__launch-card" data-route="/shopping">
       <span class="lc-view-card-icon lc-view-card-icon--primary" aria-hidden="true">
@@ -144,6 +152,16 @@
     </div>
     <div data-role="vision-board"></div>
   </section>
+
+  <div class="lc-card dashboard-section__week">
+    <h2 class="lc-view-card-label">Esta semana</h2>
+    <dl class="dashboard-section__week-grid">
+      <div><dt>Tareas hechas</dt><dd data-role="week-tasks">0</dd></div>
+      <div><dt>Gastado</dt><dd data-role="week-spent">$0.00</dd></div>
+      <div><dt>Recibido</dt><dd data-role="week-received">$0.00</dd></div>
+    </dl>
+    <ul class="dashboard-section__week-habits" data-role="week-habits"></ul>
+  </div>
 
   <details class="lc-card dashboard-section__stats" id="dashboard-stats" data-role="stats-card">
     <summary class="dashboard-section__stats-summary lc-collapse-summary">

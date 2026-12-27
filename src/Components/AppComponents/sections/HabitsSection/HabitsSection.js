@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../undo.js';
 import { parseISO, todayISO } from '../plannerDates.js';
 import {
    bestStreak,
@@ -262,7 +263,7 @@ export default class HabitsSection extends HTMLElement {
          paintIconButton(deleteBtn, 'delete');
          deleteBtn.addEventListener('click', () => {
             if (confirm('¿Eliminar este hábito? Se pierde el historial.')) {
-               this.habitsService.remove(habit.id);
+               removeWithUndo('Hábito eliminado', () => this.habitsService.remove(habit.id));
             }
          });
 

@@ -1,0 +1,270 @@
+/*
+ * Capa de diseño. Va sin @layer a propósito: debe ganar a las hojas de tema.
+ * Colores derivados de las variables del tema, así vale para los siete.
+ */
+
+@font-face {
+  font-family: Outfit;
+  src: url("/App/fonts/outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url("/App/fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ---------- Superficies tranquilas ---------- */
+
+:root:root {
+  --border-glow: color-mix(in srgb, var(--font-primary-color) 10%, transparent);
+  --lc-shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 4px 14px rgb(0 0 0 / 4%);
+  --box-shadow-secondary: none;
+  --surface-glass: var(--secondary-background-color);
+  --surface-blur: none;
+  --app-background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary-color) 9%, var(--primary-background-color)) 0,
+    var(--primary-background-color) 22rem
+  );
+}
+
+:root:root .sidebar__logo,
+:root:root .settings-section__save,
+:root:root .fab {
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+
+:root:root .sidebar__item--active .sidebar__link {
+  box-shadow: none;
+}
+
+:root:root .planner-section__view-btn--active,
+:root:root .planner-week__day--today,
+:root:root .planner-month__cell--today {
+  box-shadow: none;
+}
+
+/* ---------- Encabezado de vista: el título manda, sin ficha de icono ---------- */
+
+.lc-view-hero {
+  margin-bottom: 1.25rem;
+}
+
+.lc-view-hero__icon {
+  display: none;
+}
+
+.lc-view-hero__title {
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Cabeceras de tarjeta ---------- */
+
+.lc-view-card-head {
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lc-view-card-head .lc-view-card-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: none;
+  color: var(--font-secondary-color);
+}
+
+.lc-view-card-head .lc-view-card-label {
+  font-family: var(--font-display, Fraunces, Georgia, serif);
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+/* ---------- Acciones secundarias discretas ---------- */
+
+.lc-icon-btn:not(.lc-icon-btn--danger),
+.lc-icon-btn--danger {
+  background: transparent;
+  color: var(--font-secondary-color);
+}
+
+.lc-icon-btn:not(.lc-icon-btn--danger):hover {
+  background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+  color: var(--primary-color);
+}
+
+.lc-icon-btn--danger:hover {
+  background: color-mix(in srgb, var(--danger-color) 12%, transparent);
+  color: var(--danger-color);
+}
+
+.lc-icon-btn:focus-visible,
+.dashboard-section__launch-card:focus-visible,
+.dashboard-section__filter:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.lc-icon-btn:disabled {
+  visibility: hidden;
+}
+
+/* ---------- Dashboard ---------- */
+
+.dashboard-section__launch {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.dashboard-section__launch-card {
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.25rem;
+  text-align: center;
+}
+
+.dashboard-section__launch-card .lc-view-card-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  background: none;
+  color: var(--primary-color);
+}
+
+.dashboard-section__launch-name {
+  min-height: 0;
+  font-size: 0.75rem;
+  font-family: var(--font-family, Outfit, system-ui, sans-serif);
+  font-weight: 500;
+}
+
+.dashboard-section .lc-view-stat {
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 0.35rem;
+}
+
+.dashboard-section .lc-view-stat__label {
+  min-height: 0;
+}
+
+.dashboard-section .lc-view-stat__value {
+  font-family: var(--font-display, Fraunces, Georgia, serif);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-section .dashboard-section__rate-card .lc-view-stat__value {
+  font-size: clamp(1rem, 4.2vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.dashboard-section__capacity {
+  align-items: center;
+}
+
+.capacity-ring {
+  display: grid;
+  place-items: center;
+}
+
+.capacity-ring > * {
+  grid-area: 1 / 1;
+}
+
+.capacity-ring__value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-section__capacity .capacity-ring__svg {
+  width: 4rem;
+  height: 4rem;
+}
+
+.dashboard-section__tasks,
+.dashboard-section__money-grid,
+.dashboard-section__week {
+  margin-bottom: 0.75rem;
+}
+
+.dashboard-section__money-grid .lc-empty {
+  text-align: left;
+}
+
+.dashboard-section__filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dashboard-section__filter {
+  flex: 0 0 auto;
+}
+
+/* ---------- Botones flotantes en una sola fila ---------- */
+
+.lc-float-dock {
+  flex-direction: row;
+  align-items: center;
+}
+
+.lc-float-dock .lc-notice-toggle,
+.lc-float-dock .lc-focus-toggle {
+  box-shadow: 0 2px 10px rgb(0 0 0 / 14%);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.lc-float-dock .lc-notice-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 9.5rem;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.app-shell__content {
+  padding-bottom: 10rem;
+}
+
+.settings-section__grid + * {
+  margin-top: 0.75rem;
+}
+
+.settings-section__card-icon,
+.settings-section__guide-summary .lc-view-card-icon,
+.dashboard-section__stats-summary .lc-view-card-icon {
+  background: none;
+  color: var(--font-secondary-color);
+}
+
+.settings-section__card-label,
+.dashboard-section__week .lc-view-card-label,
+.dashboard-section__stats-summary .lc-view-card-label {
+  font-family: var(--font-display, Fraunces, Georgia, serif);
+  font-size: 1.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell__content {
+    transition: none;
+  }
+}
+
+/* Obsidian tiene un primario apagado: el texto activo usa el color de texto. */
+.dashboard-section__filter.dashboard-section__filter--active,
+.dashboard-section__filter[aria-selected="true"] {
+  color: var(--font-primary-color);
+}
+
+/* Los botones flotantes no deben quedar encima de un modal abierto. */
+body:has(.modal-shell:not([hidden])) .lc-float-dock {
+  visibility: hidden;
+}

@@ -1,7 +1,8 @@
+import { markBackupDone } from './backupReminder.js';
 import { todayISO } from './plannerDates.js';
 
 const BACKUP_VERSION = 1;
-const STORE_NAMES = ['domains', 'tasks', 'timeBlocks', 'finances', 'shopping', 'notes', 'habits', 'vision', 'paymentMethods', 'meta'];
+export const STORE_NAMES = ['domains', 'tasks', 'timeBlocks', 'finances', 'shopping', 'notes', 'habits', 'vision', 'paymentMethods', 'meta'];
 
 function isBackupPayload(value) {
    if (!value || typeof value !== 'object' || !value.stores || typeof value.stores !== 'object') {
@@ -41,12 +42,20 @@ export async function downloadJsonBackup(data) {
 
    // iOS / PWA: el atributo download no funciona; Compartir → Archivos sí
    if (typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] })) {
-      await navigator.share({
-         files: [file],
-         title: 'Life Control — Respaldo',
-         text: 'Respaldo de tus datos de Life Control'
-      });
-      return 'shared';
+      try {
+         await navigator.share({
+            files: [file],
+            title: 'Life Control — Respaldo',
+            text: 'Respaldo de tus datos de Life Control'
+         });
+         markBackupDone();
+         return 'shared';
+      } catch (error) {
+         // Cancelar es decisión del usuario; cualquier otro fallo pasa a la descarga.
+         if (error?.name === 'AbortError') {
+            throw error;
+         }
+      }
    }
 
    const url = URL.createObjectURL(blob);
@@ -58,6 +67,7 @@ export async function downloadJsonBackup(data) {
    anchor.click();
    anchor.remove();
    setTimeout(() => URL.revokeObjectURL(url), 2000);
+   markBackupDone();
    return 'download';
 }
 

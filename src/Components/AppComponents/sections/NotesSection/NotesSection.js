@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../undo.js';
 import {
    notificationPermission,
    notificationsSupported,
@@ -438,7 +439,7 @@ export default class NotesSection extends HTMLElement {
          paintIconButton(deleteBtn, 'delete');
          deleteBtn.addEventListener('click', () => {
             if (confirm('¿Eliminar esta nota?')) {
-               this.notesService.remove(note.id);
+               removeWithUndo('Nota eliminada', () => this.notesService.remove(note.id));
             }
          });
 

@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../undo.js';
 import { FINANCE_TYPE } from '../lifeControlConstants.js';
 import { domainForTask } from '../domainLookup.js';
 import {
@@ -209,7 +210,7 @@ export default class PlannerSection extends HTMLElement {
 
    async deleteTask(taskId) {
       if (window.confirm('¿Eliminar esta tarea?')) {
-         await this.taskService.remove(taskId);
+         await removeWithUndo('Tarea eliminada', () => this.taskService.remove(taskId));
       }
    }
 
@@ -391,7 +392,7 @@ export default class PlannerSection extends HTMLElement {
             block,
             usedMinutes,
             taskCount: blockTasks.length,
-            onRemove: (id) => this.timeBlockService.remove(id),
+            onRemove: (id) => removeWithUndo('Bloque eliminado', () => this.timeBlockService.remove(id)),
             onEdit: (id) => {
                slice.events.emit('ui:modal:open', {
                   title: 'Configurar Contenedor de Tiempo',
@@ -452,7 +453,7 @@ export default class PlannerSection extends HTMLElement {
             this.$inboxToggle.hidden = false;
             this.$inboxLabel.textContent = 'Crea un dominio en Perfil';
             this.$inboxOpen = false;
-            this.$empty.textContent = 'Crea un dominio en Dominios primero.';
+            this.$empty.textContent = 'Crea un dominio en Perfil primero.';
             this.$empty.hidden = false;
             this.syncInboxPanel();
             return;

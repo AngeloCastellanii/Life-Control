@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./lifeControl.components.css";
+@import "./lifeControl.design.css";
 
 @source "../src/Components/**/*.{html,js,css}";
 @source "../src/App/**/*.{html,js}";

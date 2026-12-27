@@ -1,3 +1,4 @@
+import { habitStreak } from '../../Service/HabitsService/HabitsService.js';
 import { startOfWeek, toISO, todayISO } from './plannerDates.js';
 
 export function money(value) {
@@ -34,6 +35,28 @@ export function computeStats({ tasks = [], finances = [], domains = [], notes = 
       settledMonth,
       notesTotal: notes.filter((note) => !note.archived).length,
       remindersTotal: notes.filter((note) => note.remindAt && !note.archived).length
+   };
+}
+
+/** Lo hecho de lunes a hoy. */
+export function weeklySummary({ tasks = [], finances = [], habits = [] } = {}, today = todayISO()) {
+   const start = startOfWeek(today);
+   const inWeek = (date) => Boolean(date) && date >= start && date <= today;
+   const settled = finances.filter((item) => item.settled && inWeek(item.settledAt));
+   const total = (type) =>
+      settled.filter((item) => item.type === type).reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+
+   return {
+      tasksDone: tasks.filter((task) => task.completed && inWeek(task.completedAt)).length,
+      spent: total('pay'),
+      received: total('receive'),
+      habits: habits
+         .filter((habit) => !habit.paused)
+         .map((habit) => ({
+            name: habit.name,
+            done: (habit.doneDates ?? []).filter(inWeek).length,
+            streak: habitStreak(habit, today)
+         }))
    };
 }
 

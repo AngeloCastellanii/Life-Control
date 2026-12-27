@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../undo.js';
 import { paintIconButton } from '../iconButtons.js';
 import { todayISO } from '../plannerDates.js';
 
@@ -85,7 +86,7 @@ export default class VisionSection extends HTMLElement {
       });
    }
 
-   openLightbox(images, startIndex = 0) {
+   openLightbox(images, startIndex = 0, captions = []) {
       this.closeLightbox();
       if (!images.length) {
          return;
@@ -124,8 +125,9 @@ export default class VisionSection extends HTMLElement {
 
       const show = () => {
          img.src = images[index];
-         counter.textContent = images.length > 1 ? `${index + 1} / ${images.length}` : '';
-         counter.hidden = images.length <= 1;
+         const position = images.length > 1 ? `${index + 1} / ${images.length}` : '';
+         counter.textContent = [captions[index], position].filter(Boolean).join(' · ');
+         counter.hidden = !counter.textContent;
          if (prevBtn) {
             prevBtn.hidden = images.length <= 1;
          }
@@ -220,7 +222,7 @@ export default class VisionSection extends HTMLElement {
          });
 
          cell.appendChild(img);
-         cell.addEventListener('click', () => this.openLightbox(images, index));
+         cell.addEventListener('click', () => this.openLightbox(images, index, item.captions));
 
          const check = document.createElement('button');
          check.type = 'button';
@@ -231,6 +233,14 @@ export default class VisionSection extends HTMLElement {
          check.addEventListener('click', () => this.service.toggleImageDone(item.id, index));
 
          tile.append(cell, check);
+         const name = item.captions?.[index];
+         if (name) {
+            const label = document.createElement('span');
+            label.className = 'vision-section__caption';
+            label.textContent = name;
+            tile.appendChild(label);
+            check.setAttribute('aria-label', `${name}: lograda`);
+         }
          media.appendChild(tile);
       });
 
@@ -321,7 +331,7 @@ export default class VisionSection extends HTMLElement {
          paintIconButton(deleteBtn, 'delete');
          deleteBtn.addEventListener('click', () => {
             if (confirm('¿Eliminar esta meta del Vision Board?')) {
-               this.service.remove(item.id);
+               removeWithUndo('Meta eliminada', () => this.service.remove(item.id));
             }
          });
 

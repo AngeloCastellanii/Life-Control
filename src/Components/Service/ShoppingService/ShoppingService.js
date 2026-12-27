@@ -369,6 +369,9 @@ export default class ShoppingService {
          updated = {
             ...existing,
             checked: true,
+            // Para poder revertir un marcado por error.
+            previousLastDoneAt: existing.checked ? existing.previousLastDoneAt ?? null : existing.lastDoneAt,
+            previousNextDueAt: existing.checked ? existing.previousNextDueAt ?? null : existing.nextDueAt,
             lastDoneAt: today,
             nextDueAt: addPeriod(today, existing.frequency),
             lastReminderDate: null,
@@ -382,6 +385,18 @@ export default class ShoppingService {
             nextDueAt: today,
             lastReminderDate: null
          };
+         // El mismo día es una corrección: se deshace la compra y su gasto.
+         // Otro día significa "toca reponer" y el gasto anterior se conserva.
+         if (existing.lastDoneAt === today) {
+            const previous = existing.previousNextDueAt;
+            updated.lastDoneAt = existing.previousLastDoneAt ?? null;
+            updated.nextDueAt = previous && previous < today ? previous : today;
+            if (existing.lastFinanceId && existing.lastFinanceAt === today) {
+               await slice.getComponent('finance-service')?.remove(existing.lastFinanceId);
+               updated.lastFinanceId = null;
+               updated.lastFinanceAt = null;
+            }
+         }
       }
 
       await this.storage.put(STORE, updated);

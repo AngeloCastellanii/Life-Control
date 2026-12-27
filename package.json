@@ -8,7 +8,7 @@
     "build:vercel": "pnpm run build && node scripts/prepare-vercel.mjs",
     "icons:generate": "node scripts/generate-icons.mjs",
     "start": "node server/index.js",
-    "test": "node --test tests/dates.test.js tests/services.test.js api/tests/public-env-resolver.test.js",
+    "test": "node --test tests/dates.test.js tests/services.test.js tests/features.test.js api/tests/public-env-resolver.test.js",
     "component:create": "node ./node_modules/slicejs-cli/client.js component create",
     "component:list": "node ./node_modules/slicejs-cli/client.js component list",
     "component:delete": "node ./node_modules/slicejs-cli/client.js component delete",
@@ -42,6 +42,8 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
     "@resvg/resvg-js": "^2.6.2"
   }
 }

@@ -31,7 +31,7 @@ La app queda en `http://localhost:3001`.
 | Comando | Descripción |
 |---------|-------------|
 | `pnpm dev` | Compila CSS y levanta el servidor de desarrollo |
-| `pnpm test` | Pruebas de fechas, servicios y variables de entorno |
+| `pnpm test` | Pruebas de fechas, servicios, funciones y variables de entorno |
 | `pnpm run build` | Build de producción en `dist/`, minificado y con bundles |
 | `pnpm start` | Servidor Express (usa `dist/` si `NODE_ENV=production`) |
 | `pnpm run build:vercel` | Build más salida para Vercel |
@@ -53,7 +53,7 @@ La barra tiene cuatro vistas: **Dashboard, Planificador, Finanzas y Perfil**. Co
 
 | Ruta | Sección | Qué hace |
 |------|---------|----------|
-| `/` | Dashboard | Saludo, capacidad del día, tipo de cambio con calculadora, tareas con filtros, pagos y compras pendientes, Vision Board y estadísticas con presupuesto por dominio |
+| `/` | Dashboard | Saludo, aviso de respaldo, resumen de la semana, capacidad del día, tipo de cambio con calculadora, tareas con filtros, pagos y compras pendientes, Vision Board y estadísticas con presupuesto por dominio |
 | `/planner` | Planificador | Día, semana y mes. Bloques de tiempo, tareas sin bloque, pagos y compras del día |
 | `/finances` | Finanzas | Métodos de pago, fondo total, registrar y descontar dinero, por pagar, por cobrar, hechos y movimientos por método |
 | `/shopping` | Compras | Listas diaria, semanal, mensual y anual, con precio y reposo |
@@ -68,10 +68,12 @@ La barra tiene cuatro vistas: **Dashboard, Planificador, Finanzas y Perfil**. Co
 
 - **Tareas:** urgencia, dominio, duración, fecha de inicio y tope, repetición diaria, semanal o mensual, franja horaria y pasos.
 - **Finanzas:** al marcar un movimiento como hecho se actualiza el saldo del método. Un método puede ser el fondo para repartir.
-- **Compras:** al marcar un artículo con precio se registra el egreso.
-- **Vision Board:** el botón ✓ de cada foto la tacha como lograda y la tarjeta muestra cuántas llevas. La meta completa se marca aparte.
+- **Compras:** al marcar un artículo con precio se registra el egreso. Desmarcarlo el mismo día lo revierte.
+- **Vision Board:** cada foto puede llevar un nombre. El botón ✓ la tacha como lograda y la tarjeta muestra cuántas llevas. La meta completa se marca aparte. Las fotos subidas se reducen a 1280 px.
+- **Deshacer:** al borrar un elemento aparece «Deshacer» durante 7 segundos.
+- **Resumen semanal:** tareas hechas, gastado, recibido y rachas, de lunes a hoy.
 - **Notas:** pegar texto con viñetas lo convierte en lista.
-- **Respaldo:** exporta e importa todos los datos en JSON. Importar reemplaza lo que haya en el dispositivo.
+- **Respaldo:** exporta e importa todos los datos en JSON. Importar reemplaza lo que haya en el dispositivo. Si pasa un mes sin exportar, el Dashboard lo recuerda.
 - **Avisos:** tareas vencidas, compras, hábitos con hora y notas con recordatorio.
 - **Sin internet:** la app abre desde la caché y muestra la última tasa conocida.
 
@@ -91,6 +93,8 @@ Se eligen en Perfil o en la guía inicial. La preferencia se guarda en `localSto
 
 El antiguo tema `DarkRed` pasa solo a `Wine`.
 
+`styles/lifeControl.design.css` es la capa visual común a todos los temas: superficies, tipografía (Outfit y Fraunces, servidas desde `src/App/fonts/`), Dashboard y botones flotantes. Toma los colores de cada tema.
+
 ---
 
 ## Datos
@@ -107,7 +111,7 @@ Base IndexedDB `life-control` (versión 6).
 | `shopping` | Artículos con frecuencia y próxima fecha |
 | `notes` | Notas y listas |
 | `habits` | Hábitos y días hechos o saltados |
-| `vision` | Metas, imágenes y cuáles están logradas (`imagesDone`) |
+| `vision` | Metas e imágenes, con su nombre (`captions`) y si están logradas (`imagesDone`) |
 | `meta` | Perfil y saldo total |
 
 Las preferencias de interfaz van en `localStorage` con prefijo `lc_`.

@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../../sections/undo.js';
 import { FINANCE_TYPE } from '../../sections/lifeControlConstants.js';
 import { toISO } from '../../sections/plannerDates.js';
 
@@ -102,7 +103,7 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
             return;
          }
          try {
-            await this.paymentMethodService.remove(method.id);
+            await removeWithUndo('Método eliminado', () => this.paymentMethodService.remove(method.id));
             slice.events.emit('ui:modal:close');
          } catch (error) {
             alert(error.message || 'No se pudo eliminar.');

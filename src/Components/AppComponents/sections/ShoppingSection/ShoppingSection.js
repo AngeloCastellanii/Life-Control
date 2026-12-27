@@ -1,3 +1,4 @@
+import { removeWithUndo } from '../undo.js';
 import { SHOPPING_FREQUENCY } from '../lifeControlConstants.js';
 import { getDueStatus } from '../shoppingDue.js';
 import { getService } from '../../forms/formHelpers.js';
@@ -142,7 +143,7 @@ export default class ShoppingSection extends HTMLElement {
       if (!window.confirm(`¿Eliminar "${item.name}"?`)) {
          return;
       }
-      await service.remove(item.id);
+      await removeWithUndo('Artículo eliminado', () => service.remove(item.id));
       delete this._selectedByFrequency[frequency];
    }
 
