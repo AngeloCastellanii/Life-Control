@@ -1,9 +1,10 @@
+import { t } from '../../../Utils/i18n.js';
 import { domainForTask } from '../../sections/domainLookup.js';
 import { taskDateRange } from '../../sections/plannerDates.js';
 import { formatTaskSlotLabel } from '../../../Utils/taskSlotTimes.js';
 import { formatDuration } from '../../../Utils/formatDuration.js';
 
-const URGENCY_LABELS = { high: 'Alta', medium: 'Media', low: 'Baja' };
+const URGENCY_LABELS = { high: t('Alta'), medium: t('Media'), low: t('Baja') };
 
 export default class TaskDetailPanel extends HTMLElement {
    static props = {
@@ -56,10 +57,10 @@ export default class TaskDetailPanel extends HTMLElement {
 
    blockLabel(blockId) {
       if (!blockId) {
-         return 'Inbox';
+         return t('Inbox');
       }
       const block = this.timeBlockService?.getById?.(blockId);
-      return block?.label ? `Bloque: ${block.label}` : 'En bloque';
+      return block?.label ? t('Bloque: {0}', block.label) : t('En bloque');
    }
 
    formatDate(iso) {
@@ -72,7 +73,7 @@ export default class TaskDetailPanel extends HTMLElement {
          return;
       }
       slice.events.emit('ui:modal:open', {
-         title: 'Editar tarea',
+         title: t('Editar tarea'),
          form: 'TaskForm',
          taskId: task.id
       });
@@ -81,7 +82,7 @@ export default class TaskDetailPanel extends HTMLElement {
    paint() {
       const task = this.task();
       if (!task) {
-         this.$title.textContent = 'Tarea no encontrada';
+         this.$title.textContent = t('Tarea no encontrada');
          this.$status.textContent = '';
          this.$edit.hidden = true;
          return;
@@ -92,7 +93,7 @@ export default class TaskDetailPanel extends HTMLElement {
       const completed = !!task.completed;
 
       this.$title.textContent = task.title;
-      this.$status.textContent = completed ? 'Completada' : 'Pendiente';
+      this.$status.textContent = completed ? t('Completada') : t('Pendiente');
       this.$status.className = `task-detail-panel__status task-detail-panel__status--${completed ? 'done' : 'pending'}`;
 
       this.$domain.innerHTML = '';
@@ -102,7 +103,7 @@ export default class TaskDetailPanel extends HTMLElement {
       badge.textContent = domain.name;
       this.$domain.appendChild(badge);
 
-      this.$urgency.textContent = URGENCY_LABELS[task.urgency] ?? 'Media';
+      this.$urgency.textContent = URGENCY_LABELS[task.urgency] ?? t('Media');
       this.$minutes.textContent = formatDuration(task.minutes ?? 0);
       this.$start.textContent = this.formatDate(start);
       this.$due.textContent = this.formatDate(end);

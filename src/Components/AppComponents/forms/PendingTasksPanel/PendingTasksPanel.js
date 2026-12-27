@@ -1,8 +1,9 @@
+import { t, tn } from '../../../Utils/i18n.js';
 import { domainForTask } from '../../sections/domainLookup.js';
 import { taskDateRange } from '../../sections/plannerDates.js';
 
 const URGENCY_ORDER = { high: 0, medium: 1, low: 2 };
-const URGENCY_LABELS = { high: 'Alta', medium: 'Media', low: 'Baja' };
+const URGENCY_LABELS = { high: t('Alta'), medium: t('Media'), low: t('Baja') };
 
 export default class PendingTasksPanel extends HTMLElement {
    constructor(props) {
@@ -44,7 +45,7 @@ export default class PendingTasksPanel extends HTMLElement {
    fillDomains() {
       const domains = this.domainService?.getAll?.() ?? [];
       const current = this.$domain.value || 'all';
-      this.$domain.innerHTML = '<option value="all">Todos</option>';
+      this.$domain.innerHTML = `<option value="all">${t('Todos')}</option>`;
 
       for (const domain of domains) {
          const option = document.createElement('option');
@@ -80,16 +81,16 @@ export default class PendingTasksPanel extends HTMLElement {
 
    blockLabel(blockId) {
       if (!blockId) {
-         return 'Inbox';
+         return t('Inbox');
       }
       const block = this.timeBlockService?.getById?.(blockId);
-      return block?.label ? `Bloque: ${block.label}` : 'En bloque';
+      return block?.label ? t('Bloque: {0}', block.label) : t('En bloque');
    }
 
    formatDateRange(task) {
       const { start, end } = taskDateRange(task);
       if (!start && !end) {
-         return 'Sin fecha';
+         return t('Sin fecha');
       }
       if (start && end && start !== end) {
          return `${start} → ${end}`;
@@ -99,7 +100,7 @@ export default class PendingTasksPanel extends HTMLElement {
 
    openEdit(taskId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Detalle de tarea',
+         title: t('Detalle de tarea'),
          form: 'TaskDetailPanel',
          taskId
       });
@@ -111,7 +112,7 @@ export default class PendingTasksPanel extends HTMLElement {
       this.$count.textContent =
          tasks.length === 0
             ? '0 tareas pendientes'
-            : `${tasks.length} tarea${tasks.length === 1 ? '' : 's'} pendiente${tasks.length === 1 ? '' : 's'}`;
+            : tn(tasks.length, '{0} tarea pendiente', '{0} tareas pendientes');
       this.$empty.hidden = tasks.length > 0;
 
       for (const task of tasks) {
@@ -132,7 +133,7 @@ export default class PendingTasksPanel extends HTMLElement {
 
          const urgency = document.createElement('span');
          urgency.className = `pending-tasks-panel__urgency pending-tasks-panel__urgency--${task.urgency || 'medium'}`;
-         urgency.textContent = URGENCY_LABELS[task.urgency] ?? 'Media';
+         urgency.textContent = URGENCY_LABELS[task.urgency] ?? t('Media');
 
          head.append(title, urgency);
 

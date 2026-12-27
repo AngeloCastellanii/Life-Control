@@ -1,3 +1,4 @@
+import { t, locale } from '../../Utils/i18n.js';
 export function todayISO() {
    const now = new Date();
    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -76,25 +77,25 @@ export function getMonthMatrix(iso) {
 
 export function formatDayLong(iso) {
    const date = parseISO(iso);
-   const text = date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+   const text = date.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' });
    return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 export function formatWeekLabel(iso) {
    const start = parseISO(startOfWeek(iso));
-   const text = start.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
-   return `Semana del ${text.charAt(0).toUpperCase() + text.slice(1)}`;
+   const text = start.toLocaleDateString(locale, { day: 'numeric', month: 'long' });
+   return t('Semana del {0}', text.charAt(0).toUpperCase() + text.slice(1));
 }
 
 export function formatMonthLabel(iso) {
    const date = parseISO(iso);
-   const text = date.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+   const text = date.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
    return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 export function formatShortDay(iso) {
    const date = parseISO(iso);
-   const weekday = date.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
+   const weekday = date.toLocaleDateString(locale, { weekday: 'short' }).replace('.', '');
    return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${date.getDate()}`;
 }
 
@@ -207,13 +208,13 @@ export function taskBelongsToDay(task, iso) {
 export function dueBadgeLabel(iso, fromIso = todayISO()) {
    const diff = daysUntil(iso, fromIso);
    if (diff < 0) {
-      return 'VENCIDO';
+      return t('VENCIDO');
    }
    if (diff === 0) {
-      return 'HOY';
+      return t('HOY');
    }
    if (diff === 1) {
-      return 'EN 1D';
+      return t('EN 1D');
    }
-   return `EN ${diff}D`;
+   return t('EN {0}D', diff);
 }

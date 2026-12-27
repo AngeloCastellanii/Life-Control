@@ -3,20 +3,6 @@
  * Colores derivados de las variables del tema, así vale para los siete.
  */
 
-@font-face {
-  font-family: Outfit;
-  src: url("/App/fonts/outfit.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Fraunces;
-  src: url("/App/fonts/fraunces.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 /* ---------- Superficies tranquilas ---------- */
 
 :root:root {
@@ -79,7 +65,6 @@
 }
 
 .lc-view-card-head .lc-view-card-label {
-  font-family: var(--font-display, Fraunces, Georgia, serif);
   font-size: 1.125rem;
   margin: 0;
 }
@@ -139,7 +124,6 @@
 .dashboard-section__launch-name {
   min-height: 0;
   font-size: 0.75rem;
-  font-family: var(--font-family, Outfit, system-ui, sans-serif);
   font-weight: 500;
 }
 
@@ -154,7 +138,6 @@
 }
 
 .dashboard-section .lc-view-stat__value {
-  font-family: var(--font-display, Fraunces, Georgia, serif);
   font-size: clamp(1.5rem, 6vw, 2rem);
   font-variant-numeric: tabular-nums;
 }
@@ -248,7 +231,6 @@
 .settings-section__card-label,
 .dashboard-section__week .lc-view-card-label,
 .dashboard-section__stats-summary .lc-view-card-label {
-  font-family: var(--font-display, Fraunces, Georgia, serif);
   font-size: 1.125rem;
 }
 

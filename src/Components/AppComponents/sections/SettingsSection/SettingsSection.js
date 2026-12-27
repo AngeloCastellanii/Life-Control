@@ -1,3 +1,4 @@
+import { t, tn, LANGUAGES, language, setLanguage } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../undo.js';
 import { clearAppCacheAndReload } from '../clearAppCache.js';
 import {
@@ -45,6 +46,11 @@ export default class SettingsSection extends HTMLElement {
       this.$addDomain = this.querySelector('[data-role="add-domain"]');
       this.$backupStatus = this.querySelector('[data-role="backup-status"]');
       this.$themeMount = this.querySelector('[data-role="theme-mount"]');
+      const languageSelect = this.querySelector('[data-role="language-select"]');
+      for (const [code, name] of Object.entries(LANGUAGES)) {
+         languageSelect.add(new Option(name, code, false, code === language));
+      }
+      languageSelect.addEventListener('change', () => setLanguage(languageSelect.value));
       this.$hidePastBlocks = this.querySelector('[data-role="hide-past-blocks"]');
       this.$guide = this.querySelector('[data-role="guide"]');
       this.$replayGuide = this.querySelector('[data-role="replay-guide"]');
@@ -220,7 +226,7 @@ export default class SettingsSection extends HTMLElement {
       this.$addDomain?.addEventListener('click', (event) => {
          event.preventDefault();
          event.stopPropagation();
-         slice.events.emit('ui:modal:open', { title: 'Nuevo dominio', form: 'DomainForm' });
+         slice.events.emit('ui:modal:open', { title: t('Nuevo dominio'), form: 'DomainForm' });
       });
       slice.context.watch(
          'lifeControl',
@@ -263,8 +269,8 @@ export default class SettingsSection extends HTMLElement {
 
          const stats = document.createElement('span');
          stats.className = 'domains-section__stats';
-         const budgetNote = Number(domain.monthlyBudget) > 0 ? ` · $${Number(domain.monthlyBudget)}/mes` : '';
-         stats.textContent = `${pending} pendiente${pending === 1 ? '' : 's'}${budgetNote}`;
+         const budgetNote = Number(domain.monthlyBudget) > 0 ? t(' · ${0}/mes', Number(domain.monthlyBudget)) : '';
+         stats.textContent = tn(pending, '{0} pendiente', '{0} pendientes') + budgetNote;
 
          textWrap.append(name, stats);
          meta.append(swatch, textWrap);
@@ -276,21 +282,21 @@ export default class SettingsSection extends HTMLElement {
          const editBtn = document.createElement('button');
          editBtn.type = 'button';
          editBtn.className = 'lc-icon-btn domains-section__edit';
-         editBtn.setAttribute('aria-label', 'Editar');
+         editBtn.setAttribute('aria-label', t('Editar'));
          paintIconButton(editBtn, 'edit');
          editBtn.addEventListener('click', () => {
-            slice.events.emit('ui:modal:open', { title: 'Editar dominio', form: 'DomainForm', domainId: domain.id });
+            slice.events.emit('ui:modal:open', { title: t('Editar dominio'), form: 'DomainForm', domainId: domain.id });
          });
 
          const deleteBtn = document.createElement('button');
          deleteBtn.type = 'button';
          deleteBtn.className = 'lc-icon-btn lc-icon-btn--danger domains-section__delete';
-         deleteBtn.setAttribute('aria-label', 'Eliminar');
+         deleteBtn.setAttribute('aria-label', t('Eliminar'));
          paintIconButton(deleteBtn, 'delete');
          deleteBtn.addEventListener('click', async () => {
-            const ok = await removeWithUndo('Dominio eliminado', () => domainService?.remove(domain.id));
+            const ok = await removeWithUndo(t('Dominio eliminado'), () => domainService?.remove(domain.id));
             if (!ok) {
-               window.alert('Debe existir al menos un dominio. Las tareas se reasignan al eliminar uno.');
+               window.alert(t('Debe existir al menos un dominio. Las tareas se reasignan al eliminar uno.'));
             }
          });
 
@@ -307,7 +313,7 @@ export default class SettingsSection extends HTMLElement {
       if (!notificationsSupported()) {
          this.$notifToggle.disabled = true;
          this.$notifToggle.checked = false;
-         this.showNotifStatus('Este dispositivo no muestra avisos.');
+         this.showNotifStatus(t('Este dispositivo no muestra avisos.'));
          return;
       }
 
@@ -316,7 +322,7 @@ export default class SettingsSection extends HTMLElement {
       this.$notifToggle.disabled = permission === 'denied';
       this.$notifToggle.checked = on;
       if (permission === 'denied') {
-         this.showNotifStatus('Bloqueadas en el navegador. Actívalas desde sus ajustes.', true);
+         this.showNotifStatus(t('Bloqueadas en el navegador. Actívalas desde sus ajustes.'), true);
       }
    }
 
@@ -330,7 +336,7 @@ export default class SettingsSection extends HTMLElement {
       const wantOn = Boolean(this.$notifToggle?.checked);
       if (!wantOn) {
          setNotificationsEnabled(false);
-         this.showNotifStatus('Avisos del teléfono apagados. Los de la app siguen en el botón Avisos.');
+         this.showNotifStatus(t('Avisos del teléfono apagados. Los de la app siguen en el botón Avisos.'));
          this.syncNotificationState();
          return;
       }
@@ -339,13 +345,13 @@ export default class SettingsSection extends HTMLElement {
       if (result === 'granted') {
          setNotificationsEnabled(true);
          slice.getComponent('reminder-service')?.check?.();
-         this.showNotifStatus('Avisos activados.');
+         this.showNotifStatus(t('Avisos activados.'));
       } else if (result === 'denied') {
          setNotificationsEnabled(false);
-         this.showNotifStatus('Permiso denegado. Actívalo en los ajustes del navegador.', true);
+         this.showNotifStatus(t('Permiso denegado. Actívalo en los ajustes del navegador.'), true);
       } else {
          setNotificationsEnabled(false);
-         this.showNotifStatus('No se activaron los avisos.', true);
+         this.showNotifStatus(t('No se activaron los avisos.'), true);
       }
       this.syncNotificationState();
    }
@@ -379,12 +385,12 @@ export default class SettingsSection extends HTMLElement {
 
       this._exportingData = true;
       this.$exportData.disabled = true;
-      this.showBackupStatus('Generando respaldo…');
+      this.showBackupStatus(t('Generando respaldo…'));
 
       try {
          const storage = await this.ensureStorageService();
          if (!storage) {
-            throw new Error('StorageService no disponible');
+            throw new Error(t('StorageService no disponible'));
          }
 
          const backup = await exportAppData(storage);
@@ -392,23 +398,23 @@ export default class SettingsSection extends HTMLElement {
          const total = Object.values(summary).reduce((sum, count) => sum + count, 0);
 
          if (total === 0) {
-            this.showBackupStatus('No hay datos para exportar todavía.', true);
+            this.showBackupStatus(t('No hay datos para exportar todavía.'), true);
             return;
          }
 
          const mode = await downloadJsonBackup(backup);
          if (mode === 'shared') {
-            this.showBackupStatus(`Respaldo listo (${total} registros). Guárdalo en Archivos o envíalo a tu otro dispositivo.`);
+            this.showBackupStatus(t('Respaldo listo ({0} registros). Guárdalo en Archivos o envíalo a tu otro dispositivo.', total));
          } else {
-            this.showBackupStatus(`Respaldo descargado (${total} registros). Impórtalo en el otro dispositivo.`);
+            this.showBackupStatus(t('Respaldo descargado ({0} registros). Impórtalo en el otro dispositivo.', total));
          }
       } catch (error) {
          if (error?.name === 'AbortError') {
-            this.showBackupStatus('Exportación cancelada.');
+            this.showBackupStatus(t('Exportación cancelada.'));
             return;
          }
          console.error('SettingsSection exportData:', error);
-         this.showBackupStatus('No se pudo exportar. Intenta de nuevo.', true);
+         this.showBackupStatus(t('No se pudo exportar. Intenta de nuevo.'), true);
       } finally {
          this.$exportData.disabled = false;
          this._exportingData = false;
@@ -424,14 +430,14 @@ export default class SettingsSection extends HTMLElement {
       }
 
       this._importingData = true;
-      this.showBackupStatus('Leyendo archivo…');
+      this.showBackupStatus(t('Leyendo archivo…'));
 
       try {
          const backup = await readBackupFile(file);
          await this.applyBackup(backup);
       } catch (error) {
          console.error('SettingsSection importData:', error);
-         this.showBackupStatus(error.message || 'No se pudo importar. Revisa el archivo.', true);
+         this.showBackupStatus(error.message || t('No se pudo importar. Revisa el archivo.'), true);
       } finally {
          this._importingData = false;
       }
@@ -440,30 +446,30 @@ export default class SettingsSection extends HTMLElement {
    async applyBackup(backup) {
       const storage = await this.ensureStorageService();
       if (!storage) {
-         throw new Error('StorageService no disponible');
+         throw new Error(t('StorageService no disponible'));
       }
 
       const summary = summarizeBackup(backup);
       const total = Object.values(summary).reduce((sum, count) => sum + count, 0);
 
       if (total === 0) {
-         throw new Error('El respaldo está vacío.');
+         throw new Error(t('El respaldo está vacío.'));
       }
 
       const hasData = await hasStoredData(storage);
       if (hasData) {
          const confirmed = window.confirm(
-            'Esto reemplazará todos tus datos actuales en este dispositivo. ¿Continuar?'
+            t('Esto reemplazará todos tus datos actuales en este dispositivo. ¿Continuar?')
          );
          if (!confirmed) {
-            this.showBackupStatus('Importación cancelada.');
+            this.showBackupStatus(t('Importación cancelada.'));
             return;
          }
       }
 
-      this.showBackupStatus('Importando datos…');
+      this.showBackupStatus(t('Importando datos…'));
       await importAppData(storage, backup);
-      this.showBackupStatus(`Datos sincronizados (${total} registros). Recargando…`);
+      this.showBackupStatus(t('Datos sincronizados ({0} registros). Recargando…', total));
 
       setTimeout(() => {
          window.location.reload();
@@ -477,13 +483,13 @@ export default class SettingsSection extends HTMLElement {
 
       this._clearingCache = true;
       this.$clearCache.disabled = true;
-      this.showCacheStatus('Limpiando caché…');
+      this.showCacheStatus(t('Limpiando caché…'));
 
       try {
          await clearAppCacheAndReload();
       } catch (error) {
          console.error('SettingsSection clearCache:', error);
-         this.showCacheStatus('No se pudo limpiar. Recarga manualmente.', true);
+         this.showCacheStatus(t('No se pudo limpiar. Recarga manualmente.'), true);
          this.$clearCache.disabled = false;
          this._clearingCache = false;
       }
@@ -492,16 +498,16 @@ export default class SettingsSection extends HTMLElement {
    async saveName() {
       const profileService = await this.ensureProfileService();
       if (!profileService) {
-         this.showStatus('Servicio no disponible. Recarga la página.', true);
+         this.showStatus(t('Servicio no disponible. Recarga la página.'), true);
          return;
       }
 
       try {
          await profileService.setDisplayName(this.$nameInput.value);
-         this.showStatus('Nombre guardado.');
+         this.showStatus(t('Nombre guardado.'));
       } catch (error) {
          console.error('SettingsSection saveName:', error);
-         this.showStatus('No se pudo guardar. Intenta de nuevo.', true);
+         this.showStatus(t('No se pudo guardar. Intenta de nuevo.'), true);
       }
    }
 }

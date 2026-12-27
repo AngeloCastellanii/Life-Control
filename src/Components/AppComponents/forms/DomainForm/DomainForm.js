@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    buildModalButtons,
    closeModal,
@@ -40,7 +41,7 @@ export default class DomainForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.domainId ? 'Guardar cambios' : 'Guardar'
+         submitLabel: this.domainId ? t('Guardar cambios') : t('Guardar')
       });
       this._buttonsReady = true;
    }
@@ -67,7 +68,7 @@ export default class DomainForm extends HTMLElement {
       const domainService = getService('domain-service', ['getAll']);
       const domain = domainService?.getAll().find((item) => item.id === domainId);
       if (!domain) {
-         showFormError(this.$error, 'No se encontró el dominio.');
+         showFormError(this.$error, t('No se encontró el dominio.'));
          return;
       }
 
@@ -83,13 +84,13 @@ export default class DomainForm extends HTMLElement {
 
       const domainService = getService('domain-service', ['create', 'edit']);
       if (!domainService) {
-         showFormError(this.$error, 'Servicio de dominios no disponible. Recarga la página.');
+         showFormError(this.$error, t('Servicio de dominios no disponible. Recarga la página.'));
          return;
       }
 
       const name = this.$nameInput.value.trim();
       if (!name) {
-         showFormError(this.$error, 'Ingresa un nombre para el dominio.');
+         showFormError(this.$error, t('Ingresa un nombre para el dominio.'));
          return;
       }
 
@@ -111,10 +112,10 @@ export default class DomainForm extends HTMLElement {
             return;
          }
 
-         showFormError(this.$error, 'No se pudo guardar el dominio.');
+         showFormError(this.$error, t('No se pudo guardar el dominio.'));
       } catch (error) {
          console.error('DomainForm submit error:', error);
-         showFormError(this.$error, 'Error al guardar. Intenta de nuevo.');
+         showFormError(this.$error, t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

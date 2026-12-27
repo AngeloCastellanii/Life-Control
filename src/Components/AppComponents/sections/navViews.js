@@ -1,15 +1,16 @@
+import { t } from '../../Utils/i18n.js';
 const STORAGE_KEY = 'lc_nav_views_v2';
 const LEGACY_KEY = 'lc_nav_views_v1';
 
 export const NAV_CATALOG = [
-   { id: 'dashboard', path: '/', text: 'Dashboard', locked: 'start' },
-   { id: 'planner', path: '/planner', text: 'Planificador' },
-   { id: 'finances', path: '/finances', text: 'Finanzas' },
-   { id: 'shopping', path: '/shopping', text: 'Compras', placement: 'dashboard' },
-   { id: 'notes', path: '/notes', text: 'Notas', placement: 'dashboard' },
-   { id: 'habits', path: '/habits', text: 'Hábitos', placement: 'dashboard' },
-   { id: 'vision', path: '/vision', text: 'Vision Board', placement: 'dashboard' },
-   { id: 'settings', path: '/settings', text: 'Perfil', locked: 'end' }
+   { id: 'dashboard', path: '/', text: t('Dashboard'), locked: 'start' },
+   { id: 'planner', path: '/planner', text: t('Planificador') },
+   { id: 'finances', path: '/finances', text: t('Finanzas') },
+   { id: 'shopping', path: '/shopping', text: t('Compras'), placement: 'dashboard' },
+   { id: 'notes', path: '/notes', text: t('Notas'), placement: 'dashboard' },
+   { id: 'habits', path: '/habits', text: t('Hábitos'), placement: 'dashboard' },
+   { id: 'vision', path: '/vision', text: t('Vision Board'), placement: 'dashboard' },
+   { id: 'settings', path: '/settings', text: t('Perfil'), locked: 'end' }
 ];
 
 const DEFAULT_ORDER = NAV_CATALOG.map((item) => item.id);

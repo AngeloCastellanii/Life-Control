@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    SHOPPING_FREQUENCY,
    addPeriod,
@@ -61,7 +62,7 @@ export default class ShoppingForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.shoppingId ? 'Guardar cambios' : 'Guardar'
+         submitLabel: this.shoppingId ? t('Guardar cambios') : t('Guardar')
       });
       this._buttonsReady = true;
    }
@@ -95,7 +96,7 @@ export default class ShoppingForm extends HTMLElement {
       this.$accountSelect.innerHTML = '';
       const empty = document.createElement('option');
       empty.value = '';
-      empty.textContent = methods.length ? 'Por defecto' : 'Fondo';
+      empty.textContent = methods.length ? t('Por defecto') : t('Fondo');
       this.$accountSelect.appendChild(empty);
       for (const method of methods) {
          const option = document.createElement('option');
@@ -138,7 +139,7 @@ export default class ShoppingForm extends HTMLElement {
       const shoppingService = getService('shopping-service', ['getById']);
       const item = shoppingService?.getById(shoppingId);
       if (!item) {
-         showFormError(this.$error, 'No se encontró el artículo.');
+         showFormError(this.$error, t('No se encontró el artículo.'));
          return;
       }
 
@@ -167,19 +168,19 @@ export default class ShoppingForm extends HTMLElement {
 
       const shoppingService = getService('shopping-service', ['create', 'edit']);
       if (!shoppingService) {
-         showFormError(this.$error, 'Servicio de compras no disponible. Recarga la página.');
+         showFormError(this.$error, t('Servicio de compras no disponible. Recarga la página.'));
          return;
       }
 
       const name = this.$nameInput.value.trim();
       if (!name) {
-         showFormError(this.$error, 'Ingresa el nombre del artículo.');
+         showFormError(this.$error, t('Ingresa el nombre del artículo.'));
          return;
       }
 
       const price = parsePrice(this.$priceInput.value);
       if (this.$priceInput.value !== '' && (price === null || price < 0)) {
-         showFormError(this.$error, 'Ingresa un precio válido (0 o más).');
+         showFormError(this.$error, t('Ingresa un precio válido (0 o más).'));
          return;
       }
 
@@ -204,10 +205,10 @@ export default class ShoppingForm extends HTMLElement {
             return;
          }
 
-         showFormError(this.$error, 'No se pudo guardar. Revisa los datos e intenta de nuevo.');
+         showFormError(this.$error, t('No se pudo guardar. Revisa los datos e intenta de nuevo.'));
       } catch (error) {
          console.error('ShoppingForm submit error:', error);
-         showFormError(this.$error, 'Error al guardar. Intenta de nuevo.');
+         showFormError(this.$error, t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

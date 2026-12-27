@@ -1,3 +1,4 @@
+import { language } from '../../Utils/i18n.js';
 import { inboxDatesAnchoredToToday, taskCompletionDay } from '../../AppComponents/sections/plannerDates.js';
 import { nextStackedSlotForBlock } from '../../Utils/taskSlotTimes.js';
 
@@ -8,6 +9,19 @@ const DEFAULT_BLOCKS = [
    { label: 'Tarde', start: '12:00', end: '18:59' },
    { label: 'Noche', start: '19:00', end: '00:00' }
 ];
+
+// Los bloques por defecto se guardan en español y se muestran en el idioma elegido.
+// Aparte del diccionario: aquí «Mañana» es la franja, no el día siguiente.
+const DEFAULT_LABELS = {
+   Mañana: { en: 'Morning', it: 'Mattina' },
+   Tarde: { en: 'Afternoon', it: 'Pomeriggio' },
+   Noche: { en: 'Night', it: 'Sera' }
+};
+
+function localizeBlock(block) {
+   const label = DEFAULT_LABELS[block.label]?.[language];
+   return label ? { ...block, label } : block;
+}
 
 export const BLOCK_RULE = {
    LOCKED: 'locked',
@@ -84,7 +98,7 @@ export default class TimeBlockService {
    }
 
    async syncToContext() {
-      const timeBlocks = (await this.storage.getAll(STORE)).map(normalizeBlock);
+      const timeBlocks = (await this.storage.getAll(STORE)).map(normalizeBlock).map(localizeBlock);
       timeBlocks.sort((a, b) => a.start.localeCompare(b.start));
 
       slice.context.setState('lifeControl', (prev) => ({

@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 const DEFAULT_STORES = ['domains', 'tasks', 'timeBlocks', 'finances', 'shopping', 'notes', 'habits', 'vision', 'paymentMethods', 'meta'];
 
 function isClosingError(error) {
@@ -90,7 +91,7 @@ export default class StorageService {
          request.onsuccess = () => resolve(request.result);
          request.onerror = () => reject(request.error);
          request.onblocked = () => {
-            reject(new Error('IndexedDB bloqueada. Cierra otras pestañas de Life Control e inténtalo de nuevo.'));
+            reject(new Error(t('IndexedDB bloqueada. Cierra otras pestañas de Life Control e inténtalo de nuevo.')));
          };
       });
    }
@@ -160,7 +161,7 @@ export default class StorageService {
                }
                tx.oncomplete = () => resolve(true);
                tx.onerror = () => reject(tx.error);
-               tx.onabort = () => reject(tx.error || new Error('Transacción abortada'));
+               tx.onabort = () => reject(tx.error || new Error(t('Transacción abortada')));
             } catch (error) {
                this.db = null;
                reject(error);
@@ -222,7 +223,7 @@ export default class StorageService {
                }
                tx.oncomplete = () => resolve(true);
                tx.onerror = () => reject(tx.error);
-               tx.onabort = () => reject(tx.error || new Error('Transacción abortada'));
+               tx.onabort = () => reject(tx.error || new Error(t('Transacción abortada')));
             } catch (error) {
                this.db = null;
                reject(error);
@@ -251,7 +252,7 @@ export default class StorageService {
                }
                tx.oncomplete = () => resolve(true);
                tx.onerror = () => reject(tx.error);
-               tx.onabort = () => reject(tx.error || new Error('Transacción abortada'));
+               tx.onabort = () => reject(tx.error || new Error(t('Transacción abortada')));
             } catch (error) {
                this.db = null;
                reject(error);

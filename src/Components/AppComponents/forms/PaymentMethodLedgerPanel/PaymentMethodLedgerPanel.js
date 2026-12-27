@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../../sections/undo.js';
 import { FINANCE_TYPE } from '../../sections/lifeControlConstants.js';
 import { toISO } from '../../sections/plannerDates.js';
@@ -87,7 +88,7 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
             return;
          }
          slice.events.emit('ui:modal:open', {
-            title: 'Editar método de pago',
+            title: t('Editar método de pago'),
             form: 'PaymentMethodForm',
             paymentMethodId: method.id
          });
@@ -98,15 +99,15 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
             return;
          }
          const pool = this.paymentMethodService?.getPool?.();
-         const refund = !method.isPool && pool ? ` El saldo volverá a “${pool.name}”.` : '';
-         if (!confirm(`¿Eliminar “${method.name}”?${refund}`)) {
+         const refund = !method.isPool && pool ? t(' El saldo volverá a “{0}”.', pool.name) : '';
+         if (!confirm(t('¿Eliminar “{0}”?{1}', method.name, refund))) {
             return;
          }
          try {
-            await removeWithUndo('Método eliminado', () => this.paymentMethodService.remove(method.id));
+            await removeWithUndo(t('Método eliminado'), () => this.paymentMethodService.remove(method.id));
             slice.events.emit('ui:modal:close');
          } catch (error) {
-            alert(error.message || 'No se pudo eliminar.');
+            alert(error.message || t('No se pudo eliminar.'));
          }
       });
 
@@ -155,7 +156,7 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
       const incoming = entryType === 'receive';
       const methodId = this.isAll() ? null : this.paymentMethodId;
       slice.events.emit('ui:modal:open', {
-         title: incoming ? 'Registrar dinero' : 'Descontar dinero',
+         title: incoming ? t('Registrar dinero') : t('Descontar dinero'),
          form: 'CashEntryForm',
          entryType: incoming ? 'receive' : 'pay',
          paymentMethodId: methodId
@@ -164,7 +165,7 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
 
    openDetail(financeId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Detalle de transacción',
+         title: t('Detalle de transacción'),
          form: 'FinanceDetailPanel',
          financeId
       });
@@ -188,8 +189,8 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
       );
 
       if (this.isAll()) {
-         this.$title.textContent = 'Todos los movimientos';
-         this.$subtitle.textContent = 'Entradas y salidas de todos los métodos';
+         this.$title.textContent = t('Todos los movimientos');
+         this.$subtitle.textContent = t('Entradas y salidas de todos los métodos');
          const total =
             this.paymentMethodService?.getTotalBalance?.() ??
             slice.context.getState('lifeControl')?.walletBalance ??
@@ -197,11 +198,11 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
          this.$balance.textContent = this.formatMoney(total);
       } else if (method) {
          this.$title.textContent = method.name;
-         this.$subtitle.textContent = 'Movimientos de este método';
+         this.$subtitle.textContent = t('Movimientos de este método');
          this.$balance.textContent = this.formatMoney(method.balance);
          this.style.setProperty('--ledger-color', method.color || 'var(--primary-color)');
       } else {
-         this.$title.textContent = 'Método no encontrado';
+         this.$title.textContent = t('Método no encontrado');
          this.$subtitle.textContent = '';
          this.$balance.textContent = '';
       }
@@ -232,10 +233,10 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
       if (items.length === 0) {
          this.$empty.textContent =
             this._typeFilter === 'in'
-               ? 'Sin entradas en este método.'
+               ? t('Sin entradas en este método.')
                : this._typeFilter === 'out'
-                 ? 'Sin salidas en este método.'
-                 : 'Sin movimientos en este método todavía.';
+                 ? t('Sin salidas en este método.')
+                 : t('Sin movimientos en este método todavía.');
       }
 
       for (const item of items) {
@@ -248,7 +249,7 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
          }
          li.tabIndex = 0;
          li.setAttribute('role', 'button');
-         li.setAttribute('aria-label', `Ver ${item.description}`);
+         li.setAttribute('aria-label', t('Ver {0}', item.description));
 
          const open = () => this.openDetail(item.id);
          li.addEventListener('click', open);
@@ -261,7 +262,7 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
 
          const dir = document.createElement('span');
          dir.className = 'payment-method-ledger__dir';
-         dir.textContent = isPay ? 'Salida' : 'Entrada';
+         dir.textContent = isPay ? t('Salida') : t('Entrada');
 
          const body = document.createElement('div');
          body.className = 'payment-method-ledger__body';
@@ -275,10 +276,10 @@ export default class PaymentMethodLedgerPanel extends HTMLElement {
          const bits = [];
          if (this.isAll()) {
             const name =
-               this.paymentMethodService?.getById?.(item.accountId)?.name ?? 'Sin método';
+               this.paymentMethodService?.getById?.(item.accountId)?.name ?? t('Sin método');
             bits.push(name);
          }
-         bits.push(settled ? (isPay ? 'Pagado' : 'Cobrado') : 'Pendiente');
+         bits.push(settled ? (isPay ? t('Pagado') : t('Cobrado')) : t('Pendiente'));
          bits.push(this.formatDate(item.settledAt || item.dueDate || (item.createdAt && toISO(new Date(item.createdAt)))));
          meta.textContent = bits.join(' · ');
 

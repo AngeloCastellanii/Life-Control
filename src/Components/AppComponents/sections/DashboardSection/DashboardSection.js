@@ -1,3 +1,4 @@
+import { t, tn } from '../../../Utils/i18n.js';
 import { formatDayLong, taskShowsOnCalendarDay, todayISO, taskDateRange } from '../plannerDates.js';
 import { domainForTask } from '../domainLookup.js';
 import { greetingForName } from '../profileGreeting.js';
@@ -141,8 +142,8 @@ export default class DashboardSection extends HTMLElement {
             const name = document.createElement('span');
             name.textContent = habit.name;
             const detail = document.createElement('span');
-            const days = habit.done === 1 ? '1 día' : `${habit.done} días`;
-            detail.textContent = `${days} · racha ${habit.streak}`;
+            const days = tn(habit.done, '{0} día', '{0} días');
+            detail.textContent = t('{0} · racha {1}', days, habit.streak);
             item.append(name, detail);
             return item;
          })
@@ -185,7 +186,7 @@ export default class DashboardSection extends HTMLElement {
          return;
       }
       slice.events.emit('ui:modal:open', {
-         title: 'Calculadora de cambio',
+         title: t('Calculadora de cambio'),
          form: 'ExchangeCalculatorPanel'
       });
    }
@@ -204,7 +205,7 @@ export default class DashboardSection extends HTMLElement {
       if (this._capacityRing) {
          this._capacityRing.percent = percent;
       }
-      this.$capacityText.textContent = `${completedToday} / ${totalToday} hoy`;
+      this.$capacityText.textContent = t('{0} / {1} hoy', completedToday, totalToday);
       this.$tasksCount.textContent = String(pending.length);
       this.$blocksCount.textContent = String(timeBlocks.length);
 
@@ -252,11 +253,11 @@ export default class DashboardSection extends HTMLElement {
                  (item) => !item.settled && item.dueDate && item.dueDate <= today
               );
       return dueFinances.map((item) => ({
-         kind: item.type === 'receive' ? 'Cobro' : 'Pago',
+         kind: item.type === 'receive' ? t('Cobro') : t('Pago'),
          label: `${item.description} · ${money(item.amount)}`,
          route: '/finances',
          overdue: item.dueDate < today,
-         state: item.dueDate < today ? 'Vencido' : 'Hoy'
+         state: item.dueDate < today ? t('Vencido') : t('Hoy')
       }));
    }
 
@@ -275,7 +276,7 @@ export default class DashboardSection extends HTMLElement {
                return null;
             }
             return {
-               kind: 'Compra',
+               kind: t('Compra'),
                label: item.name,
                route: '/shopping',
                overdue: status.state === 'overdue' || (item.nextDueAt ?? today) < today,
@@ -318,7 +319,7 @@ export default class DashboardSection extends HTMLElement {
 
       const state = document.createElement('span');
       state.className = 'dashboard-section__today-state';
-      state.textContent = row.state ?? (row.overdue ? 'Vencido' : 'Hoy');
+      state.textContent = row.state ?? (row.overdue ? t('Vencido') : t('Hoy'));
 
       li.append(kind, label, state);
       const go = () => slice.router?.navigate?.(row.route);
@@ -338,13 +339,13 @@ export default class DashboardSection extends HTMLElement {
          this.$doneTotal.textContent = String(stats.doneTotal);
       }
       if (this.$doneWeek) {
-         this.$doneWeek.textContent = `${stats.doneWeek} esta semana`;
+         this.$doneWeek.textContent = t('{0} esta semana', stats.doneWeek);
       }
       if (this.$pendingTotal) {
          this.$pendingTotal.textContent = String(stats.pendingTotal);
       }
       if (this.$pendingBreakdown) {
-         this.$pendingBreakdown.textContent = `${stats.high} alta · ${stats.medium} media · ${stats.low} baja`;
+         this.$pendingBreakdown.textContent = t('{0} alta · {1} media · {2} baja', stats.high, stats.medium, stats.low);
       }
       if (this.$settledMonth) {
          this.$settledMonth.textContent = money(stats.settledMonth);
@@ -353,7 +354,7 @@ export default class DashboardSection extends HTMLElement {
          this.$notesTotal.textContent = String(stats.notesTotal);
       }
       if (this.$remindersTotal) {
-         this.$remindersTotal.textContent = `${stats.remindersTotal} con recordatorio`;
+         this.$remindersTotal.textContent = t('{0} con recordatorio', stats.remindersTotal);
       }
       fillBudgetList(this.$budgetList, this.$budgetEmpty, budgetRows(domains, finances, stats.month));
    }
@@ -391,12 +392,12 @@ export default class DashboardSection extends HTMLElement {
       this.fillList(this.$taskList, rows.slice(0, 8), this._taskFilter !== DASHBOARD_TASK_FILTERS.BLOCKS);
       this.$taskEmpty.hidden = rows.length > 0;
       const emptyCopy = {
-         [DASHBOARD_TASK_FILTERS.ALL]: 'Sin pendientes.',
-         [DASHBOARD_TASK_FILTERS.DUE]: 'Nada vence hoy.',
-         [DASHBOARD_TASK_FILTERS.URGENT]: 'Sin urgentes.',
-         [DASHBOARD_TASK_FILTERS.BLOCKS]: 'Sin tareas en bloques.'
+         [DASHBOARD_TASK_FILTERS.ALL]: t('Sin pendientes.'),
+         [DASHBOARD_TASK_FILTERS.DUE]: t('Nada vence hoy.'),
+         [DASHBOARD_TASK_FILTERS.URGENT]: t('Sin urgentes.'),
+         [DASHBOARD_TASK_FILTERS.BLOCKS]: t('Sin tareas en bloques.')
       };
-      this.$taskEmpty.textContent = emptyCopy[this._taskFilter] ?? 'Sin pendientes.';
+      this.$taskEmpty.textContent = emptyCopy[this._taskFilter] ?? t('Sin pendientes.');
    }
 
    renderDomainSummary(domains, tasks) {
@@ -404,7 +405,7 @@ export default class DashboardSection extends HTMLElement {
       const pending = (Array.isArray(tasks) ? tasks : []).filter((task) => !task.completed);
       this.$taskList.innerHTML = '';
       this.$taskEmpty.hidden = list.length > 0;
-      this.$taskEmpty.textContent = 'Sin dominios.';
+      this.$taskEmpty.textContent = t('Sin dominios.');
 
       for (const domain of list) {
          const count = pending.filter((task) => task.domainId === domain.id).length;
@@ -422,7 +423,7 @@ export default class DashboardSection extends HTMLElement {
 
          const countEl = document.createElement('span');
          countEl.className = 'dashboard-section__domain-count';
-         countEl.textContent = `${count} pendiente${count === 1 ? '' : 's'}`;
+         countEl.textContent = tn(count, '{0} pendiente', '{0} pendientes');
          item.appendChild(countEl);
          this.$taskList.appendChild(item);
       }
@@ -439,19 +440,19 @@ export default class DashboardSection extends HTMLElement {
 
       if (exchangeRate?.rate) {
          const stale = Boolean(exchangeRate.stale) && status !== 'loading';
-         this.$rate.textContent = `1 USD = ${Number(exchangeRate.rate).toFixed(2)} ${exchangeRate.target}${stale ? ' · sin conexión' : ''}`;
+         this.$rate.textContent = `1 USD = ${Number(exchangeRate.rate).toFixed(2)} ${exchangeRate.target}${stale ? t(' · sin conexión') : ''}`;
          this.$rateRetry.hidden = !stale && status !== 'error';
          return;
       }
 
       if (status === 'loading') {
-         this.$rate.textContent = 'Cargando…';
+         this.$rate.textContent = t('Cargando…');
          this.$rateRetry.hidden = true;
          return;
       }
 
       if (status === 'error') {
-         this.$rate.textContent = 'Error';
+         this.$rate.textContent = t('Error');
          this.$rateRetry.hidden = false;
          return;
       }

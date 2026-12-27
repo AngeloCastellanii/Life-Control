@@ -1,3 +1,4 @@
+import { t, language } from './i18n.js';
 import { addMinutes, minutesBetween } from '../Service/TimeBlockService/TimeBlockService.js';
 
 export function timeToMinutes(time) {
@@ -19,6 +20,9 @@ export function formatTime12h(time) {
    }
    const hours24 = Math.floor(mins / 60) % 24;
    const minutes = mins % 60;
+   if (language === 'it') {
+      return `${String(hours24).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+   }
    const period = hours24 >= 12 ? 'PM' : 'AM';
    const hours12 = hours24 % 12 || 12;
    return `${hours12}:${String(minutes).padStart(2, '0')}\u00A0${period}`;
@@ -320,17 +324,17 @@ export function validateTaskSlot({ slotStart, slotEnd, block }) {
       return { ok: true, slotStart: null, slotEnd: null };
    }
    if (!slotStart || !slotEnd) {
-      return { ok: false, message: 'Indica hora de inicio y fin dentro del bloque.' };
+      return { ok: false, message: t('Indica hora de inicio y fin dentro del bloque.') };
    }
    if (!isSlotWithinBlock(slotStart, slotEnd, block.start, block.end ?? block.start)) {
       return {
          ok: false,
-         message: `El horario debe estar entre ${formatTime12h(block.start)} y ${formatTime12h(block.end ?? block.start)}.`
+         message: t('El horario debe estar entre {0} y {1}.', formatTime12h(block.start), formatTime12h(block.end ?? block.start))
       };
    }
    const duration = slotDurationMinutes(slotStart, slotEnd);
    if (!duration || duration < 1) {
-      return { ok: false, message: 'La hora de fin debe ser posterior al inicio.' };
+      return { ok: false, message: t('La hora de fin debe ser posterior al inicio.') };
    }
    return { ok: true, slotStart, slotEnd, duration };
 }

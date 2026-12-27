@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    buildModalButtons,
    closeModal,
@@ -226,7 +227,7 @@ export default class NoteForm extends HTMLElement {
          const remove = document.createElement('button');
          remove.type = 'button';
          remove.className = 'lc-icon-btn lc-icon-btn--danger note-form__check-remove';
-         remove.setAttribute('aria-label', 'Quitar ítem');
+         remove.setAttribute('aria-label', t('Quitar ítem'));
          paintIconButton(remove, 'delete');
          remove.addEventListener('click', () => this.removeChecklistItem(item.id));
 
@@ -257,7 +258,7 @@ export default class NoteForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.noteId ? 'Guardar cambios' : 'Guardar'
+         submitLabel: this.noteId ? t('Guardar cambios') : t('Guardar')
       });
       this._buttonsReady = true;
    }
@@ -289,7 +290,7 @@ export default class NoteForm extends HTMLElement {
       const notesService = getService('notes-service', ['getById']);
       const note = notesService?.getById(noteId);
       if (!note) {
-         showFormError(this.$error, 'No se encontró la nota.');
+         showFormError(this.$error, t('No se encontró la nota.'));
          return;
       }
 
@@ -310,7 +311,7 @@ export default class NoteForm extends HTMLElement {
 
       const notesService = getService('notes-service', ['create', 'edit']);
       if (!notesService) {
-         showFormError(this.$error, 'Servicio de notas no disponible. Recarga la página.');
+         showFormError(this.$error, t('Servicio de notas no disponible. Recarga la página.'));
          return;
       }
 
@@ -319,11 +320,11 @@ export default class NoteForm extends HTMLElement {
 
       if (this._type === 'list') {
          if (!title && this._checklist.length === 0) {
-            showFormError(this.$error, 'Añade un título o al menos un ítem.');
+            showFormError(this.$error, t('Añade un título o al menos un ítem.'));
             return;
          }
       } else if (!title && !body) {
-         showFormError(this.$error, 'Escribe un título o contenido.');
+         showFormError(this.$error, t('Escribe un título o contenido.'));
          return;
       }
 
@@ -349,10 +350,10 @@ export default class NoteForm extends HTMLElement {
             return;
          }
 
-         showFormError(this.$error, 'No se pudo guardar la nota.');
+         showFormError(this.$error, t('No se pudo guardar la nota.'));
       } catch (error) {
          console.error('NoteForm submit error:', error);
-         showFormError(this.$error, 'Error al guardar. Intenta de nuevo.');
+         showFormError(this.$error, t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

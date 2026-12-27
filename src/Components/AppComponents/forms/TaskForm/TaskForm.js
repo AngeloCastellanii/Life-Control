@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    buildModalButtons,
    closeModal,
@@ -72,7 +73,7 @@ export default class TaskForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.taskId ? 'Guardar cambios' : 'Guardar'
+         submitLabel: this.taskId ? t('Guardar cambios') : t('Guardar')
       });
       this._buttonsReady = true;
    }
@@ -172,7 +173,7 @@ export default class TaskForm extends HTMLElement {
 
       const inboxOption = document.createElement('option');
       inboxOption.value = '';
-      inboxOption.textContent = 'Inbox';
+      inboxOption.textContent = t('Inbox');
       this.$blockSelect.appendChild(inboxOption);
 
       for (const block of blocks) {
@@ -391,7 +392,7 @@ export default class TaskForm extends HTMLElement {
       const taskService = getService('task-service', ['getById']);
       const task = taskService?.getById(taskId);
       if (!task) {
-         showFormError(this.$error, 'No se encontró la tarea.');
+         showFormError(this.$error, t('No se encontró la tarea.'));
          return;
       }
 
@@ -465,13 +466,13 @@ export default class TaskForm extends HTMLElement {
       const input = document.createElement('input');
       input.className = 'lc-input';
       input.type = 'text';
-      input.placeholder = 'Paso';
+      input.placeholder = t('Paso');
       input.value = step?.title || '';
 
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'lc-icon-btn lc-icon-btn--danger';
-      remove.setAttribute('aria-label', 'Quitar paso');
+      remove.setAttribute('aria-label', t('Quitar paso'));
       remove.textContent = '×';
       remove.addEventListener('click', () => row.remove());
 
@@ -490,7 +491,7 @@ export default class TaskForm extends HTMLElement {
       const taskService = getService('task-service', ['create', 'edit']);
       const timeBlockService = getService('time-block-service', ['assignTask', 'unassignTask']);
       if (!taskService) {
-         showFormError(this.$error, 'Servicio de tareas no disponible. Recarga la página.');
+         showFormError(this.$error, t('Servicio de tareas no disponible. Recarga la página.'));
          return;
       }
 
@@ -499,11 +500,11 @@ export default class TaskForm extends HTMLElement {
       const blockId = this.$blockSelect.value || null;
       const block = this.getSelectedBlock();
       if (!title) {
-         showFormError(this.$error, 'Ingresa un título para la tarea.');
+         showFormError(this.$error, t('Ingresa un título para la tarea.'));
          return;
       }
       if (!domainId) {
-         showFormError(this.$error, 'Crea un dominio antes de guardar la tarea.');
+         showFormError(this.$error, t('Crea un dominio antes de guardar la tarea.'));
          return;
       }
 
@@ -526,7 +527,7 @@ export default class TaskForm extends HTMLElement {
          dueDate = addDays(startDate, days - 1);
       }
       if (startDate && dueDate && startDate > dueDate) {
-         showFormError(this.$error, 'La fecha tope no puede ser anterior al inicio.');
+         showFormError(this.$error, t('La fecha tope no puede ser anterior al inicio.'));
          return;
       }
 
@@ -550,7 +551,7 @@ export default class TaskForm extends HTMLElement {
             const existing = taskService.getById(this.taskId);
             const saved = await taskService.edit(this.taskId, payload);
             if (!saved) {
-               showFormError(this.$error, 'No se pudo guardar la tarea. Revisa los datos.');
+               showFormError(this.$error, t('No se pudo guardar la tarea. Revisa los datos.'));
                return;
             }
 
@@ -576,7 +577,7 @@ export default class TaskForm extends HTMLElement {
 
          const saved = await taskService.create(payload);
          if (!saved) {
-            showFormError(this.$error, 'No se pudo guardar la tarea. Revisa los datos.');
+            showFormError(this.$error, t('No se pudo guardar la tarea. Revisa los datos.'));
             return;
          }
 
@@ -594,7 +595,7 @@ export default class TaskForm extends HTMLElement {
          closeModal();
       } catch (error) {
          console.error('TaskForm submit error:', error);
-         showFormError(this.$error, 'Error al guardar. Intenta de nuevo.');
+         showFormError(this.$error, t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

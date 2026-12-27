@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 export default class ModalShell extends HTMLElement {
    static props = {
    };
@@ -106,7 +107,7 @@ export default class ModalShell extends HTMLElement {
       const formSliceId = this.formSliceId(payload);
 
       this.unmountForm(formSliceId);
-      this.$title.textContent = payload.title ?? 'Nuevo';
+      this.$title.textContent = payload.title ?? t('Nuevo');
 
       if (!payload.form) {
          this.$root.hidden = false;
@@ -140,7 +141,7 @@ export default class ModalShell extends HTMLElement {
       }
 
       if (!form) {
-         this.$body.innerHTML = '<p class="lc-empty">No se pudo cargar el formulario.</p>';
+         this.$body.innerHTML = `<p class="lc-empty">${t('No se pudo cargar el formulario.')}</p>`;
       } else {
          this._currentForm = form;
          this.$body.appendChild(form);

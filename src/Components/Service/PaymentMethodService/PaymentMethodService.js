@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 import { PAYMENT_METHOD_COLORS } from '../../AppComponents/sections/paymentMethodColors.js';
 
 const STORE = 'paymentMethods';
@@ -23,7 +24,7 @@ export default class PaymentMethodService {
    async init() {
       this.storage = slice.getComponent('storage-service');
       if (!this.storage) {
-         throw new Error('StorageService no está disponible');
+         throw new Error(t('StorageService no está disponible'));
       }
       if (!this.storage.db) {
          await this.storage.init();
@@ -149,7 +150,7 @@ export default class PaymentMethodService {
 
       const amount = roundMoney(balance);
       if (amount < 0) {
-         throw new Error('El saldo no puede ser negativo.');
+         throw new Error(t('El saldo no puede ser negativo.'));
       }
 
       const existing = this.getAll();
@@ -208,7 +209,7 @@ export default class PaymentMethodService {
       if (patch.balance !== undefined) {
          balance = roundMoney(patch.balance);
          if (balance < 0) {
-            throw new Error('El saldo no puede ser negativo.');
+            throw new Error(t('El saldo no puede ser negativo.'));
          }
 
          if (!isPool && !existing.isPool) {

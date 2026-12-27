@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 import { getPreferredCurrency } from '../../AppComponents/sections/currency.js';
 
 const API_URL = 'https://open.er-api.com/v6/latest/USD';
@@ -84,14 +85,14 @@ export default class ExchangeRateService {
             target,
             base: cached?.base ?? previous?.base ?? 'USD',
             stale: true,
-            message: errorMessage || 'Sin conexión · última tasa conocida',
+            message: errorMessage || t('Sin conexión · última tasa conocida'),
             updatedAt: cached?.updatedAt ?? previous?.updatedAt
          });
          return { rate, target, stale: true };
       }
       this.syncToContext({
          status: 'error',
-         message: errorMessage ?? 'No se pudo obtener el tipo de cambio',
+         message: errorMessage ?? t('No se pudo obtener el tipo de cambio'),
          stale: false
       });
       return null;
@@ -116,7 +117,7 @@ export default class ExchangeRateService {
          const rate = data.rates?.[target];
 
          if (!rate) {
-            throw new Error('Moneda no disponible en la respuesta');
+            throw new Error(t('Moneda no disponible en la respuesta'));
          }
 
          const updatedAt = Date.now();
@@ -133,7 +134,7 @@ export default class ExchangeRateService {
          slice.events.emit('exchange-rate:updated', { rate, target });
          return { rate, target };
       } catch (error) {
-         return this.applyCachedFallback(error.message ?? 'No se pudo obtener el tipo de cambio');
+         return this.applyCachedFallback(error.message ?? t('No se pudo obtener el tipo de cambio'));
       }
    }
 }

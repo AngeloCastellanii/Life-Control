@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 import { getNoteColors } from '../../AppComponents/sections/noteColors.js';
 import { parseListText } from '../../AppComponents/sections/parseListText.js';
 
@@ -71,7 +72,7 @@ export default class NotesService {
    async init() {
       this.storage = slice.getComponent('storage-service');
       if (!this.storage) {
-         throw new Error('StorageService no está disponible');
+         throw new Error(t('StorageService no está disponible'));
       }
       if (!this.storage.db) {
          await this.storage.init();
@@ -101,7 +102,7 @@ export default class NotesService {
       const colors = getNoteColors();
       const note = normalizeNote({
          id: crypto.randomUUID(),
-         title: title?.trim() || (type === 'list' ? 'Lista' : 'Nota'),
+         title: title?.trim() || (type === 'list' ? t('Lista') : t('Nota')),
          body: body ?? '',
          type: type === 'list' ? 'list' : 'text',
          checklist: checklist ?? [],

@@ -1,13 +1,14 @@
+import { t } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../../sections/undo.js';
 import { formatShortDate, getDueStatus } from '../../sections/shoppingDue.js';
 import { closeModal } from '../formHelpers.js';
 import { shoppingItemById } from '../../sections/shoppingLookup.js';
 
 const FREQUENCY_LABELS = {
-   daily: 'Diaria',
-   weekly: 'Semanal',
-   monthly: 'Mensual',
-   yearly: 'Anual'
+   daily: t('Diaria'),
+   weekly: t('Semanal'),
+   monthly: t('Mensual'),
+   yearly: t('Anual')
 };
 
 export default class ShoppingDetailPanel extends HTMLElement {
@@ -52,7 +53,7 @@ export default class ShoppingDetailPanel extends HTMLElement {
    paint() {
       const item = this.item();
       if (!item) {
-         this.$name.textContent = 'Artículo no encontrado';
+         this.$name.textContent = t('Artículo no encontrado');
          this.$status.textContent = '';
          this.$frequency.textContent = '—';
          this.$price.textContent = '—';
@@ -74,7 +75,7 @@ export default class ShoppingDetailPanel extends HTMLElement {
       this.$last.textContent = item.lastDoneAt ? formatShortDate(item.lastDoneAt) : '—';
       this.$next.textContent = item.nextDueAt ? formatShortDate(item.nextDueAt) : '—';
       this.$pause.hidden = false;
-      this.$pause.textContent = item.paused ? 'Activar' : 'Poner en reposo';
+      this.$pause.textContent = item.paused ? t('Activar') : t('Poner en reposo');
       this.$edit.hidden = false;
       this.$delete.hidden = false;
    }
@@ -93,7 +94,7 @@ export default class ShoppingDetailPanel extends HTMLElement {
          return;
       }
       slice.events.emit('ui:modal:open', {
-         title: 'Editar artículo',
+         title: t('Editar artículo'),
          form: 'ShoppingForm',
          shoppingId: item.id
       });
@@ -104,10 +105,10 @@ export default class ShoppingDetailPanel extends HTMLElement {
       if (!item || !this.shoppingService?.remove) {
          return;
       }
-      if (!window.confirm(`¿Eliminar "${item.name}"?`)) {
+      if (!window.confirm(t('¿Eliminar "{0}"?', item.name))) {
          return;
       }
-      await removeWithUndo('Artículo eliminado', () => this.shoppingService.remove(item.id));
+      await removeWithUndo(t('Artículo eliminado'), () => this.shoppingService.remove(item.id));
       closeModal();
    }
 }

@@ -1,3 +1,4 @@
+import { t, locale } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../undo.js';
 import {
    notificationPermission,
@@ -17,7 +18,7 @@ function formatReminder(iso) {
    if (Number.isNaN(date.getTime())) {
       return '';
    }
-   return date.toLocaleString('es', {
+   return date.toLocaleString(locale, {
       day: '2-digit',
       month: 'short',
       hour: '2-digit',
@@ -55,7 +56,7 @@ export default class NotesSection extends HTMLElement {
    async init() {
       this.notesService = slice.getComponent('notes-service');
       if (!this.notesService) {
-         slice.logger?.logError?.('NotesSection', 'NotesService no disponible');
+         slice.logger?.logError?.('NotesSection', t('NotesService no disponible'));
          return;
       }
 
@@ -90,7 +91,7 @@ export default class NotesSection extends HTMLElement {
          button.classList.toggle('notes-section__filter--active', active);
          button.setAttribute('aria-selected', active ? 'true' : 'false');
          if (button.dataset.filter === 'archived') {
-            button.textContent = archivedCount ? `Archivadas (${archivedCount})` : 'Archivadas';
+            button.textContent = archivedCount ? t('Archivadas ({0})', archivedCount) : t('Archivadas');
          }
       }
    }
@@ -108,7 +109,7 @@ export default class NotesSection extends HTMLElement {
       input.type = 'text';
       input.className = 'lc-input notes-section__check-edit';
       input.value = item.text;
-      input.setAttribute('aria-label', 'Editar ítem');
+      input.setAttribute('aria-label', t('Editar ítem'));
       button.replaceWith(input);
       input.focus();
       input.select();
@@ -149,7 +150,7 @@ export default class NotesSection extends HTMLElement {
 
    openEdit(noteId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Editar nota',
+         title: t('Editar nota'),
          form: 'NoteForm',
          noteId
       });
@@ -180,14 +181,14 @@ export default class NotesSection extends HTMLElement {
       const title = document.createElement('h2');
       title.id = 'notes-append-title';
       title.className = 'notes-section__append-title';
-      title.textContent = isList ? 'Añadir ítem' : 'Añadir a la nota';
+      title.textContent = isList ? t('Añadir ítem') : t('Añadir a la nota');
 
       const hint = document.createElement('p');
       hint.id = 'notes-append-hint';
       hint.className = 'notes-section__append-hint';
       hint.textContent = isList
-         ? 'Un ítem por línea.'
-         : 'Se anexa al final de la nota.';
+         ? t('Un ítem por línea.')
+         : t('Se anexa al final de la nota.');
 
       const form = document.createElement('form');
       form.className = 'notes-section__append-form';
@@ -196,7 +197,7 @@ export default class NotesSection extends HTMLElement {
       const label = document.createElement('label');
       label.className = 'lc-label';
       label.setAttribute('for', 'notes-append-input');
-      label.textContent = isList ? 'Nuevo ítem' : 'Texto a añadir';
+      label.textContent = isList ? t('Nuevo ítem') : t('Texto a añadir');
 
       const input = document.createElement('textarea');
       input.id = 'notes-append-input';
@@ -217,13 +218,13 @@ export default class NotesSection extends HTMLElement {
       const cancelBtn = document.createElement('button');
       cancelBtn.type = 'button';
       cancelBtn.className = 'lc-btn-outline';
-      cancelBtn.textContent = 'Cancelar';
+      cancelBtn.textContent = t('Cancelar');
       cancelBtn.addEventListener('click', () => this.closeAppend());
 
       const submitBtn = document.createElement('button');
       submitBtn.type = 'submit';
       submitBtn.className = 'notes-section__append-submit';
-      submitBtn.textContent = 'Añadir';
+      submitBtn.textContent = t('Añadir');
 
       actions.append(cancelBtn, submitBtn);
       form.append(label, input, error, actions);
@@ -244,7 +245,7 @@ export default class NotesSection extends HTMLElement {
          const value = input.value.trim();
          if (!value) {
             error.hidden = false;
-            error.textContent = 'Escribe algo para añadir.';
+            error.textContent = t('Escribe algo para añadir.');
             input.focus();
             return;
          }
@@ -254,7 +255,7 @@ export default class NotesSection extends HTMLElement {
          if (!saved) {
             submitBtn.disabled = false;
             error.hidden = false;
-            error.textContent = 'No se pudo añadir.';
+            error.textContent = t('No se pudo añadir.');
             input.focus();
             return;
          }
@@ -287,7 +288,7 @@ export default class NotesSection extends HTMLElement {
       this.$list.innerHTML = '';
 
       this.$empty.hidden = visible.length > 0;
-      this.$empty.textContent = showArchived ? 'Nada archivado.' : 'Sin notas. Pulsa +.';
+      this.$empty.textContent = showArchived ? t('Nada archivado.') : t('Sin notas. Pulsa +.');
       this.syncReminderCta();
       this.syncFilters();
 
@@ -322,7 +323,7 @@ export default class NotesSection extends HTMLElement {
             pinBtn.innerHTML = note.pinned
                ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 3h8l-1.1 5.2H18L12 16.4 6 8.2h3.1L8 3zm3.2 13.6V21h1.6v-4.4L12 16.4z"/></svg>'
                : '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 17.2V21M8 3h8l-1 5.2H18L12 17.2 6 8.2h3L8 3z" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-            pinBtn.setAttribute('aria-label', note.pinned ? 'Desfijar' : 'Fijar');
+            pinBtn.setAttribute('aria-label', note.pinned ? t('Desfijar') : t('Fijar'));
             pinBtn.addEventListener('click', () => this.notesService.togglePinned(note.id));
             headActions.appendChild(pinBtn);
          }
@@ -335,9 +336,9 @@ export default class NotesSection extends HTMLElement {
          archiveBtn.innerHTML = note.archived ? ICON_RESTORE : ICON_ARCHIVE;
          archiveBtn.setAttribute(
             'aria-label',
-            note.archived ? 'Restaurar' : complete ? 'Archivar lista completada' : 'Archivar'
+            note.archived ? t('Restaurar') : complete ? t('Archivar lista completada') : t('Archivar')
          );
-         archiveBtn.title = note.archived ? 'Restaurar' : 'Archivar';
+         archiveBtn.title = note.archived ? t('Restaurar') : t('Archivar');
          archiveBtn.addEventListener('click', () => this.notesService.toggleArchived(note.id));
          headActions.appendChild(archiveBtn);
 
@@ -362,7 +363,7 @@ export default class NotesSection extends HTMLElement {
                check.type = 'button';
                check.className = 'notes-section__check';
                check.disabled = Boolean(note.archived);
-               check.setAttribute('aria-label', item.done ? 'Marcar pendiente' : 'Marcar hecho');
+               check.setAttribute('aria-label', item.done ? t('Marcar pendiente') : t('Marcar hecho'));
                check.textContent = '';
                if (!note.archived) {
                   check.addEventListener('click', () =>
@@ -406,17 +407,17 @@ export default class NotesSection extends HTMLElement {
             const restoreBtn = document.createElement('button');
             restoreBtn.type = 'button';
             restoreBtn.className = 'notes-section__add';
-            restoreBtn.textContent = 'Restaurar';
+            restoreBtn.textContent = t('Restaurar');
             restoreBtn.addEventListener('click', () => this.notesService.toggleArchived(note.id));
             actions.appendChild(restoreBtn);
          } else {
             const addBtn = document.createElement('button');
             addBtn.type = 'button';
             addBtn.className = 'notes-section__add';
-            addBtn.textContent = 'Agregar';
+            addBtn.textContent = t('Agregar');
             addBtn.setAttribute(
                'aria-label',
-               note.type === 'list' ? `Añadir ítem a ${note.title}` : `Añadir contenido a ${note.title}`
+               note.type === 'list' ? t('Añadir ítem a {0}', note.title) : t('Añadir contenido a {0}', note.title)
             );
             addBtn.addEventListener('click', () => this.openAppend(note.id));
             actions.appendChild(addBtn);
@@ -425,7 +426,7 @@ export default class NotesSection extends HTMLElement {
          const editBtn = document.createElement('button');
          editBtn.type = 'button';
          editBtn.className = 'lc-icon-btn notes-section__edit';
-         editBtn.setAttribute('aria-label', 'Editar');
+         editBtn.setAttribute('aria-label', t('Editar'));
          paintIconButton(editBtn, 'edit');
          editBtn.disabled = Boolean(note.archived);
          if (!note.archived) {
@@ -435,11 +436,11 @@ export default class NotesSection extends HTMLElement {
          const deleteBtn = document.createElement('button');
          deleteBtn.type = 'button';
          deleteBtn.className = 'lc-icon-btn lc-icon-btn--danger notes-section__delete';
-         deleteBtn.setAttribute('aria-label', 'Eliminar');
+         deleteBtn.setAttribute('aria-label', t('Eliminar'));
          paintIconButton(deleteBtn, 'delete');
          deleteBtn.addEventListener('click', () => {
-            if (confirm('¿Eliminar esta nota?')) {
-               removeWithUndo('Nota eliminada', () => this.notesService.remove(note.id));
+            if (confirm(t('¿Eliminar esta nota?'))) {
+               removeWithUndo(t('Nota eliminada'), () => this.notesService.remove(note.id));
             }
          });
 

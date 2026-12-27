@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    buildModalButtons,
    closeModal,
@@ -54,7 +55,7 @@ export default class VisionForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.visionId ? 'Guardar cambios' : 'Guardar'
+         submitLabel: this.visionId ? t('Guardar cambios') : t('Guardar')
       });
       this._buttonsReady = true;
    }
@@ -93,7 +94,7 @@ export default class VisionForm extends HTMLElement {
          return;
       }
       if (this._images.length >= MAX_IMAGES) {
-         showFormError(this.$error, `Máximo ${MAX_IMAGES} fotos por meta.`);
+         showFormError(this.$error, t('Máximo {0} fotos por meta.', MAX_IMAGES));
          return;
       }
       this._images.push(url);
@@ -119,7 +120,7 @@ export default class VisionForm extends HTMLElement {
 
          const img = document.createElement('img');
          img.src = src;
-         img.alt = `Foto ${index + 1}`;
+         img.alt = t('Foto {0}', index + 1);
          img.addEventListener('error', () => {
             li.classList.add('vision-form__thumb--broken');
          });
@@ -127,7 +128,7 @@ export default class VisionForm extends HTMLElement {
          const remove = document.createElement('button');
          remove.type = 'button';
          remove.className = 'lc-icon-btn lc-icon-btn--danger vision-form__thumb-remove';
-         remove.setAttribute('aria-label', 'Quitar foto');
+         remove.setAttribute('aria-label', t('Quitar foto'));
          paintIconButton(remove, 'delete');
          remove.addEventListener('click', () => this.removeAt(index));
 
@@ -139,8 +140,8 @@ export default class VisionForm extends HTMLElement {
          caption.type = 'text';
          caption.className = 'lc-input vision-form__caption';
          caption.maxLength = 40;
-         caption.placeholder = 'Nombre';
-         caption.setAttribute('aria-label', `Nombre de la foto ${index + 1}`);
+         caption.placeholder = t('Nombre');
+         caption.setAttribute('aria-label', t('Nombre de la foto {0}', index + 1));
          caption.value = this._captions[index] ?? '';
          caption.addEventListener('input', () => {
             this._captions[index] = caption.value;
@@ -160,21 +161,21 @@ export default class VisionForm extends HTMLElement {
 
       const room = MAX_IMAGES - this._images.length;
       if (room <= 0) {
-         showFormError(this.$error, `Máximo ${MAX_IMAGES} fotos por meta.`);
+         showFormError(this.$error, t('Máximo {0} fotos por meta.', MAX_IMAGES));
          return;
       }
 
       hideFormError(this.$error);
       for (const file of files.slice(0, room)) {
          if (file.size > MAX_IMAGE_BYTES) {
-            showFormError(this.$error, `"${file.name}" supera 30 MB.`);
+            showFormError(this.$error, t('"{0}" supera 30 MB.', file.name));
             continue;
          }
          try {
             const dataUrl = await compressImage(file);
             this._images.push(dataUrl);
          } catch {
-            showFormError(this.$error, `No se pudo leer "${file.name}".`);
+            showFormError(this.$error, t('No se pudo leer "{0}".', file.name));
          }
       }
       this.renderThumbs();
@@ -196,7 +197,7 @@ export default class VisionForm extends HTMLElement {
    loadItem(id) {
       const item = getService('vision-service', ['getById'])?.getById(id);
       if (!item) {
-         showFormError(this.$error, 'No se encontró la meta.');
+         showFormError(this.$error, t('No se encontró la meta.'));
          return;
       }
       this.$title.value = item.title;
@@ -214,13 +215,13 @@ export default class VisionForm extends HTMLElement {
       }
       const service = getService('vision-service', ['create', 'edit']);
       if (!service) {
-         showFormError(this.$error, 'Servicio no disponible. Recarga la página.');
+         showFormError(this.$error, t('Servicio no disponible. Recarga la página.'));
          return;
       }
 
       const title = this.$title.value.trim();
       if (!title) {
-         showFormError(this.$error, 'Ingresa el nombre de la meta.');
+         showFormError(this.$error, t('Ingresa el nombre de la meta.'));
          return;
       }
 
@@ -243,10 +244,10 @@ export default class VisionForm extends HTMLElement {
             closeModal();
             return;
          }
-         showFormError(this.$error, 'No se pudo guardar la meta.');
+         showFormError(this.$error, t('No se pudo guardar la meta.'));
       } catch (error) {
          console.error('VisionForm submit error:', error);
-         showFormError(this.$error, 'Error al guardar. Intenta de nuevo.');
+         showFormError(this.$error, t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

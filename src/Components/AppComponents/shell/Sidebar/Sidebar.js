@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 const NAV_LAYOUT_KEY = 'lc_nav_layout';
 const CLICK_DELAY_MS = 280;
 
@@ -114,11 +115,12 @@ export default class Sidebar extends HTMLElement {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'sidebar__search';
-      button.setAttribute('aria-label', 'Buscar');
+      button.setAttribute('aria-label', t('Buscar'));
       button.innerHTML =
-         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg><span>Buscar</span>';
+         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg><span></span>';
+      button.querySelector('span').textContent = t('Buscar');
       button.addEventListener('click', () => {
-         slice.events.emit('ui:modal:open', { title: 'Buscar', form: 'SearchPanel' });
+         slice.events.emit('ui:modal:open', { title: t('Buscar'), form: 'SearchPanel' });
       });
       this.$footer.appendChild(button);
    }

@@ -1,8 +1,9 @@
+import { t, locale } from '../../../Utils/i18n.js';
 import { FINANCE_TYPE } from '../../sections/lifeControlConstants.js';
 
 const TYPE_LABELS = {
-   [FINANCE_TYPE.PAY]: 'Egreso / por pagar',
-   [FINANCE_TYPE.RECEIVE]: 'Ingreso / por cobrar'
+   [FINANCE_TYPE.PAY]: t('Egreso / por pagar'),
+   [FINANCE_TYPE.RECEIVE]: t('Ingreso / por cobrar')
 };
 
 export default class FinanceDetailPanel extends HTMLElement {
@@ -70,7 +71,7 @@ export default class FinanceDetailPanel extends HTMLElement {
       if (Number.isNaN(date.getTime())) {
          return this.formatDate(iso);
       }
-      return date.toLocaleDateString('es-ES', {
+      return date.toLocaleDateString(locale, {
          day: 'numeric',
          month: 'long',
          year: 'numeric'
@@ -83,7 +84,7 @@ export default class FinanceDetailPanel extends HTMLElement {
          return;
       }
       slice.events.emit('ui:modal:open', {
-         title: 'Editar transacción',
+         title: t('Editar transacción'),
          form: 'FinanceForm',
          financeId: item.id
       });
@@ -100,7 +101,7 @@ export default class FinanceDetailPanel extends HTMLElement {
    paint() {
       const item = this.item();
       if (!item) {
-         this.$title.textContent = 'Transacción no encontrada';
+         this.$title.textContent = t('Transacción no encontrada');
          this.$status.textContent = '';
          this.$toggleSettled.hidden = true;
          this.$edit.hidden = true;
@@ -111,7 +112,7 @@ export default class FinanceDetailPanel extends HTMLElement {
       const settled = !!item.settled;
 
       this.$title.textContent = item.description;
-      this.$status.textContent = settled ? (isPay ? 'Pagada' : 'Cobrada') : 'Pendiente';
+      this.$status.textContent = settled ? (isPay ? t('Pagada') : t('Cobrada')) : t('Pendiente');
       this.$status.className = `finance-detail-panel__status finance-detail-panel__status--${settled ? 'done' : 'pending'}`;
 
       this.$type.textContent = TYPE_LABELS[item.type] ?? item.type;
@@ -123,7 +124,7 @@ export default class FinanceDetailPanel extends HTMLElement {
          this.$account.textContent = methodName;
       }
       this.$due.textContent = this.formatDate(item.dueDate);
-      this.$settled.textContent = settled ? (isPay ? 'Pagado' : 'Cobrado') : 'Pendiente';
+      this.$settled.textContent = settled ? (isPay ? t('Pagado') : t('Cobrado')) : t('Pendiente');
       this.$settledAtRow.hidden = !settled;
       this.$settledAt.textContent = this.formatDate(item.settledAt ?? item.dueDate);
       if (this.$noteRow && this.$note) {
@@ -136,11 +137,11 @@ export default class FinanceDetailPanel extends HTMLElement {
       this.$toggleSettled.hidden = false;
       this.$toggleSettled.textContent = settled
          ? isPay
-            ? 'Marcar como pendiente de pago'
-            : 'Marcar como pendiente de cobro'
+            ? t('Marcar como pendiente de pago')
+            : t('Marcar como pendiente de cobro')
          : isPay
-           ? 'Marcar como pagada'
-           : 'Marcar como cobrada';
+           ? t('Marcar como pagada')
+           : t('Marcar como cobrada');
 
       this.$edit.hidden = false;
    }

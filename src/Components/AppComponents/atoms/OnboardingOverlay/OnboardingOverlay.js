@@ -1,72 +1,73 @@
+import { t } from '../../../Utils/i18n.js';
 const STORAGE_KEY = 'lc_onboarded';
 
 const THEME_OPTIONS = [
-   { id: 'Light', label: 'Claro', bg: '#eef6ff', fg: '#0f172a', accent: '#2563eb' },
-   { id: 'Dark', label: 'Oscuro', bg: '#09090b', fg: '#fafafa', accent: '#3b82f6' },
-   { id: 'Pink', label: 'Rosa', bg: '#fff1f5', fg: '#3f1d2e', accent: '#db2777' },
-   { id: 'Purple', label: 'Morado', bg: '#f5f3ff', fg: '#2e1065', accent: '#7c3aed' },
+   { id: 'Light', label: t('Claro'), bg: '#eef6ff', fg: '#0f172a', accent: '#2563eb' },
+   { id: 'Dark', label: t('Oscuro'), bg: '#09090b', fg: '#fafafa', accent: '#3b82f6' },
+   { id: 'Pink', label: t('Rosa'), bg: '#fff1f5', fg: '#3f1d2e', accent: '#db2777' },
+   { id: 'Purple', label: t('Morado'), bg: '#f5f3ff', fg: '#2e1065', accent: '#7c3aed' },
    { id: 'Wine', label: 'Wine', bg: '#ffffff', fg: '#1a0c10', accent: '#6e1224' },
-   { id: 'Slice', label: 'Verde', bg: '#b7cec0', fg: '#171717', accent: '#3f7359' },
-   { id: 'Obsidian', label: 'Obsidiana', bg: '#0b0f19', fg: '#e2e8f0', accent: '#22d3ee' }
+   { id: 'Slice', label: t('Verde'), bg: '#b7cec0', fg: '#171717', accent: '#3f7359' },
+   { id: 'Obsidian', label: t('Obsidiana'), bg: '#0b0f19', fg: '#e2e8f0', accent: '#22d3ee' }
 ];
 
 const STEPS = [
    {
       kicker: 'Life Control',
-      title: 'Tu día, en un solo lugar',
-      text: 'Tareas, tiempo, dinero, compras, notas, hábitos y metas. Todo se guarda en este dispositivo.',
+      title: t('Tu día, en un solo lugar'),
+      text: t('Tareas, tiempo, dinero, compras, notas, hábitos y metas. Todo se guarda en este dispositivo.'),
       askName: true
    },
    {
-      kicker: 'Estilo',
-      title: 'Elige un tema',
-      text: 'Claro, oscuro, rosa, morado, wine o verde. Lo cambias cuando quieras desde Perfil.',
+      kicker: t('Estilo'),
+      title: t('Elige un tema'),
+      text: t('Claro, oscuro, rosa, morado, wine o verde. Lo cambias cuando quieras desde Perfil.'),
       chooseTheme: true
    },
    {
-      kicker: 'Inicio',
-      title: 'Dashboard',
-      text: 'Lo primero son las tareas de hoy. Más abajo, finanzas y compras por separado, el Vision Board y las estadísticas, que se pliegan.'
+      kicker: t('Inicio'),
+      title: t('Dashboard'),
+      text: t('Lo primero son las tareas de hoy. Más abajo, finanzas y compras por separado, el Vision Board y las estadísticas, que se pliegan.')
    },
    {
-      kicker: 'Tiempo',
-      title: 'Planificador',
-      text: 'Las tareas viven en bloques (mañana, tarde, noche). La urgencia las ordena. Si se repiten, al completarlas aparece la siguiente.'
+      kicker: t('Tiempo'),
+      title: t('Planificador'),
+      text: t('Las tareas viven en bloques (mañana, tarde, noche). La urgencia las ordena. Si se repiten, al completarlas aparece la siguiente.')
    },
    {
-      kicker: 'Dinero',
-      title: 'Finanzas',
-      text: 'Cada método (Zelle, efectivo, banco) tiene su saldo. El fondo total es la suma. “Fondo para repartir” es opcional: si lo marcas en un método, al crear otro se puede descontar primero de ese saldo.'
+      kicker: t('Dinero'),
+      title: t('Finanzas'),
+      text: t('Cada método (Zelle, efectivo, banco) tiene su saldo. El fondo total es la suma. “Fondo para repartir” es opcional: si lo marcas en un método, al crear otro se puede descontar primero de ese saldo.')
    },
    {
-      kicker: 'Compras',
-      title: 'Compras',
-      text: 'Artículos con frecuencia, precio y fecha. Al marcar uno como comprado, se registra el egreso en Finanzas.'
+      kicker: t('Compras'),
+      title: t('Compras'),
+      text: t('Artículos con frecuencia, precio y fecha. Al marcar uno como comprado, se registra el egreso en Finanzas.')
    },
    {
-      kicker: 'Notas',
-      title: 'Notas y listas',
-      text: 'Texto o lista. En una lista, toca el texto para editarlo. Fija las importantes, archiva las terminadas y pon un aviso a una hora.'
+      kicker: t('Notas'),
+      title: t('Notas y listas'),
+      text: t('Texto o lista. En una lista, toca el texto para editarlo. Fija las importantes, archiva las terminadas y pon un aviso a una hora.')
    },
    {
-      kicker: 'Constancia',
-      title: 'Hábitos',
-      text: 'Frecuencia, meta de la semana y racha. El botón Enfoque, dentro de Hábitos, deja solo lo que toca hoy.'
+      kicker: t('Constancia'),
+      title: t('Hábitos'),
+      text: t('Frecuencia, meta de la semana y racha. El botón Enfoque, dentro de Hábitos, deja solo lo que toca hoy.')
    },
    {
-      kicker: 'Ahora',
-      title: 'Enfoque',
-      text: 'El botón flotante abre el bloque en el que estás. Marca la tarea y sal cuando termines. En Hábitos muestra los de hoy.'
+      kicker: t('Ahora'),
+      title: t('Enfoque'),
+      text: t('El botón flotante abre el bloque en el que estás. Marca la tarea y sal cuando termines. En Hábitos muestra los de hoy.')
    },
    {
-      kicker: 'Metas',
-      title: 'Vision Board',
-      text: 'Está en el inicio. Cada meta muestra la fecha a la izquierda y, a la derecha, cuántos días faltan.'
+      kicker: t('Metas'),
+      title: t('Vision Board'),
+      text: t('Está en el inicio. Cada meta muestra la fecha a la izquierda y, a la derecha, cuántos días faltan.')
    },
    {
-      kicker: 'Ajustes',
-      title: 'Perfil',
-      text: 'Nombre, tema, avisos del teléfono y una copia de tus datos para pasarlos a otro dispositivo.'
+      kicker: t('Ajustes'),
+      title: t('Perfil'),
+      text: t('Nombre, tema, avisos del teléfono y una copia de tus datos para pasarlos a otro dispositivo.')
    }
 ];
 
@@ -198,7 +199,7 @@ export default class OnboardingOverlay extends HTMLElement {
       }
 
       this.$back.hidden = this._index === 0;
-      this.$next.textContent = this._index === STEPS.length - 1 ? 'Comenzar' : 'Siguiente';
+      this.$next.textContent = this._index === STEPS.length - 1 ? t('Comenzar') : t('Siguiente');
 
       (this._dotEls ?? []).forEach((dot, index) => {
          dot.classList.toggle('onboarding__dot--active', index === this._index);

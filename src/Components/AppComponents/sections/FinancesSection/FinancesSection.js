@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../undo.js';
 import { FINANCE_TYPE } from '../lifeControlConstants.js';
 
@@ -26,7 +27,7 @@ export default class FinancesSection extends HTMLElement {
       this.financeService = slice.getComponent('finance-service');
       this.paymentMethodService = slice.getComponent('payment-method-service');
       if (typeof this.financeService?.getAll !== 'function') {
-         slice.logger.logError('FinancesSection', 'FinanceService no disponible');
+         slice.logger.logError('FinancesSection', t('FinanceService no disponible'));
          return;
       }
 
@@ -115,7 +116,7 @@ export default class FinancesSection extends HTMLElement {
 
    openMethodForm(paymentMethodId = null) {
       slice.events.emit('ui:modal:open', {
-         title: paymentMethodId ? 'Editar método de pago' : 'Nuevo método de pago',
+         title: paymentMethodId ? t('Editar método de pago') : t('Nuevo método de pago'),
          form: 'PaymentMethodForm',
          paymentMethodId
       });
@@ -124,7 +125,7 @@ export default class FinancesSection extends HTMLElement {
    openCashEntry(entryType, paymentMethodId = null) {
       const incoming = entryType === 'receive';
       slice.events.emit('ui:modal:open', {
-         title: incoming ? 'Registrar dinero' : 'Descontar dinero',
+         title: incoming ? t('Registrar dinero') : t('Descontar dinero'),
          form: 'CashEntryForm',
          entryType: incoming ? 'receive' : 'pay',
          paymentMethodId: paymentMethodId && paymentMethodId !== 'all' ? paymentMethodId : null
@@ -137,7 +138,7 @@ export default class FinancesSection extends HTMLElement {
             ? this.paymentMethodService?.getById?.(paymentMethodId)
             : null;
       slice.events.emit('ui:modal:open', {
-         title: method ? `Movimientos · ${method.name}` : 'Movimientos del fondo',
+         title: method ? t('Movimientos · {0}', method.name) : t('Movimientos del fondo'),
          form: 'PaymentMethodLedgerPanel',
          paymentMethodId: paymentMethodId || 'all'
       });
@@ -145,7 +146,7 @@ export default class FinancesSection extends HTMLElement {
 
    openEdit(financeId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Editar transacción',
+         title: t('Editar transacción'),
          form: 'FinanceForm',
          financeId
       });
@@ -153,7 +154,7 @@ export default class FinancesSection extends HTMLElement {
 
    openDetail(financeId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Detalle de transacción',
+         title: t('Detalle de transacción'),
          form: 'FinanceDetailPanel',
          financeId
       });
@@ -179,7 +180,7 @@ export default class FinancesSection extends HTMLElement {
          li.style.setProperty('--account-color', method.color || '#6366f1');
          li.tabIndex = 0;
          li.setAttribute('role', 'button');
-         li.setAttribute('aria-label', `Ver movimientos de ${method.name}`);
+         li.setAttribute('aria-label', t('Ver movimientos de {0}', method.name));
 
          const openLedger = () => this.openMethodLedger(method.id);
          li.addEventListener('click', (event) => {
@@ -241,7 +242,7 @@ export default class FinancesSection extends HTMLElement {
       body.className = 'lc-row__main finances-section__item-body finances-section__item-body--clickable';
       body.tabIndex = 0;
       body.setAttribute('role', 'button');
-      body.setAttribute('aria-label', `Ver detalle: ${item.description}`);
+      body.setAttribute('aria-label', t('Ver detalle: {0}', item.description));
 
       const openDetail = () => this.openDetail(item.id);
       body.addEventListener('click', openDetail);
@@ -265,11 +266,11 @@ export default class FinancesSection extends HTMLElement {
          bits.push(method);
       }
       if (item.settled) {
-         bits.push(item.settledAt ? `${isPay ? 'Pagado' : 'Cobrado'} ${this.formatDate(item.settledAt)}` : isPay ? 'Pagado' : 'Cobrado');
+         bits.push(item.settledAt ? `${isPay ? t('Pagado') : t('Cobrado')} ${this.formatDate(item.settledAt)}` : isPay ? t('Pagado') : t('Cobrado'));
       } else if (item.dueDate) {
-         bits.push(`Vence ${this.formatDate(item.dueDate)}`);
+         bits.push(t('Vence {0}', this.formatDate(item.dueDate)));
       } else {
-         bits.push('Pendiente');
+         bits.push(t('Pendiente'));
       }
       meta.textContent = bits.join(' · ');
 
@@ -287,7 +288,7 @@ export default class FinancesSection extends HTMLElement {
       editBtn.className = 'lc-icon-btn finances-section__edit';
       editBtn.innerHTML =
          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4z" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" stroke-linecap="round"/></svg>';
-      editBtn.setAttribute('aria-label', 'Editar');
+      editBtn.setAttribute('aria-label', t('Editar'));
       editBtn.addEventListener('click', (event) => {
          event.stopPropagation();
          this.openEdit(item.id);
@@ -299,10 +300,10 @@ export default class FinancesSection extends HTMLElement {
       deleteBtn.className = 'lc-icon-btn lc-icon-btn--danger finances-section__delete';
       deleteBtn.innerHTML =
          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M8 7l1 13h6l1-13" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      deleteBtn.setAttribute('aria-label', 'Eliminar');
+      deleteBtn.setAttribute('aria-label', t('Eliminar'));
       deleteBtn.addEventListener('click', (event) => {
          event.stopPropagation();
-         removeWithUndo('Movimiento eliminado', () => this.financeService?.remove?.(item.id));
+         removeWithUndo(t('Movimiento eliminado'), () => this.financeService?.remove?.(item.id));
       });
       row.appendChild(deleteBtn);
 
@@ -352,14 +353,14 @@ export default class FinancesSection extends HTMLElement {
       }
 
       let items = [];
-      let emptyText = 'Sin pendientes por pagar.';
+      let emptyText = t('Sin pendientes por pagar.');
       if (filter === 'receive') {
          items = list.filter((item) => item.type === FINANCE_TYPE.RECEIVE && !item.settled);
-         emptyText = 'Sin pendientes por cobrar.';
+         emptyText = t('Sin pendientes por cobrar.');
          this.$filterTotal.textContent = this.formatMoney(this.pendingTotal(list, FINANCE_TYPE.RECEIVE));
       } else if (filter === 'done') {
          items = list.filter((item) => item.settled);
-         emptyText = 'Sin movimientos hechos.';
+         emptyText = t('Sin movimientos hechos.');
          this.$filterTotal.textContent = `${items.length}`;
       } else {
          items = list.filter((item) => item.type === FINANCE_TYPE.PAY && !item.settled);

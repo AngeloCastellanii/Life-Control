@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    buildModalButtons,
    closeModal,
@@ -61,7 +62,7 @@ export default class HabitForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.habitId ? 'Guardar cambios' : 'Guardar'
+         submitLabel: this.habitId ? t('Guardar cambios') : t('Guardar')
       });
       this._buttonsReady = true;
    }
@@ -134,7 +135,7 @@ export default class HabitForm extends HTMLElement {
          const habitsService = getService('habits-service', ['getById']);
          const habit = habitsService?.getById(this.habitId);
          if (!habit) {
-            showFormError(this.$error, 'No se encontró el hábito.');
+            showFormError(this.$error, t('No se encontró el hábito.'));
             return;
          }
          this.$name.value = habit.name;
@@ -157,13 +158,13 @@ export default class HabitForm extends HTMLElement {
 
       const habitsService = getService('habits-service', ['create', 'edit']);
       if (!habitsService) {
-         showFormError(this.$error, 'Servicio de hábitos no disponible. Recarga la página.');
+         showFormError(this.$error, t('Servicio de hábitos no disponible. Recarga la página.'));
          return;
       }
 
       const name = this.$name.value.trim();
       if (!name) {
-         showFormError(this.$error, 'Escribe un nombre.');
+         showFormError(this.$error, t('Escribe un nombre.'));
          this.$name.focus();
          return;
       }
@@ -189,10 +190,10 @@ export default class HabitForm extends HTMLElement {
             return;
          }
 
-         showFormError(this.$error, 'No se pudo guardar el hábito.');
+         showFormError(this.$error, t('No se pudo guardar el hábito.'));
       } catch (error) {
          console.error('HabitForm submit error:', error);
-         showFormError(this.$error, 'Error al guardar. Intenta de nuevo.');
+         showFormError(this.$error, t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

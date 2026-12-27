@@ -1,3 +1,4 @@
+import { t, locale } from '../../../Utils/i18n.js';
 import { taskInBlockOnDay, taskShowsOnCalendarDay, todayISO } from '../../sections/plannerDates.js';
 import { formatDuration } from '../../../Utils/formatDuration.js';
 import { formatBlockRangeLabel } from '../../../Utils/taskSlotTimes.js';
@@ -143,7 +144,7 @@ export default class FocusOverlay extends HTMLElement {
       this.$toggle.setAttribute('aria-expanded', this._open ? 'true' : 'false');
       this.$toggle.setAttribute(
          'aria-label',
-         this._open ? 'Salir del modo enfoque' : 'Activar modo enfoque'
+         this._open ? t('Salir del modo enfoque') : t('Activar modo enfoque')
       );
       this.$toggle.classList.toggle('lc-focus-toggle--on', this._open);
       if (this._open) {
@@ -173,7 +174,7 @@ export default class FocusOverlay extends HTMLElement {
       const tasks = state.tasks ?? [];
       const now = new Date();
       const today = todayISO();
-      this.$clock.textContent = now.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
+      this.$clock.textContent = now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
 
       const path = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
       if (path === '/habits') {
@@ -193,18 +194,18 @@ export default class FocusOverlay extends HTMLElement {
          this.$label.textContent = block.label;
          this.$range.textContent = formatBlockRangeLabel(block.start, block.end);
          if (live) {
-            this.$caption.textContent = 'Quedan';
+            this.$caption.textContent = t('Quedan');
             this.$remain.textContent = formatCountdown(blockEndDate(block, now) - now);
          } else {
             const start = atToday(block.start);
-            this.$caption.textContent = 'Empieza en';
+            this.$caption.textContent = t('Empieza en');
             this.$remain.textContent = formatCountdown(start - now);
          }
          focusTasks = tasks.filter((task) => task.blockId === block.id && taskInBlockOnDay(task, today));
       } else {
          this.$remain.hidden = true;
          this.$caption.hidden = true;
-         this.$label.textContent = 'Hoy';
+         this.$label.textContent = t('Hoy');
          this.$range.textContent = '';
          focusTasks = tasks.filter((task) => !task.completed && taskShowsOnCalendarDay(task, today));
       }
@@ -218,13 +219,13 @@ export default class FocusOverlay extends HTMLElement {
       const done = due.filter((habit) => (habit.doneDates ?? []).includes(today));
       this.$remain.hidden = true;
       this.$caption.hidden = true;
-      this.$label.textContent = 'Hábitos de hoy';
-      this.$range.textContent = due.length ? `${done.length} de ${due.length}` : '';
+      this.$label.textContent = t('Hábitos de hoy');
+      this.$range.textContent = due.length ? t('{0} de {1}', done.length, due.length) : '';
       this.$progress.hidden = due.length === 0;
       this.$progress.textContent = due.length ? `${done.length} / ${due.length}` : '';
       this.$tasks.innerHTML = '';
       this.$empty.hidden = due.length > 0;
-      this.$empty.textContent = 'Hoy no toca ningún hábito.';
+      this.$empty.textContent = t('Hoy no toca ningún hábito.');
 
       const service = slice.getComponent('habits-service');
       const ordered = [
@@ -247,7 +248,7 @@ export default class FocusOverlay extends HTMLElement {
          mark.type = 'checkbox';
          mark.className = 'lc-focus-task__done';
          mark.checked = checked;
-         mark.setAttribute('aria-label', `Marcar ${habit.name}`);
+         mark.setAttribute('aria-label', t('Marcar {0}', habit.name));
          mark.addEventListener('click', (event) => event.stopPropagation());
          mark.addEventListener('change', () => service?.toggleDate(habit.id, today));
 
@@ -273,7 +274,7 @@ export default class FocusOverlay extends HTMLElement {
       this.$progress.hidden = total === 0;
       this.$progress.textContent = total ? `${completed} / ${total}` : '';
       this.$empty.hidden = total > 0;
-      this.$empty.textContent = 'Nada pendiente.';
+      this.$empty.textContent = t('Nada pendiente.');
 
       const ordered = [...pending, ...done];
       const currentId = pending[0]?.id;
@@ -292,7 +293,7 @@ export default class FocusOverlay extends HTMLElement {
          mark.type = 'checkbox';
          mark.className = 'lc-focus-task__done';
          mark.checked = Boolean(task.completed);
-         mark.setAttribute('aria-label', `Completar ${task.title}`);
+         mark.setAttribute('aria-label', t('Completar {0}', task.title));
          mark.addEventListener('click', (event) => event.stopPropagation());
          mark.addEventListener('change', () => {
             this.taskService?.toggleComplete(task.id, mark.checked);

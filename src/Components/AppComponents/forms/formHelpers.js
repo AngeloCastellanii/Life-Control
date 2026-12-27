@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 export function getService(sliceId, methods = []) {
    const service = slice.getComponent(sliceId);
    if (!service) {
@@ -46,7 +47,7 @@ function formEl(form) {
 }
 
 export async function buildModalButtons(form, options = {}) {
-   const { submitLabel = 'Guardar', onSubmit } = options;
+   const { submitLabel = t('Guardar'), onSubmit } = options;
    const actions = formActionsEl(form);
    if (!actions) {
       return false;
@@ -57,7 +58,7 @@ export async function buildModalButtons(form, options = {}) {
 
    const cancelBtn = await slice.build('Button', {
       ['sliceId']: `${formKey}-cancel`,
-      value: 'Cancelar',
+      value: t('Cancelar'),
       variant: 'outlined',
       ['onClick']: () => closeModal()
    });

@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 const DOCK_KEY = 'lc_float_dock';
 const DRAG_THRESHOLD = 8;
 
@@ -45,7 +46,7 @@ export function ensureFloatDock() {
    dock = document.createElement('div');
    dock.className = 'lc-float-dock';
    dock.setAttribute('role', 'group');
-   dock.setAttribute('aria-label', 'Accesos rápidos');
+   dock.setAttribute('aria-label', t('Accesos rápidos'));
    document.body.appendChild(dock);
    applyDockPosition(dock);
    return dock;

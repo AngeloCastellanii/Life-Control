@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    buildModalButtons,
    closeModal,
@@ -49,11 +50,11 @@ export default class CashEntryForm extends HTMLElement {
       const incoming = this.incoming();
       if (this.$hint) {
          this.$hint.textContent = incoming
-            ? 'Suma esta cantidad al método ahora.'
-            : 'Resta esta cantidad del método ahora.';
+            ? t('Suma esta cantidad al método ahora.')
+            : t('Resta esta cantidad del método ahora.');
       }
       if (this.$name) {
-         this.$name.placeholder = incoming ? 'Sueldo, transferencia…' : 'Supermercado, alquiler…';
+         this.$name.placeholder = incoming ? t('Sueldo, transferencia…') : t('Supermercado, alquiler…');
       }
       if (this.$date && !this.$date.value) {
          this.$date.value = todayISO();
@@ -67,7 +68,7 @@ export default class CashEntryForm extends HTMLElement {
       if (methods.length === 0) {
          const option = document.createElement('option');
          option.value = '';
-         option.textContent = 'Sin métodos';
+         option.textContent = t('Sin métodos');
          this.$account.appendChild(option);
          this.$account.disabled = true;
          return;
@@ -90,7 +91,7 @@ export default class CashEntryForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.incoming() ? 'Registrar' : 'Descontar'
+         submitLabel: this.incoming() ? t('Registrar') : t('Descontar')
       });
       this._buttonsReady = true;
    }
@@ -112,7 +113,7 @@ export default class CashEntryForm extends HTMLElement {
       }
       const financeService = getService('finance-service', ['recordCash']);
       if (!financeService) {
-         showFormError(this.$error, 'Finanzas no está disponible. Recarga la página.');
+         showFormError(this.$error, t('Finanzas no está disponible. Recarga la página.'));
          return;
       }
 
@@ -120,19 +121,19 @@ export default class CashEntryForm extends HTMLElement {
       const amount = Number(String(this.$amount.value).replace(',', '.'));
       const accountId = this.$account.value;
       if (!description) {
-         showFormError(this.$error, 'Escribe el nombre de lo que pagaste o recibiste.');
+         showFormError(this.$error, t('Escribe el nombre de lo que pagaste o recibiste.'));
          return;
       }
       if (!Number.isFinite(amount) || amount <= 0) {
-         showFormError(this.$error, 'Escribe una cantidad mayor a 0.');
+         showFormError(this.$error, t('Escribe una cantidad mayor a 0.'));
          return;
       }
       if (!this.$date.value) {
-         showFormError(this.$error, 'Elige la fecha.');
+         showFormError(this.$error, t('Elige la fecha.'));
          return;
       }
       if (!accountId) {
-         showFormError(this.$error, 'Elige un método de pago.');
+         showFormError(this.$error, t('Elige un método de pago.'));
          return;
       }
 
@@ -148,13 +149,13 @@ export default class CashEntryForm extends HTMLElement {
             note: this.$note.value
          });
          if (!saved) {
-            showFormError(this.$error, 'No se pudo guardar. Revisa los datos.');
+            showFormError(this.$error, t('No se pudo guardar. Revisa los datos.'));
             return;
          }
          closeModal();
       } catch (error) {
          console.error('CashEntryForm submit error:', error);
-         showFormError(this.$error, 'Error al guardar. Intenta de nuevo.');
+         showFormError(this.$error, t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

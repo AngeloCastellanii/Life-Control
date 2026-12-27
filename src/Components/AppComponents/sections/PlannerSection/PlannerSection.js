@@ -1,3 +1,4 @@
+import { t, tn } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../undo.js';
 import { FINANCE_TYPE } from '../lifeControlConstants.js';
 import { domainForTask } from '../domainLookup.js';
@@ -60,7 +61,7 @@ export default class PlannerSection extends HTMLElement {
    async init() {
       this.$addBlock.addEventListener('click', () => {
          slice.events.emit('ui:modal:open', {
-            title: 'Configurar Contenedor de Tiempo',
+            title: t('Configurar Contenedor de Tiempo'),
             form: 'BlockForm'
          });
       });
@@ -187,7 +188,7 @@ export default class PlannerSection extends HTMLElement {
 
    openTaskEdit(taskId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Editar tarea',
+         title: t('Editar tarea'),
          form: 'TaskForm',
          taskId
       });
@@ -195,7 +196,7 @@ export default class PlannerSection extends HTMLElement {
 
    openTaskDetail(taskId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Detalle de tarea',
+         title: t('Detalle de tarea'),
          form: 'TaskDetailPanel',
          taskId
       });
@@ -203,14 +204,14 @@ export default class PlannerSection extends HTMLElement {
 
    openPendingTasks() {
       slice.events.emit('ui:modal:open', {
-         title: 'Tareas pendientes',
+         title: t('Tareas pendientes'),
          form: 'PendingTasksPanel'
       });
    }
 
    async deleteTask(taskId) {
-      if (window.confirm('¿Eliminar esta tarea?')) {
-         await removeWithUndo('Tarea eliminada', () => this.taskService.remove(taskId));
+      if (window.confirm(t('¿Eliminar esta tarea?'))) {
+         await removeWithUndo(t('Tarea eliminada'), () => this.taskService.remove(taskId));
       }
    }
 
@@ -335,9 +336,9 @@ export default class PlannerSection extends HTMLElement {
       this.$moneyPay.hidden = payables.length === 0;
       this.$moneyReceive.hidden = receivables.length === 0;
       this.$moneyShopping.hidden = shoppingItems.length === 0;
-      this.$moneyPay.textContent = `${payables.length} pago${payables.length === 1 ? '' : 's'}`;
-      this.$moneyReceive.textContent = `${receivables.length} cobro${receivables.length === 1 ? '' : 's'}`;
-      this.$moneyShopping.textContent = `${shoppingItems.length} compra${shoppingItems.length === 1 ? '' : 's'}`;
+      this.$moneyPay.textContent = tn(payables.length, '{0} pago', '{0} pagos');
+      this.$moneyReceive.textContent = tn(receivables.length, '{0} cobro', '{0} cobros');
+      this.$moneyShopping.textContent = tn(shoppingItems.length, '{0} compra', '{0} compras');
       this.$moneyLine.hidden = payables.length + receivables.length + shoppingItems.length === 0;
    }
 
@@ -375,10 +376,10 @@ export default class PlannerSection extends HTMLElement {
       this.$blocks.classList.toggle('planner-section__blocks--live', hasNow);
       this.$blocksEmpty.hidden = blocks.length > 0;
       if (this.$blocksEmpty && hidePast && allBlocks.length > 0 && blocks.length === 0) {
-         this.$blocksEmpty.textContent = 'Los bloques de hoy ya pasaron. Puedes mostrarlos en Perfil.';
+         this.$blocksEmpty.textContent = t('Los bloques de hoy ya pasaron. Puedes mostrarlos en Perfil.');
          this.$blocksEmpty.hidden = false;
       } else if (this.$blocksEmpty) {
-         this.$blocksEmpty.textContent = 'Sin bloques. Configura uno arriba.';
+         this.$blocksEmpty.textContent = t('Sin bloques. Configura uno arriba.');
       }
 
       for (const block of blocks) {
@@ -392,10 +393,10 @@ export default class PlannerSection extends HTMLElement {
             block,
             usedMinutes,
             taskCount: blockTasks.length,
-            onRemove: (id) => removeWithUndo('Bloque eliminado', () => this.timeBlockService.remove(id)),
+            onRemove: (id) => removeWithUndo(t('Bloque eliminado'), () => this.timeBlockService.remove(id)),
             onEdit: (id) => {
                slice.events.emit('ui:modal:open', {
-                  title: 'Configurar Contenedor de Tiempo',
+                  title: t('Configurar Contenedor de Tiempo'),
                   form: 'BlockForm',
                   blockId: id
                });
@@ -446,14 +447,14 @@ export default class PlannerSection extends HTMLElement {
             .filter((b) => this.timeBlockService.acceptsTasks(b))
             .map((b) => ({ id: b.id, label: b.label }));
 
-         this.$inboxLabel.textContent = tasks.length === 1 ? '1 sin bloque' : `${tasks.length} sin bloque`;
+         this.$inboxLabel.textContent = t('{0} sin bloque', tasks.length);
          this.$inboxToggle.hidden = tasks.length === 0 && domains.length > 0;
 
          if (domains.length === 0) {
             this.$inboxToggle.hidden = false;
-            this.$inboxLabel.textContent = 'Crea un dominio en Perfil';
+            this.$inboxLabel.textContent = t('Crea un dominio en Perfil');
             this.$inboxOpen = false;
-            this.$empty.textContent = 'Crea un dominio en Perfil primero.';
+            this.$empty.textContent = t('Crea un dominio en Perfil primero.');
             this.$empty.hidden = false;
             this.syncInboxPanel();
             return;
@@ -550,12 +551,12 @@ export default class PlannerSection extends HTMLElement {
          meta.className = 'planner-week__meta';
          const bits = [];
          if (dayTasks.length) {
-            bits.push(`${dayTasks.length} tarea${dayTasks.length === 1 ? '' : 's'}`);
+            bits.push(tn(dayTasks.length, '{0} tarea', '{0} tareas'));
          }
          if (paymentCount) {
-            bits.push(`${paymentCount} pago${paymentCount === 1 ? '' : 's'}`);
+            bits.push(tn(paymentCount, '{0} pago', '{0} pagos'));
          }
-         meta.textContent = bits.join(' · ') || 'Libre';
+         meta.textContent = bits.join(' · ') || t('Libre');
 
          column.append(header, meta);
          column.addEventListener('click', () => this.goToDay(iso));
@@ -601,7 +602,7 @@ export default class PlannerSection extends HTMLElement {
                bits.push(String(dayTasks.length));
             }
             if (financeDue + shoppingDue > 0) {
-               bits.push(`${financeDue + shoppingDue} pago${financeDue + shoppingDue === 1 ? '' : 's'}`);
+               bits.push(tn(financeDue + shoppingDue, '{0} pago', '{0} pagos'));
             }
             meta.textContent = bits.join(' · ');
 

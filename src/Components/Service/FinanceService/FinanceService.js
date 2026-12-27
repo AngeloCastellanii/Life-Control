@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 import { addDays, todayISO } from '../../AppComponents/sections/plannerDates.js';
 
 const STORE = 'finances';
@@ -13,7 +14,7 @@ export default class FinanceService {
    async init() {
       this.storage = slice.getComponent('storage-service');
       if (!this.storage) {
-         throw new Error('StorageService no está disponible');
+         throw new Error(t('StorageService no está disponible'));
       }
       if (!this.storage.db) {
          await this.storage.init();
@@ -79,7 +80,7 @@ export default class FinanceService {
          return Number(balance) || 0;
       }
       if (methods.length > 1) {
-         throw new Error('Ajusta el saldo desde cada método de pago.');
+         throw new Error(t('Ajusta el saldo desde cada método de pago.'));
       }
 
       const value = Number(balance) || 0;

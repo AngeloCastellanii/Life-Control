@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 import { FINANCE_TYPE } from '../FinanceService/FinanceService.js';
 import { addDays, addMonths, toISO, todayISO } from '../../AppComponents/sections/plannerDates.js';
 
@@ -55,7 +56,7 @@ export function getReminderWindowDays(frequency) {
 
 export function getDueStatus(item) {
    if (item?.paused) {
-      return { state: 'paused', label: 'En reposo', priority: 80 };
+      return { state: 'paused', label: t('En reposo'), priority: 80 };
    }
 
    const today = todayISO();
@@ -63,20 +64,20 @@ export function getDueStatus(item) {
 
    if (item.checked) {
       if (next <= today) {
-         return { state: 'renew', label: 'Toca de nuevo', priority: 0 };
+         return { state: 'renew', label: t('Toca de nuevo'), priority: 0 };
       }
       const diff = daysBetween(today, next);
       const window = getReminderWindowDays(item.frequency);
       if (diff <= window) {
          if (diff === 0) {
-            return { state: 'today', label: 'Toca hoy', priority: -5 };
+            return { state: 'today', label: t('Toca hoy'), priority: -5 };
          }
          if (diff === 1) {
-            return { state: 'soon', label: 'Mañana', priority: 1 };
+            return { state: 'soon', label: t('Mañana'), priority: 1 };
          }
-         return { state: 'approaching', label: `En ${diff} días`, priority: diff };
+         return { state: 'approaching', label: t('En {0} días', diff), priority: diff };
       }
-      return { state: 'done', label: `Próximo: ${formatShortDate(next)}`, priority: 5 };
+      return { state: 'done', label: t('Próximo: {0}', formatShortDate(next)), priority: 5 };
    }
 
    const diff = daysBetween(today, next);
@@ -84,17 +85,17 @@ export function getDueStatus(item) {
       const overdue = Math.abs(diff);
       return {
          state: 'overdue',
-         label: overdue === 1 ? 'Vencido ayer' : `Vencido hace ${overdue} días`,
+         label: overdue === 1 ? t('Vencido ayer') : t('Vencido hace {0} días', overdue),
          priority: -10 + overdue
       };
    }
    if (diff === 0) {
-      return { state: 'today', label: 'Toca hoy', priority: -5 };
+      return { state: 'today', label: t('Toca hoy'), priority: -5 };
    }
    if (diff === 1) {
-      return { state: 'soon', label: 'Mañana', priority: 1 };
+      return { state: 'soon', label: t('Mañana'), priority: 1 };
    }
-   return { state: 'upcoming', label: `En ${diff} días`, priority: diff };
+   return { state: 'upcoming', label: t('En {0} días', diff), priority: diff };
 }
 
 function formatShortDate(iso) {
@@ -165,7 +166,7 @@ export default class ShoppingService {
    async init() {
       this.storage = slice.getComponent('storage-service');
       if (!this.storage) {
-         throw new Error('StorageService no está disponible');
+         throw new Error(t('StorageService no está disponible'));
       }
       if (!this.storage.db) {
          await this.storage.init();
@@ -335,7 +336,7 @@ export default class ShoppingService {
       }
 
       const finance = await financeService.create({
-         description: `Compra: ${item.name}`,
+         description: t('Compra: {0}', item.name),
          amount: price,
          type: FINANCE_TYPE.PAY,
          dueDate: today,

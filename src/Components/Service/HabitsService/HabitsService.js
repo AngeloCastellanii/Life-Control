@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 import { addDays, parseISO, startOfWeek, todayISO } from '../../AppComponents/sections/plannerDates.js';
 
 const STORE = 'habits';
@@ -161,7 +162,7 @@ export default class HabitsService {
    async init() {
       this.storage = slice.getComponent('storage-service');
       if (!this.storage) {
-         throw new Error('StorageService no está disponible');
+         throw new Error(t('StorageService no está disponible'));
       }
       if (!this.storage.db) {
          await this.storage.init();

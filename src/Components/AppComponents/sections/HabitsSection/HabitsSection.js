@@ -1,3 +1,4 @@
+import { t, locale, language } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../undo.js';
 import { parseISO, todayISO } from '../plannerDates.js';
 import {
@@ -10,7 +11,10 @@ import {
 } from '../../../Service/HabitsService/HabitsService.js';
 import { paintIconButton } from '../iconButtons.js';
 
-const WEEKDAY = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+// Domingo a sábado, con la letra propia de cada idioma.
+const WEEKDAY = language === 'es'
+   ? ['D', 'L', 'M', 'X', 'J', 'V', 'S']
+   : Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(locale, { weekday: 'narrow' }));
 
 function weekdayLetter(iso) {
    return WEEKDAY[parseISO(iso).getDay()] ?? '';
@@ -18,15 +22,15 @@ function weekdayLetter(iso) {
 
 function frequencyLabel(habit) {
    if (habit.frequency === 'weekdays') {
-      return 'L–V';
+      return `${WEEKDAY[1]}–${WEEKDAY[5]}`;
    }
    if (habit.frequency === 'custom') {
       return (habit.weekdays ?? []).map((day) => WEEKDAY[day]).join('');
    }
    if (habit.frequency === 'weekly') {
-      return `${habit.weeklyTarget}×/sem`;
+      return t('{0}×/sem', habit.weeklyTarget);
    }
-   return 'Diario';
+   return t('Diario');
 }
 
 export default class HabitsSection extends HTMLElement {
@@ -52,7 +56,7 @@ export default class HabitsSection extends HTMLElement {
    async init() {
       this.habitsService = slice.getComponent('habits-service');
       if (!this.habitsService) {
-         slice.logger?.logError?.('HabitsSection', 'HabitsService no disponible');
+         slice.logger?.logError?.('HabitsSection', t('HabitsService no disponible'));
          return;
       }
 
@@ -76,7 +80,7 @@ export default class HabitsSection extends HTMLElement {
 
    openEdit(habitId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Editar hábito',
+         title: t('Editar hábito'),
          form: 'HabitForm',
          habitId
       });
@@ -95,8 +99,8 @@ export default class HabitsSection extends HTMLElement {
       }
       this.$progress.hidden = habits.length === 0;
       this.$progress.textContent = dueToday.length
-         ? `Hoy ${doneToday} de ${dueToday.length}`
-         : 'Hoy no toca ningún hábito';
+         ? t('Hoy {0} de {1}', doneToday, dueToday.length)
+         : t('Hoy no toca ningún hábito');
       for (const button of this.$filters) {
          button.classList.toggle('habits-section__filter--active', button.dataset.habitFilter === this._filter);
       }
@@ -122,10 +126,10 @@ export default class HabitsSection extends HTMLElement {
       this.$empty.hidden = visible.length > 0;
       this.$empty.textContent =
          habits.length === 0
-            ? 'Aún no hay hábitos. El botón + crea el primero.'
+            ? t('Aún no hay hábitos. El botón + crea el primero.')
             : this._filter === 'today'
-              ? 'Hoy no toca ninguno. Mira Todos.'
-              : 'Nada en esta lista.';
+              ? t('Hoy no toca ninguno. Mira Todos.')
+              : t('Nada en esta lista.');
 
       for (const habit of visible) {
          const done = new Set(habit.doneDates);
@@ -155,7 +159,7 @@ export default class HabitsSection extends HTMLElement {
          check.classList.toggle('habits-section__check--on', todayDone);
          check.disabled = habit.paused || !dueToday;
          check.setAttribute('aria-pressed', todayDone ? 'true' : 'false');
-         check.setAttribute('aria-label', todayDone ? `Desmarcar ${habit.name} hoy` : `Marcar ${habit.name} hoy`);
+         check.setAttribute('aria-label', todayDone ? t('Desmarcar {0} hoy', habit.name) : t('Marcar {0} hoy', habit.name));
          check.textContent = '';
          check.addEventListener('click', () => this.habitsService.toggleDate(habit.id, today));
 
@@ -168,10 +172,10 @@ export default class HabitsSection extends HTMLElement {
          meta.className = 'habits-section__meta';
          meta.textContent = [
             frequencyLabel(habit),
-            `${week.done}/${week.target} esta semana`,
-            best ? `récord ${best}d` : null,
+            t('{0}/{1} esta semana', week.done, week.target),
+            best ? t('récord {0}d', best) : null,
             habit.remindAt ? habit.remindAt : null,
-            habit.paused ? 'Pausado' : null
+            habit.paused ? t('Pausado') : null
          ]
             .filter(Boolean)
             .join(' · ');
@@ -185,15 +189,15 @@ export default class HabitsSection extends HTMLElement {
 
          const streakEl = document.createElement('span');
          streakEl.className = 'habits-section__streak';
-         streakEl.textContent = streak ? `${streak} días` : '0';
-         streakEl.title = `Racha ${streak} · récord ${best}`;
+         streakEl.textContent = streak ? t('{0} días', streak) : '0';
+         streakEl.title = t('Racha {0} · récord {1}', streak, best);
 
          row.append(check, text, streakEl);
 
          const strip = document.createElement('div');
          strip.className = 'habits-section__days';
          strip.setAttribute('role', 'group');
-         strip.setAttribute('aria-label', `Últimos 7 días de ${habit.name}`);
+         strip.setAttribute('aria-label', t('Últimos 7 días de {0}', habit.name));
 
          for (const day of days) {
             const on = done.has(day);
@@ -224,20 +228,20 @@ export default class HabitsSection extends HTMLElement {
          actions.className = 'habits-section__more';
          const summary = document.createElement('summary');
          summary.className = 'lc-collapse-summary habits-section__more-summary';
-         summary.textContent = 'Opciones';
+         summary.textContent = t('Opciones');
          const body = document.createElement('div');
          body.className = 'habits-section__actions';
 
          const skipBtn = document.createElement('button');
          skipBtn.type = 'button';
          skipBtn.className = 'habits-section__edit';
-         skipBtn.textContent = skipped.has(today) ? 'Quitar skip' : 'Saltar hoy';
+         skipBtn.textContent = skipped.has(today) ? t('Quitar skip') : t('Saltar hoy');
          skipBtn.addEventListener('click', () => this.habitsService.skipDate(habit.id, today));
 
          const monthBtn = document.createElement('button');
          monthBtn.type = 'button';
          monthBtn.className = 'habits-section__edit';
-         monthBtn.textContent = this._openMonth === habit.id ? 'Ocultar mes' : 'Calendario';
+         monthBtn.textContent = this._openMonth === habit.id ? t('Ocultar mes') : t('Calendario');
          monthBtn.addEventListener('click', () => {
             this._openMonth = this._openMonth === habit.id ? null : habit.id;
             this.renderList();
@@ -246,24 +250,24 @@ export default class HabitsSection extends HTMLElement {
          const pauseBtn = document.createElement('button');
          pauseBtn.type = 'button';
          pauseBtn.className = 'habits-section__edit';
-         pauseBtn.textContent = habit.paused ? 'Reanudar' : 'Pausar';
+         pauseBtn.textContent = habit.paused ? t('Reanudar') : t('Pausar');
          pauseBtn.addEventListener('click', () => this.habitsService.edit(habit.id, { paused: !habit.paused }));
 
          const editBtn = document.createElement('button');
          editBtn.type = 'button';
          editBtn.className = 'lc-icon-btn habits-section__edit';
-         editBtn.setAttribute('aria-label', 'Editar');
+         editBtn.setAttribute('aria-label', t('Editar'));
          paintIconButton(editBtn, 'edit');
          editBtn.addEventListener('click', () => this.openEdit(habit.id));
 
          const deleteBtn = document.createElement('button');
          deleteBtn.type = 'button';
          deleteBtn.className = 'lc-icon-btn lc-icon-btn--danger habits-section__delete';
-         deleteBtn.setAttribute('aria-label', 'Eliminar');
+         deleteBtn.setAttribute('aria-label', t('Eliminar'));
          paintIconButton(deleteBtn, 'delete');
          deleteBtn.addEventListener('click', () => {
-            if (confirm('¿Eliminar este hábito? Se pierde el historial.')) {
-               removeWithUndo('Hábito eliminado', () => this.habitsService.remove(habit.id));
+            if (confirm(t('¿Eliminar este hábito? Se pierde el historial.'))) {
+               removeWithUndo(t('Hábito eliminado'), () => this.habitsService.remove(habit.id));
             }
          });
 

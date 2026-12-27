@@ -77,6 +77,18 @@ La barra tiene cuatro vistas: **Dashboard, Planificador, Finanzas y Perfil**. Co
 - **Avisos:** tareas vencidas, compras, hábitos con hora y notas con recordatorio.
 - **Sin internet:** la app abre desde la caché y muestra la última tasa conocida.
 
+## Idiomas
+
+Español, inglés e italiano. Por defecto se usa el idioma del dispositivo (inglés si no es ninguno de los tres) y se cambia en Perfil.
+
+- `src/Components/Utils/i18n.js`: `t(texto, ...valores)`. La clave es el texto en español.
+- `src/Components/Utils/i18nDictionary.js`: una línea por texto, `español|inglés|italiano`.
+- Al añadir un texto nuevo, envuélvelo en `t()` (las plantillas HTML se traducen solas) y añade su línea.
+
+Las fechas y horas usan la zona horaria del dispositivo.
+
+---
+
 ## Temas
 
 Se eligen en Perfil o en la guía inicial. La preferencia se guarda en `localStorage` (`sliceTheme`).
@@ -93,7 +105,7 @@ Se eligen en Perfil o en la guía inicial. La preferencia se guarda en `localSto
 
 El antiguo tema `DarkRed` pasa solo a `Wine`.
 
-`styles/lifeControl.design.css` es la capa visual común a todos los temas: superficies, tipografía (Outfit y Fraunces, servidas desde `src/App/fonts/`), Dashboard y botones flotantes. Toma los colores de cada tema.
+`styles/lifeControl.design.css` es la capa visual común a todos los temas: superficies, Dashboard y botones flotantes. Toma los colores de cada tema.
 
 ---
 

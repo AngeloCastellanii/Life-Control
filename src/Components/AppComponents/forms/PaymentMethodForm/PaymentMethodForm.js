@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    buildModalButtons,
    closeModal,
@@ -62,7 +63,7 @@ export default class PaymentMethodForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.paymentMethodId ? 'Guardar' : 'Añadir método'
+         submitLabel: this.paymentMethodId ? t('Guardar') : t('Añadir método')
       });
       this._buttonsReady = true;
    }
@@ -86,7 +87,7 @@ export default class PaymentMethodForm extends HTMLElement {
       if (this.paymentMethodId) {
          const method = service?.getById?.(this.paymentMethodId);
          if (!method) {
-            showFormError(this.$error, 'No se encontró el método.');
+            showFormError(this.$error, t('No se encontró el método.'));
             return;
          }
          this.$name.value = method.name;
@@ -111,7 +112,7 @@ export default class PaymentMethodForm extends HTMLElement {
       }
       const service = getService('payment-method-service', ['create', 'edit']);
       if (!service) {
-         showFormError(this.$error, 'Servicio no disponible.');
+         showFormError(this.$error, t('Servicio no disponible.'));
          return;
       }
 
@@ -119,11 +120,11 @@ export default class PaymentMethodForm extends HTMLElement {
       const balance = Number(String(this.$balance.value).replace(',', '.'));
       const isPool = Boolean(this.$pool?.checked);
       if (!name) {
-         showFormError(this.$error, 'Ingresa un nombre.');
+         showFormError(this.$error, t('Ingresa un nombre.'));
          return;
       }
       if (!Number.isFinite(balance)) {
-         showFormError(this.$error, 'Ingresa un saldo válido.');
+         showFormError(this.$error, t('Ingresa un saldo válido.'));
          return;
       }
 
@@ -138,9 +139,9 @@ export default class PaymentMethodForm extends HTMLElement {
             closeModal();
             return;
          }
-         showFormError(this.$error, 'No se pudo guardar.');
+         showFormError(this.$error, t('No se pudo guardar.'));
       } catch (error) {
-         showFormError(this.$error, error.message || 'Error al guardar.');
+         showFormError(this.$error, error.message || t('Error al guardar.'));
       } finally {
          this._submitting = false;
       }

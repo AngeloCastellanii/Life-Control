@@ -1,11 +1,12 @@
+import { t } from '../../../Utils/i18n.js';
 const MODAL_BY_PATH = {
-   '/': { title: 'Nueva tarea en inbox', form: 'TaskForm' },
-   '/planner': { title: 'Nueva tarea', form: 'TaskForm' },
-   '/finances': { title: 'Nueva transacción', form: 'FinanceForm' },
-   '/shopping': { title: 'Nuevo artículo', form: 'ShoppingForm' },
-   '/notes': { title: 'Nueva nota', form: 'NoteForm' },
-   '/habits': { title: 'Nuevo hábito', form: 'HabitForm' },
-   '/vision': { title: 'Nueva meta', form: 'VisionForm' }
+   '/': { title: t('Nueva tarea en inbox'), form: 'TaskForm' },
+   '/planner': { title: t('Nueva tarea'), form: 'TaskForm' },
+   '/finances': { title: t('Nueva transacción'), form: 'FinanceForm' },
+   '/shopping': { title: t('Nuevo artículo'), form: 'ShoppingForm' },
+   '/notes': { title: t('Nueva nota'), form: 'NoteForm' },
+   '/habits': { title: t('Nuevo hábito'), form: 'HabitForm' },
+   '/vision': { title: t('Nueva meta'), form: 'VisionForm' }
 };
 
 export default class Fab extends HTMLElement {

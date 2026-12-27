@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import { formatTaskSlotLabel } from '../../../Utils/taskSlotTimes.js';
 import { formatDuration } from '../../../Utils/formatDuration.js';
 
@@ -88,7 +89,7 @@ export default class TaskCard extends HTMLElement {
       if (blocks.length === 0) {
          const option = document.createElement('option');
          option.value = '';
-         option.textContent = 'Sin bloques';
+         option.textContent = t('Sin bloques');
          this.$blockSelect.appendChild(option);
          this.$blockSelect.disabled = true;
          this.$assignBtn.disabled = true;
@@ -170,9 +171,9 @@ export default class TaskCard extends HTMLElement {
 }
 
 const URGENCY_LABELS = {
-   high: 'Alta',
-   medium: 'Media',
-   low: 'Baja'
+   high: t('Alta'),
+   medium: t('Media'),
+   low: t('Baja')
 };
 
 customElements.define('slice-task-card', TaskCard);

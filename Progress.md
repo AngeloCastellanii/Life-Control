@@ -71,7 +71,8 @@ Las fechas que se guardaron antes del arreglo no se modifican.
 ## Rediseño visual (27/12/2026)
 
 - Capa común en `styles/lifeControl.design.css`: superficies sin brillo, títulos sin icono, Dashboard compacto, acciones discretas y botones flotantes en fila.
-- Las tipografías Outfit y Fraunces no cargaban; ahora van dentro de la app. Caché `life-control-v10`.
+- Se mantiene la tipografía del sistema. Caché `life-control-v12`.
+- Idiomas es/en/it (ver README). Pendiente: Supabase (cuentas y respaldo en la nube).
 - `ModalShell` no aplica la clase `app-shell--modal-open` (visto, sin corregir).
 
 ## Pendiente

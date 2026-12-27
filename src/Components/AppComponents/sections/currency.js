@@ -1,10 +1,11 @@
+import { t } from '../../Utils/i18n.js';
 const STORAGE_KEY = 'lc_currency';
 const DEFAULT_CURRENCY = 'VES';
 
 export const CURRENCIES = [
-   { code: 'VES', label: 'Bolívares (Bs)' },
-   { code: 'EUR', label: 'Euro (€)' },
-   { code: 'USD', label: 'Dólar (US$)' }
+   { code: 'VES', label: t('Bolívares (Bs)') },
+   { code: 'EUR', label: t('Euro (€)') },
+   { code: 'USD', label: t('Dólar (US$)') }
 ];
 
 export function getPreferredCurrency() {

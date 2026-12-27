@@ -1,10 +1,11 @@
+import { t } from '../../Utils/i18n.js';
 const STORE = 'domains';
 
 export default class DomainService {
    async init() {
       this.storage = slice.getComponent('storage-service');
       if (!this.storage) {
-         throw new Error('StorageService no está disponible');
+         throw new Error(t('StorageService no está disponible'));
       }
       if (!this.storage.db) {
          await this.storage.init();

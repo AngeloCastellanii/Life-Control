@@ -1,3 +1,4 @@
+import { t, locale } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../undo.js';
 import { paintIconButton } from '../iconButtons.js';
 import { todayISO } from '../plannerDates.js';
@@ -10,12 +11,12 @@ function formatTarget(iso) {
    if (Number.isNaN(date.getTime())) {
       return '';
    }
-   return date.toLocaleDateString('es', { day: '2-digit', month: 'short', year: 'numeric' });
+   return date.toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 function daysUntilLabel(iso, achieved) {
    if (achieved) {
-      return 'Lograda';
+      return t('Lograda');
    }
    const target = new Date(`${iso}T12:00:00`);
    if (Number.isNaN(target.getTime())) {
@@ -25,18 +26,18 @@ function daysUntilLabel(iso, achieved) {
    today.setHours(12, 0, 0, 0);
    const days = Math.round((target.getTime() - today.getTime()) / 86400000);
    if (days > 1) {
-      return `${days} días`;
+      return t('{0} días', days);
    }
    if (days === 1) {
-      return '1 día';
+      return t('{0} día', 1);
    }
    if (days === 0) {
-      return 'Hoy';
+      return t('Hoy');
    }
    if (days === -1) {
-      return 'Hace 1 día';
+      return t('Hace 1 día');
    }
-   return `Hace ${Math.abs(days)} días`;
+   return t('Hace {0} días', Math.abs(days));
 }
 
 function getImages(item) {
@@ -64,7 +65,7 @@ export default class VisionSection extends HTMLElement {
    async init() {
       this.service = slice.getComponent('vision-service');
       if (!this.service) {
-         slice.logger?.logError?.('VisionSection', 'VisionService no disponible');
+         slice.logger?.logError?.('VisionSection', t('VisionService no disponible'));
          return;
       }
 
@@ -80,7 +81,7 @@ export default class VisionSection extends HTMLElement {
 
    openEdit(id) {
       slice.events.emit('ui:modal:open', {
-         title: 'Editar meta',
+         title: t('Editar meta'),
          form: 'VisionForm',
          visionId: id
       });
@@ -98,12 +99,12 @@ export default class VisionSection extends HTMLElement {
       root.className = 'vision-lightbox';
       root.setAttribute('role', 'dialog');
       root.setAttribute('aria-modal', 'true');
-      root.setAttribute('aria-label', 'Vista de imagen');
+      root.setAttribute('aria-label', t('Vista de imagen'));
 
       const backdrop = document.createElement('button');
       backdrop.type = 'button';
       backdrop.className = 'vision-lightbox__backdrop';
-      backdrop.setAttribute('aria-label', 'Cerrar');
+      backdrop.setAttribute('aria-label', t('Cerrar'));
       backdrop.addEventListener('click', () => this.closeLightbox());
 
       const figure = document.createElement('div');
@@ -111,12 +112,12 @@ export default class VisionSection extends HTMLElement {
 
       const img = document.createElement('img');
       img.className = 'vision-lightbox__img';
-      img.alt = 'Foto ampliada';
+      img.alt = t('Foto ampliada');
 
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'lc-icon-btn vision-lightbox__close';
-      closeBtn.setAttribute('aria-label', 'Cerrar');
+      closeBtn.setAttribute('aria-label', t('Cerrar'));
       paintIconButton(closeBtn, 'close');
       closeBtn.addEventListener('click', () => this.closeLightbox());
 
@@ -143,7 +144,7 @@ export default class VisionSection extends HTMLElement {
          prevBtn = document.createElement('button');
          prevBtn.type = 'button';
          prevBtn.className = 'lc-icon-btn vision-lightbox__nav vision-lightbox__nav--prev';
-         prevBtn.setAttribute('aria-label', 'Anterior');
+         prevBtn.setAttribute('aria-label', t('Anterior'));
          paintIconButton(prevBtn, 'prev');
          prevBtn.addEventListener('click', (event) => {
             event.stopPropagation();
@@ -154,7 +155,7 @@ export default class VisionSection extends HTMLElement {
          nextBtn = document.createElement('button');
          nextBtn.type = 'button';
          nextBtn.className = 'lc-icon-btn vision-lightbox__nav vision-lightbox__nav--next';
-         nextBtn.setAttribute('aria-label', 'Siguiente');
+         nextBtn.setAttribute('aria-label', t('Siguiente'));
          paintIconButton(nextBtn, 'next');
          nextBtn.addEventListener('click', (event) => {
             event.stopPropagation();
@@ -211,7 +212,7 @@ export default class VisionSection extends HTMLElement {
          const cell = document.createElement('button');
          cell.type = 'button';
          cell.className = 'vision-section__cell';
-         cell.setAttribute('aria-label', `Ver foto ${index + 1} de ${title}`);
+         cell.setAttribute('aria-label', t('Ver foto {0} de {1}', index + 1, title));
 
          const img = document.createElement('img');
          img.src = src;
@@ -228,7 +229,7 @@ export default class VisionSection extends HTMLElement {
          check.type = 'button';
          check.className = 'vision-section__check';
          check.setAttribute('aria-pressed', String(done));
-         check.setAttribute('aria-label', `Foto ${index + 1} de ${title} lograda`);
+         check.setAttribute('aria-label', t('Foto {0} de {1} lograda', index + 1, title));
          check.textContent = '✓';
          check.addEventListener('click', () => this.service.toggleImageDone(item.id, index));
 
@@ -239,7 +240,7 @@ export default class VisionSection extends HTMLElement {
             label.className = 'vision-section__caption';
             label.textContent = name;
             tile.appendChild(label);
-            check.setAttribute('aria-label', `${name}: lograda`);
+            check.setAttribute('aria-label', t('{0}: lograda', name));
          }
          media.appendChild(tile);
       });
@@ -277,7 +278,7 @@ export default class VisionSection extends HTMLElement {
          if (doneCount > 0) {
             const progress = document.createElement('p');
             progress.className = 'vision-section__progress';
-            progress.textContent = `${doneCount} de ${images.length} ${images.length === 1 ? 'lograda' : 'logradas'}`;
+            progress.textContent = t(images.length === 1 ? '{0} de {1} lograda' : '{0} de {1} logradas', doneCount, images.length);
             body.appendChild(progress);
          }
 
@@ -314,24 +315,24 @@ export default class VisionSection extends HTMLElement {
          const achieveBtn = document.createElement('button');
          achieveBtn.type = 'button';
          achieveBtn.className = 'vision-section__achieve';
-         achieveBtn.textContent = item.achieved ? '✓ Lograda' : 'Marcar lograda';
+         achieveBtn.textContent = item.achieved ? t('✓ Lograda') : t('Marcar lograda');
          achieveBtn.addEventListener('click', () => this.service.toggleAchieved(item.id));
 
          const editBtn = document.createElement('button');
          editBtn.type = 'button';
          editBtn.className = 'lc-icon-btn vision-section__edit';
-         editBtn.setAttribute('aria-label', 'Editar');
+         editBtn.setAttribute('aria-label', t('Editar'));
          paintIconButton(editBtn, 'edit');
          editBtn.addEventListener('click', () => this.openEdit(item.id));
 
          const deleteBtn = document.createElement('button');
          deleteBtn.type = 'button';
          deleteBtn.className = 'lc-icon-btn lc-icon-btn--danger vision-section__delete';
-         deleteBtn.setAttribute('aria-label', 'Eliminar');
+         deleteBtn.setAttribute('aria-label', t('Eliminar'));
          paintIconButton(deleteBtn, 'delete');
          deleteBtn.addEventListener('click', () => {
-            if (confirm('¿Eliminar esta meta del Vision Board?')) {
-               removeWithUndo('Meta eliminada', () => this.service.remove(item.id));
+            if (confirm(t('¿Eliminar esta meta del Vision Board?'))) {
+               removeWithUndo(t('Meta eliminada'), () => this.service.remove(item.id));
             }
          });
 

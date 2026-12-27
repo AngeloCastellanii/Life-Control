@@ -10,9 +10,20 @@ window.lifeControlReady = new Promise((resolve) => {
 });
 
 import Slice from '/Slice/Slice.js';
+import { language, t, translateDom } from '../Components/Utils/i18n.js';
+
+document.documentElement.lang = language;
+
+// Todas las plantillas pasan por aquí: se traducen antes de pintar datos.
+const attachTemplate = slice.attachTemplate.bind(slice);
+slice.attachTemplate = (component) => {
+   const result = attachTemplate(component);
+   translateDom(component);
+   return result;
+};
 
 slice.router.afterEach((to) => {
-   document.title = `${to.metadata?.title ?? 'Life Control'} · Life Control`;
+   document.title = `${t(to.metadata?.title ?? 'Life Control')} · Life Control`;
    window.setTimeout(syncOfflineCache, 600);
 });
 

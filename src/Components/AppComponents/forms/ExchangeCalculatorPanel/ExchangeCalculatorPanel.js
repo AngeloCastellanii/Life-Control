@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 export default class ExchangeCalculatorPanel extends HTMLElement {
    static props = {
    };
@@ -42,7 +43,7 @@ export default class ExchangeCalculatorPanel extends HTMLElement {
    paintRate() {
       const info = this.rateInfo();
       if (!info) {
-         this.$rateLabel.textContent = 'Tasa no disponible.';
+         this.$rateLabel.textContent = t('Tasa no disponible.');
          this.$currency.textContent = '';
          return;
       }

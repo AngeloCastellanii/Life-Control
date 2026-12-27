@@ -1,1 +1,1 @@
-export const STYLE_VERSION = '1798410078299';
+export const STYLE_VERSION = '1798411315801';

@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 export function domainForTask(domainId, domainService = null) {
    const service = domainService ?? slice.getComponent('domain-service');
    const fromService = service?.getById?.(domainId);
@@ -6,7 +7,7 @@ export function domainForTask(domainId, domainService = null) {
 
    return {
       id: domainId,
-      name: domain?.name ?? 'Sin dominio',
+      name: domain?.name ?? t('Sin dominio'),
       color: domain?.color ?? '#71717a'
    };
 }

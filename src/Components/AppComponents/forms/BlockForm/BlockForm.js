@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import { BLOCK_RULE } from '../../sections/lifeControlConstants.js';
 import { closeModal, getService } from '../formHelpers.js';
 import { formatDuration } from '../../../Utils/formatDuration.js';
@@ -51,13 +52,13 @@ export default class BlockForm extends HTMLElement {
       this.$actions.innerHTML = '';
       const cancelBtn = await slice.build('Button', {
          sliceId: `${this.sliceId}-cancel`,
-         value: 'Cancelar',
+         value: t('Cancelar'),
          variant: 'outlined',
          onClick: () => closeModal()
       });
       const submitBtn = await slice.build('Button', {
          sliceId: `${this.sliceId}-submit`,
-         value: this.blockId ? 'Guardar cambios' : 'Guardar y Cerrar',
+         value: this.blockId ? t('Guardar cambios') : t('Guardar y Cerrar'),
          variant: 'filled',
          onClick: () => this.$form.requestSubmit()
       });
@@ -117,7 +118,7 @@ export default class BlockForm extends HTMLElement {
    loadBlock(blockId) {
       const block = this.findBlock(blockId);
       if (!block) {
-         this.showError('No se encontró el bloque.');
+         this.showError(t('No se encontró el bloque.'));
          return;
       }
 
@@ -147,7 +148,7 @@ export default class BlockForm extends HTMLElement {
       if (valid) {
          this.$error.hidden = true;
       }
-      this.$end.setCustomValidity(valid ? '' : 'Hora de término inválida');
+      this.$end.setCustomValidity(valid ? '' : t('Hora de término inválida'));
    }
 
    async handleSubmit() {
@@ -157,13 +158,13 @@ export default class BlockForm extends HTMLElement {
 
       this.timeBlockService = this.getTimeBlockService();
       if (!this.timeBlockService) {
-         this.showError('Servicio de bloques no disponible. Recarga la página.');
+         this.showError(t('Servicio de bloques no disponible. Recarga la página.'));
          return;
       }
 
       const label = this.$labelInput.value.trim();
       if (!label) {
-         this.showError('Ingresa un nombre para el bloque.');
+         this.showError(t('Ingresa un nombre para el bloque.'));
          return;
       }
 
@@ -171,7 +172,7 @@ export default class BlockForm extends HTMLElement {
       const end = this.$end.value;
       const duration = minutesBetween(start, end);
       if (duration < 15) {
-         this.showError('La hora de término debe ser posterior a la de inicio (mín. 15 min).');
+         this.showError(t('La hora de término debe ser posterior a la de inicio (mín. 15 min).'));
          return;
       }
 
@@ -193,10 +194,10 @@ export default class BlockForm extends HTMLElement {
             return;
          }
 
-         this.showError('No se pudo guardar el bloque. Revisa los datos e intenta de nuevo.');
+         this.showError(t('No se pudo guardar el bloque. Revisa los datos e intenta de nuevo.'));
       } catch (error) {
          console.error('BlockForm submit error:', error);
-         this.showError('Error al guardar. Intenta de nuevo.');
+         this.showError(t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

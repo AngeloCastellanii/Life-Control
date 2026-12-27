@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 const INBOX_KEY = 'lc_notification_inbox';
 const ENABLED_KEY = 'lc_notifications_enabled';
 const MAX_INBOX = 40;
@@ -68,7 +69,7 @@ export function addNotificationToInbox(entry) {
    const next = [
       {
          id,
-         title: entry.title || 'Recordatorio',
+         title: entry.title || t('Recordatorio'),
          body: entry.body || '',
          route: entry.route || '/',
          createdAt: entry.createdAt ?? Date.now(),

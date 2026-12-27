@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import {
    buildModalButtons,
    closeModal,
@@ -53,7 +54,7 @@ export default class FinanceForm extends HTMLElement {
       }
       const methods = getService('payment-method-service', ['getAll'])?.getAll() ?? [];
       const previous = this.$accountSelect.value;
-      this.$accountSelect.innerHTML = '<option value="">Selecciona un método</option>';
+      this.$accountSelect.innerHTML = `<option value="">${t('Selecciona un método')}</option>`;
       for (const method of methods) {
          const option = document.createElement('option');
          option.value = method.id;
@@ -72,7 +73,7 @@ export default class FinanceForm extends HTMLElement {
          return;
       }
       const domains = getService('domain-service', ['getAll'])?.getAll() ?? [];
-      this.$domainSelect.innerHTML = '<option value="">Sin dominio</option>';
+      this.$domainSelect.innerHTML = `<option value="">${t('Sin dominio')}</option>`;
       for (const domain of domains) {
          const option = document.createElement('option');
          option.value = domain.id;
@@ -85,7 +86,7 @@ export default class FinanceForm extends HTMLElement {
       const financeService = getService('finance-service', ['getAll']);
       const item = financeService?.getAll().find((entry) => entry.id === financeId);
       if (!item) {
-         showFormError(this.$error, 'No se encontró la transacción.');
+         showFormError(this.$error, t('No se encontró la transacción.'));
          return;
       }
 
@@ -106,7 +107,7 @@ export default class FinanceForm extends HTMLElement {
          return;
       }
       await buildModalButtons(this, {
-         submitLabel: this.financeId ? 'Guardar cambios' : 'Guardar'
+         submitLabel: this.financeId ? t('Guardar cambios') : t('Guardar')
       });
       this._buttonsReady = true;
    }
@@ -129,7 +130,7 @@ export default class FinanceForm extends HTMLElement {
 
       const financeService = getService('finance-service', ['create', 'edit']);
       if (!financeService) {
-         showFormError(this.$error, 'Servicio de finanzas no disponible. Recarga la página.');
+         showFormError(this.$error, t('Servicio de finanzas no disponible. Recarga la página.'));
          return;
       }
 
@@ -137,15 +138,15 @@ export default class FinanceForm extends HTMLElement {
       const amount = Number(String(this.$amountInput.value).replace(',', '.'));
       const accountId = this.$accountSelect?.value || null;
       if (!description) {
-         showFormError(this.$error, 'Ingresa una descripción.');
+         showFormError(this.$error, t('Ingresa una descripción.'));
          return;
       }
       if (!Number.isFinite(amount) || amount <= 0) {
-         showFormError(this.$error, 'Ingresa un monto válido mayor a 0.');
+         showFormError(this.$error, t('Ingresa un monto válido mayor a 0.'));
          return;
       }
       if (!accountId) {
-         showFormError(this.$error, 'Elige un método de pago. Si no tienes, añade uno en Finanzas.');
+         showFormError(this.$error, t('Elige un método de pago. Si no tienes, añade uno en Finanzas.'));
          return;
       }
 
@@ -170,10 +171,10 @@ export default class FinanceForm extends HTMLElement {
             return;
          }
 
-         showFormError(this.$error, 'No se pudo guardar la transacción. Intenta de nuevo.');
+         showFormError(this.$error, t('No se pudo guardar la transacción. Intenta de nuevo.'));
       } catch (error) {
          console.error('FinanceForm submit error:', error);
-         showFormError(this.$error, 'Error al guardar. Intenta de nuevo.');
+         showFormError(this.$error, t('Error al guardar. Intenta de nuevo.'));
       } finally {
          this._submitting = false;
       }

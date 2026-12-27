@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import { closeModal } from '../formHelpers.js';
 
 function normalize(text) {
@@ -9,16 +10,16 @@ function normalize(text) {
 }
 
 const VIEWS = [
-   { kind: 'Vista', text: 'Dashboard', sub: 'Resumen del día', route: '/', aliases: ['inicio', 'home', 'resumen'] },
-   { kind: 'Vista', text: 'Planificador', sub: 'Tareas y bloques', route: '/planner', aliases: ['planner', 'tareas', 'agenda'] },
-   { kind: 'Vista', text: 'Finanzas', sub: 'Pagos y cobros', route: '/finances', aliases: ['dinero', 'pagos', 'cobros'] },
-   { kind: 'Vista', text: 'Compras', sub: 'Lista de compras', route: '/shopping', aliases: ['shopping', 'super'] },
-   { kind: 'Vista', text: 'Notas', sub: 'Notas y recordatorios', route: '/notes', aliases: ['nota', 'lista'] },
-   { kind: 'Vista', text: 'Hábitos', sub: 'Racha y calendario', route: '/habits', aliases: ['habito', 'habitos', 'racha'] },
-   { kind: 'Vista', text: 'Enfoque', sub: 'Flotante del bloque actual', route: '/', aliases: ['focus', 'concentracion'], openFocus: true },
-   { kind: 'Vista', text: 'Estadísticas', sub: 'En el dashboard', route: '/', aliases: ['stats', 'estadisticas'], hash: 'dashboard-stats' },
-   { kind: 'Vista', text: 'Vision Board', sub: 'Metas visuales', route: '/vision', aliases: ['vision', 'metas', 'sueños'] },
-   { kind: 'Vista', text: 'Perfil', sub: 'Ajustes y dominios', route: '/settings', aliases: ['settings', 'ajustes', 'configuracion'] }
+   { kind: t('Vista'), text: t('Dashboard'), sub: t('Resumen del día'), route: '/', aliases: ['inicio', 'home', 'resumen'] },
+   { kind: t('Vista'), text: t('Planificador'), sub: t('Tareas y bloques'), route: '/planner', aliases: ['planner', 'tareas', 'agenda'] },
+   { kind: t('Vista'), text: t('Finanzas'), sub: t('Pagos y cobros'), route: '/finances', aliases: ['dinero', 'pagos', 'cobros'] },
+   { kind: t('Vista'), text: t('Compras'), sub: t('Lista de compras'), route: '/shopping', aliases: ['shopping', 'super'] },
+   { kind: t('Vista'), text: t('Notas'), sub: t('Notas y recordatorios'), route: '/notes', aliases: ['nota', 'lista'] },
+   { kind: t('Vista'), text: t('Hábitos'), sub: t('Racha y calendario'), route: '/habits', aliases: ['habito', 'habitos', 'racha'] },
+   { kind: t('Vista'), text: t('Enfoque'), sub: t('Flotante del bloque actual'), route: '/', aliases: ['focus', 'concentracion'], openFocus: true },
+   { kind: t('Vista'), text: t('Estadísticas'), sub: t('En el dashboard'), route: '/', aliases: ['stats', 'estadisticas'], hash: 'dashboard-stats' },
+   { kind: t('Vista'), text: t('Vision Board'), sub: t('Metas visuales'), route: '/vision', aliases: ['vision', 'metas', t('sueños')] },
+   { kind: t('Vista'), text: t('Perfil'), sub: t('Ajustes y dominios'), route: '/settings', aliases: ['settings', 'ajustes', 'configuracion'] }
 ];
 
 export default class SearchPanel extends HTMLElement {
@@ -46,47 +47,47 @@ export default class SearchPanel extends HTMLElement {
 
       for (const task of state.tasks ?? []) {
          items.push({
-            kind: 'Tarea',
+            kind: t('Tarea'),
             text: task.title,
-            sub: task.completed ? 'Completada' : 'Pendiente',
+            sub: task.completed ? t('Completada') : t('Pendiente'),
             route: '/planner'
          });
       }
       for (const finance of state.finances ?? []) {
          items.push({
-            kind: finance.type === 'receive' ? 'Cobro' : 'Pago',
+            kind: finance.type === 'receive' ? t('Cobro') : t('Pago'),
             text: finance.description,
             sub: `$${(Number(finance.amount) || 0).toFixed(2)}`,
             route: '/finances'
          });
       }
       for (const item of state.shopping ?? []) {
-         items.push({ kind: 'Compra', text: item.name, sub: '', route: '/shopping' });
+         items.push({ kind: t('Compra'), text: item.name, sub: '', route: '/shopping' });
       }
       for (const note of state.notes ?? []) {
          const checklistText = (note.checklist ?? []).map((i) => i.text).join(' ');
          items.push({
-            kind: note.type === 'list' ? 'Lista' : 'Nota',
+            kind: note.type === 'list' ? t('Lista') : t('Nota'),
             text: note.title,
             sub: note.archived
-               ? 'Archivada'
+               ? t('Archivada')
                : note.body?.slice(0, 60) || checklistText.slice(0, 60) || '',
             route: '/notes'
          });
       }
       for (const habit of state.habits ?? []) {
-         items.push({ kind: 'Hábito', text: habit.name, sub: '', route: '/habits' });
+         items.push({ kind: t('Hábito'), text: habit.name, sub: '', route: '/habits' });
       }
       for (const vision of state.vision ?? []) {
          items.push({
-            kind: 'Meta',
+            kind: t('Meta'),
             text: vision.title,
-            sub: vision.achieved ? 'Lograda' : vision.description?.slice(0, 60) || '',
+            sub: vision.achieved ? t('Lograda') : vision.description?.slice(0, 60) || '',
             route: '/vision'
          });
       }
       for (const domain of state.domains ?? []) {
-         items.push({ kind: 'Dominio', text: domain.name, sub: '', route: '/settings' });
+         items.push({ kind: t('Dominio'), text: domain.name, sub: '', route: '/settings' });
       }
 
       return items;
@@ -121,7 +122,7 @@ export default class SearchPanel extends HTMLElement {
 
       if (matches.length === 0) {
          this.$empty.hidden = false;
-         this.$empty.textContent = query ? 'Sin resultados.' : 'Escribe para buscar vistas o contenido.';
+         this.$empty.textContent = query ? t('Sin resultados.') : t('Escribe para buscar vistas o contenido.');
          return;
       }
 
@@ -130,14 +131,14 @@ export default class SearchPanel extends HTMLElement {
       if (!query) {
          const hint = document.createElement('li');
          hint.className = 'search-panel__hint';
-         hint.textContent = 'Vistas';
+         hint.textContent = t('Vistas');
          this.$results.appendChild(hint);
       }
 
       for (const match of matches.slice(0, 40)) {
          const li = document.createElement('li');
          li.className = 'search-panel__result';
-         if (match.kind === 'Vista') {
+         if (match.kind === t('Vista')) {
             li.classList.add('search-panel__result--view');
          }
          li.setAttribute('role', 'button');

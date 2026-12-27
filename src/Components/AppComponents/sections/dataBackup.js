@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 import { markBackupDone } from './backupReminder.js';
 import { todayISO } from './plannerDates.js';
 
@@ -45,8 +46,8 @@ export async function downloadJsonBackup(data) {
       try {
          await navigator.share({
             files: [file],
-            title: 'Life Control — Respaldo',
-            text: 'Respaldo de tus datos de Life Control'
+            title: t('Life Control — Respaldo'),
+            text: t('Respaldo de tus datos de Life Control')
          });
          markBackupDone();
          return 'shared';
@@ -78,11 +79,11 @@ export async function readBackupFile(file) {
    try {
       parsed = JSON.parse(text);
    } catch {
-      throw new Error('El archivo no es un JSON válido.');
+      throw new Error(t('El archivo no es un JSON válido.'));
    }
 
    if (!isBackupPayload(parsed)) {
-      throw new Error('El archivo no parece un respaldo de Life Control.');
+      throw new Error(t('El archivo no parece un respaldo de Life Control.'));
    }
 
    return parsed;
@@ -115,7 +116,7 @@ export async function importAppData(storage, data) {
    await storage.init();
 
    if (!isBackupPayload(data)) {
-      throw new Error('Respaldo inválido.');
+      throw new Error(t('Respaldo inválido.'));
    }
 
    const stores = {};

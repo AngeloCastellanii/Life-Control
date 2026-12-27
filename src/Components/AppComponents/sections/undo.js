@@ -1,3 +1,4 @@
+import { t } from '../../Utils/i18n.js';
 import { reloadAllServicesFromStorage, STORE_NAMES } from './dataBackup.js';
 
 const VISIBLE_MS = 7000;
@@ -65,7 +66,7 @@ function showToast(message, onUndo) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'lc-undo__button';
-      button.textContent = 'Deshacer';
+      button.textContent = t('Deshacer');
       button.addEventListener('click', onUndo);
       toast.appendChild(button);
    }
@@ -89,7 +90,7 @@ export async function removeWithUndo(message, action) {
       const restored = await undo();
       await reloadAllServicesFromStorage();
       if (!restored) {
-         showToast('No se pudo deshacer: los datos cambiaron.');
+         showToast(t('No se pudo deshacer: los datos cambiaron.'));
       }
    });
    return result;

@@ -1,10 +1,11 @@
+import { t } from '../../../Utils/i18n.js';
 import { BLOCK_RULE } from '../../sections/lifeControlConstants.js';
 import { formatDuration, formatDurationUsage } from '../../../Utils/formatDuration.js';
 import { formatBlockRangeLabel } from '../../../Utils/taskSlotTimes.js';
 
 const RULE_LABELS = {
-   [BLOCK_RULE.FLEXIBLE]: 'Flexible',
-   [BLOCK_RULE.LOCKED]: 'Fijo'
+   [BLOCK_RULE.FLEXIBLE]: t('Flexible'),
+   [BLOCK_RULE.LOCKED]: t('Fijo')
 };
 
 const collapsedByBlock = new Map();
@@ -95,14 +96,14 @@ export default class TimeBlock extends HTMLElement {
       this.$rule.classList.toggle('time-block__rule--flexible', !locked);
       this.$rule.classList.toggle('time-block__rule--fixed', locked);
       this.$usage.textContent = formatDurationUsage(used, duration);
-      this.$free.textContent = `${formatDuration(remaining)} libres`;
+      this.$free.textContent = t('{0} libres', formatDuration(remaining));
       this.$progressBar.style.width = `${percent}%`;
       this.classList.toggle('time-block--overflow', overflow);
       this.classList.toggle('time-block--locked', locked);
       this.$empty.hidden = count > 0;
       this.$empty.textContent = locked
-         ? 'Bloque bloqueado — no admite tareas.'
-         : 'Sin tareas en este bloque.';
+         ? t('Bloque bloqueado — no admite tareas.')
+         : t('Sin tareas en este bloque.');
       this.applyTasksCollapsed();
    }
 

@@ -1,3 +1,4 @@
+import { t } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../undo.js';
 import { SHOPPING_FREQUENCY } from '../lifeControlConstants.js';
 import { getDueStatus } from '../shoppingDue.js';
@@ -12,10 +13,10 @@ const COLUMNS = [
 ];
 
 const FREQUENCY_LABELS = {
-   [SHOPPING_FREQUENCY.DAILY]: 'Diaria',
-   [SHOPPING_FREQUENCY.WEEKLY]: 'Semanal',
-   [SHOPPING_FREQUENCY.MONTHLY]: 'Mensual',
-   [SHOPPING_FREQUENCY.YEARLY]: 'Anual'
+   [SHOPPING_FREQUENCY.DAILY]: t('Diaria'),
+   [SHOPPING_FREQUENCY.WEEKLY]: t('Semanal'),
+   [SHOPPING_FREQUENCY.MONTHLY]: t('Mensual'),
+   [SHOPPING_FREQUENCY.YEARLY]: t('Anual')
 };
 
 export default class ShoppingSection extends HTMLElement {
@@ -54,7 +55,7 @@ export default class ShoppingSection extends HTMLElement {
    async init() {
       this.shoppingService = this.getShoppingService();
       if (!this.shoppingService) {
-         slice.logger.logError('ShoppingSection', 'ShoppingService no disponible');
+         slice.logger.logError('ShoppingSection', t('ShoppingService no disponible'));
       }
 
       for (const col of this.$columns) {
@@ -120,7 +121,7 @@ export default class ShoppingSection extends HTMLElement {
 
    openEdit(shoppingId) {
       slice.events.emit('ui:modal:open', {
-         title: 'Editar artículo',
+         title: t('Editar artículo'),
          form: 'ShoppingForm',
          shoppingId
       });
@@ -140,17 +141,17 @@ export default class ShoppingSection extends HTMLElement {
       if (!item || !service) {
          return;
       }
-      if (!window.confirm(`¿Eliminar "${item.name}"?`)) {
+      if (!window.confirm(t('¿Eliminar "{0}"?', item.name))) {
          return;
       }
-      await removeWithUndo('Artículo eliminado', () => service.remove(item.id));
+      await removeWithUndo(t('Artículo eliminado'), () => service.remove(item.id));
       delete this._selectedByFrequency[frequency];
    }
 
    openDetail(item) {
       this.setSelected(item.frequency, item.id);
       slice.events.emit('ui:modal:open', {
-         title: FREQUENCY_LABELS[item.frequency] ?? 'Compra',
+         title: FREQUENCY_LABELS[item.frequency] ?? t('Compra'),
          form: 'ShoppingDetailPanel',
          shoppingId: item.id
       });
@@ -258,7 +259,7 @@ export default class ShoppingSection extends HTMLElement {
          meta.className = 'shopping-section__item-meta';
          const due = document.createElement('span');
          due.className = 'shopping-section__item-due shopping-section__item-due--paused';
-         due.textContent = `${FREQUENCY_LABELS[item.frequency] ?? 'Compra'} · En reposo`;
+         due.textContent = t('{0} · En reposo', FREQUENCY_LABELS[item.frequency] ?? t('Compra'));
          meta.appendChild(due);
 
          body.append(nameBtn, meta);

@@ -1,3 +1,4 @@
+import { t, translateDom } from '../../Utils/i18n.js';
 import {
    addNotificationToInbox,
    dismissInboxItem,
@@ -31,13 +32,13 @@ function atDateTime(isoDate, hhmm) {
 function digestBody(items) {
    const titles = items.map((item) => item.title).filter(Boolean);
    if (titles.length === 0) {
-      return 'Tienes actividades pendientes en Life Control.';
+      return t('Tienes actividades pendientes en Life Control.');
    }
    if (titles.length === 1) {
-      return `Oye, tienes pendiente ${titles[0]}.`;
+      return t('Oye, tienes pendiente {0}.', titles[0]);
    }
    if (titles.length === 2) {
-      return `Oye, tienes pendientes: ${titles[0]} y ${titles[1]}.`;
+      return t('Oye, tienes pendientes: {0} y {1}.', titles[0], titles[1]);
    }
    return `Oye, tienes ${titles.length} actividades pendientes: ${titles.slice(0, 3).join(', ')}${
       titles.length > 3 ? '…' : '.'
@@ -67,6 +68,7 @@ function ensureInboxUi() {
          <p class="lc-notice-panel__empty" data-role="empty" hidden>No hay avisos.</p>
       </div>
    `;
+      translateDom(root);
    mountInDock(root, 'append');
 
    const toggle = root.querySelector('[data-role="toggle"]');
@@ -130,7 +132,7 @@ function renderInboxUi() {
       const dismiss = document.createElement('button');
       dismiss.type = 'button';
       dismiss.className = 'lc-icon-btn lc-notice-item__dismiss';
-      dismiss.setAttribute('aria-label', 'Descartar aviso');
+      dismiss.setAttribute('aria-label', t('Descartar aviso'));
       paintIconButton(dismiss, 'close');
       dismiss.addEventListener('click', (event) => {
          event.stopPropagation();
@@ -292,8 +294,8 @@ export default class ReminderService {
          items.push({
             id: `note-${note.id}`,
             at,
-            title: note.title || 'Recordatorio',
-            body: note.body ? note.body.slice(0, 140) : `Oye, tienes pendiente ${note.title || 'una nota'}.`,
+            title: note.title || t('Recordatorio'),
+            body: note.body ? note.body.slice(0, 140) : t('Oye, tienes pendiente {0}.', note.title || t('una nota')),
             tag: `lc-note-${note.id}`,
             route: '/notes',
             kind: 'note',
@@ -320,8 +322,8 @@ export default class ReminderService {
          items.push({
             id: `task-${task.id}-${today}`,
             at,
-            title: task.title || 'Tarea',
-            body: `Oye, tienes pendiente ${task.title || 'una tarea'}.`,
+            title: task.title || t('Tarea'),
+            body: t('Oye, tienes pendiente {0}.', task.title || t('una tarea')),
             tag: `lc-task-${task.id}-${today}`,
             route: '/planner',
             kind: 'task',
@@ -336,8 +338,8 @@ export default class ReminderService {
          items.push({
             id: `shop-${item.id}-${today}`,
             at,
-            title: item.name || 'Compra',
-            body: `Oye, tienes pendiente ${item.name || 'una compra'} (${status.label}).`,
+            title: item.name || t('Compra'),
+            body: t('Oye, tienes pendiente {0} ({1}).', item.name || t('una compra'), status.label),
             tag: `lc-shop-${item.id}-${today}`,
             route: '/shopping',
             kind: 'shop',
@@ -354,8 +356,8 @@ export default class ReminderService {
          items.push({
             id: `habit-${habit.id}-${today}`,
             at,
-            title: habit.name || 'Hábito',
-            body: `Oye, toca ${habit.name || 'tu hábito'} ahora.`,
+            title: habit.name || t('Hábito'),
+            body: t('Oye, toca {0} ahora.', habit.name || t('tu hábito')),
             tag: `lc-habit-${habit.id}-${today}`,
             route: '/habits',
             kind: 'habit',
@@ -377,21 +379,21 @@ export default class ReminderService {
          if (!readNotificationInbox().some((entry) => entry.id === digestId)) {
             addNotificationToInbox({
                id: digestId,
-               title: 'Pendientes',
+               title: t('Pendientes'),
                body: digestBody(missed),
                route: missed[0].route
             });
             renderInboxUi();
          }
          const shown = await showOsNotification({
-            title: 'Pendientes',
+            title: t('Pendientes'),
             body: digestBody(missed),
             tag: digestId,
             route: missed[0].route || '/'
          });
          this.queueOs({
             id: digestId,
-            title: 'Pendientes',
+            title: t('Pendientes'),
             body: digestBody(missed),
             tag: digestId,
             route: missed[0].route || '/'
@@ -480,7 +482,7 @@ export default class ReminderService {
 
       addNotificationToInbox({
          id: unique.length === 1 ? unique[0].id : `digest-${todayISO()}`,
-         title: unique.length === 1 ? unique[0].title : 'Actividades pendientes',
+         title: unique.length === 1 ? unique[0].title : t('Actividades pendientes'),
          body: digestBody(unique),
          route: unique[0].route
       });
