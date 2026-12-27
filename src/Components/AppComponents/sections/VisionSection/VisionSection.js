@@ -47,7 +47,6 @@ function getImages(item) {
 
 export default class VisionSection extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'vision-section' },
       params: { type: 'object', default: {} },
       metadata: { type: 'object', default: {} }
    };
@@ -195,12 +194,18 @@ export default class VisionSection extends HTMLElement {
       this._lightbox = null;
    }
 
-   buildMediaCollage(images, title) {
+   buildMediaCollage(item, images) {
+      const { title } = item;
       const media = document.createElement('div');
       const count = Math.min(images.length, 4);
       media.className = `vision-section__media vision-section__media--${count}`;
 
       images.slice(0, 4).forEach((src, index) => {
+         const done = Boolean(item.imagesDone?.[index]);
+         const tile = document.createElement('div');
+         tile.className = 'vision-section__tile';
+         tile.classList.toggle('vision-section__tile--done', done);
+
          const cell = document.createElement('button');
          cell.type = 'button';
          cell.className = 'vision-section__cell';
@@ -211,12 +216,22 @@ export default class VisionSection extends HTMLElement {
          img.alt = title;
          img.loading = 'lazy';
          img.addEventListener('error', () => {
-            cell.hidden = true;
+            tile.hidden = true;
          });
 
          cell.appendChild(img);
          cell.addEventListener('click', () => this.openLightbox(images, index));
-         media.appendChild(cell);
+
+         const check = document.createElement('button');
+         check.type = 'button';
+         check.className = 'vision-section__check';
+         check.setAttribute('aria-pressed', String(done));
+         check.setAttribute('aria-label', `Foto ${index + 1} de ${title} lograda`);
+         check.textContent = '✓';
+         check.addEventListener('click', () => this.service.toggleImageDone(item.id, index));
+
+         tile.append(cell, check);
+         media.appendChild(tile);
       });
 
       return media;
@@ -237,7 +252,7 @@ export default class VisionSection extends HTMLElement {
 
          const images = getImages(item);
          if (images.length > 0) {
-            card.appendChild(this.buildMediaCollage(images, item.title));
+            card.appendChild(this.buildMediaCollage(item, images));
          }
 
          const body = document.createElement('div');
@@ -247,6 +262,14 @@ export default class VisionSection extends HTMLElement {
          title.className = 'vision-section__title';
          title.textContent = item.title;
          body.appendChild(title);
+
+         const doneCount = item.imagesDone?.filter(Boolean).length ?? 0;
+         if (doneCount > 0) {
+            const progress = document.createElement('p');
+            progress.className = 'vision-section__progress';
+            progress.textContent = `${doneCount} de ${images.length} ${images.length === 1 ? 'lograda' : 'logradas'}`;
+            body.appendChild(progress);
+         }
 
          if (item.description) {
             const desc = document.createElement('p');

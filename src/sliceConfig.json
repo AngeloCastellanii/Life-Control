@@ -42,10 +42,6 @@
    },
    "paths": {
       "components": {
-         "AppComponents": {
-            "path": "/Components/AppComponents",
-            "type": "Visual"
-         },
          "atoms": {
             "path": "/Components/AppComponents/atoms",
             "type": "Visual"

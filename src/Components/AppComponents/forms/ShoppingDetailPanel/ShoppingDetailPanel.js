@@ -11,7 +11,6 @@ const FREQUENCY_LABELS = {
 
 export default class ShoppingDetailPanel extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'shopping-detail-panel' },
       shoppingId: { type: 'string', default: null }
    };
 

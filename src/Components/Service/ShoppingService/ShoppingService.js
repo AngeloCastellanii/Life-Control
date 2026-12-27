@@ -390,7 +390,7 @@ export default class ShoppingService {
       return updated;
    }
 
-   async update(id, { name, frequency, lastDoneAt, nextDueAt, price, accountId }) {
+   async edit(id, { name, frequency, lastDoneAt, nextDueAt, price, accountId }) {
       const existing = this.getById(id);
       if (!existing) {
          return null;

@@ -11,7 +11,6 @@ const collapsedByBlock = new Map();
 
 export default class TimeBlock extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'time-block' },
       block: { type: 'object', default: null },
       usedMinutes: { type: 'number', default: 0 },
       taskCount: { type: 'number', default: 0 },

@@ -109,7 +109,7 @@ export default class PaymentMethodForm extends HTMLElement {
       if (this._submitting) {
          return;
       }
-      const service = getService('payment-method-service', ['create', 'update']);
+      const service = getService('payment-method-service', ['create', 'edit']);
       if (!service) {
          showFormError(this.$error, 'Servicio no disponible.');
          return;
@@ -132,7 +132,7 @@ export default class PaymentMethodForm extends HTMLElement {
       try {
          const payload = { name, balance, color: this._color, isPool };
          const saved = this.paymentMethodId
-            ? await service.update(this.paymentMethodId, payload)
+            ? await service.edit(this.paymentMethodId, payload)
             : await service.create(payload);
          if (saved) {
             closeModal();

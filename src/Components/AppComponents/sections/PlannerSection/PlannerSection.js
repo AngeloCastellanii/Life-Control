@@ -21,7 +21,6 @@ import { getHidePastBlocks } from '../plannerPrefs.js';
 
 export default class PlannerSection extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'planner-section' },
       params: { type: 'object', default: {} },
       metadata: { type: 'object', default: {} }
    };
@@ -481,7 +480,7 @@ export default class PlannerSection extends HTMLElement {
                onAssignToBlock: async (taskId, blockId) => {
                   const current = this.taskService.getById(taskId);
                   if (current && !current.startDate && !current.dueDate && !current.scheduledDate) {
-                     await this.taskService.update(taskId, { startDate: this._cursorDate });
+                     await this.taskService.edit(taskId, { startDate: this._cursorDate });
                   }
                   await this.timeBlockService.assignTask(blockId, taskId);
                }

@@ -50,7 +50,7 @@ test('tareas recurrentes: la mensual de fin de mes cae en fin de mes', async () 
    const saved = [];
    globalThis.slice = { getComponent: () => null, events: { emit() {} } };
    const service = new TaskService();
-   service.storage = { put: async (_store, item) => saved.push(item) };
+   service.storage = { getAll: async () => [], put: async (_store, item) => saved.push(item) };
    service.syncToContext = async () => {};
    await service.spawnNextOccurrence({ recurrence: 'monthly', startDate: '2026-01-31', dueDate: '2026-01-31' });
    assert.equal(saved[0].dueDate, '2026-02-28');

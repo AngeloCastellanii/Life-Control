@@ -58,32 +58,29 @@ export default class TimeBlockService {
       await this.syncToContext();
    }
 
+   /** Solo en la primera apertura: lo que el usuario borre o renombre no vuelve. */
    async seedDefaultBlocks() {
+      const meta = await this.storage.getAll('meta');
+      if (meta.some((item) => item.id === 'defaultBlocksSeeded')) {
+         return;
+      }
+
       const existing = await this.storage.getAll(STORE);
-      const labels = new Set(existing.map((block) => block.label));
-      let added = false;
-
-      for (const def of DEFAULT_BLOCKS) {
-         if (labels.has(def.label)) {
-            continue;
+      if (existing.length === 0) {
+         for (const def of DEFAULT_BLOCKS) {
+            await this.storage.put(STORE, {
+               id: crypto.randomUUID(),
+               label: def.label,
+               start: def.start,
+               end: def.end,
+               duration: minutesBetween(def.start, def.end),
+               rule: BLOCK_RULE.FLEXIBLE,
+               taskIds: []
+            });
          }
-
-         const block = {
-            id: crypto.randomUUID(),
-            label: def.label,
-            start: def.start,
-            end: def.end,
-            duration: minutesBetween(def.start, def.end),
-            rule: BLOCK_RULE.FLEXIBLE,
-            taskIds: []
-         };
-         await this.storage.put(STORE, block);
-         added = true;
       }
 
-      if (added) {
-         await this.storage.put('meta', { id: 'defaultBlocksSeeded', value: true });
-      }
+      await this.storage.put('meta', { id: 'defaultBlocksSeeded', value: true });
    }
 
    async syncToContext() {
@@ -133,7 +130,7 @@ export default class TimeBlockService {
          }, 0);
    }
 
-   async update(id, { label, start, end, rule }) {
+   async edit(id, { label, start, end, rule }) {
       const existing = this.getById(id);
       if (!existing) {
          return null;
@@ -227,7 +224,7 @@ export default class TimeBlockService {
          patch.slotStart = slotStart;
          patch.slotEnd = slotEnd;
       }
-      await this.taskService.update(taskId, patch);
+      await this.taskService.edit(taskId, patch);
       await this.syncToContext();
       slice.events.emit('time-block:changed', { action: 'assign', blockId, taskId });
       return true;
@@ -244,7 +241,7 @@ export default class TimeBlockService {
       await this.storage.put(STORE, { ...block, taskIds });
 
       const datePatch = task ? inboxDatesAnchoredToToday(task) : {};
-      await this.taskService.update(taskId, { blockId: null, ...datePatch });
+      await this.taskService.edit(taskId, { blockId: null, ...datePatch });
       await this.syncToContext();
       slice.events.emit('time-block:changed', { action: 'unassign', blockId, taskId });
       return true;
@@ -259,7 +256,7 @@ export default class TimeBlockService {
       for (const taskId of block.taskIds) {
          const task = this.taskService.getById(taskId);
          const datePatch = task ? inboxDatesAnchoredToToday(task) : {};
-         await this.taskService.update(taskId, { blockId: null, ...datePatch });
+         await this.taskService.edit(taskId, { blockId: null, ...datePatch });
       }
 
       await this.storage.delete(STORE, id);

@@ -8,7 +8,6 @@ const MODAL_FORMS = [
    'VisionForm',
    'SearchPanel',
    'DomainForm',
-   'WalletForm',
    'PaymentMethodForm',
    'PaymentMethodLedgerPanel',
    'PendingTasksPanel',

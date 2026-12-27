@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "./lifeControl.components.css";
 
-@source "../Components/**/*.{html,js,css}";
-@source "../App/**/*.{html,js}";
+@source "../src/Components/**/*.{html,js,css}";
+@source "../src/App/**/*.{html,js}";
 
 @theme {
   --color-lc-primary: var(--primary-color);

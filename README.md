@@ -1,6 +1,6 @@
 # Life Control
 
-Organizador personal en PWA: tareas, tiempo, dinero, compras, notas, hábitos y metas. No tiene backend de datos: todo se guarda en el dispositivo (IndexedDB). Construido con **Slice.js** (Web Components), Tailwind CSS v4 y pnpm.
+Organizador personal en PWA: tareas, tiempo, dinero, compras, notas, hábitos y metas. No tiene backend de datos: todo se guarda en el dispositivo (IndexedDB). Construido con **Slice.js 4** (Web Components), Tailwind CSS v4 y pnpm.
 
 **Demo:** *(actualizar con la URL de Vercel)*
 
@@ -31,8 +31,8 @@ La app queda en `http://localhost:3001`.
 | Comando | Descripción |
 |---------|-------------|
 | `pnpm dev` | Compila CSS y levanta el servidor de desarrollo |
-| `pnpm test` | Pruebas de fechas y de variables de entorno |
-| `pnpm run build` | Build de producción en `dist/` |
+| `pnpm test` | Pruebas de fechas, servicios y variables de entorno |
+| `pnpm run build` | Build de producción en `dist/`, minificado y con bundles |
 | `pnpm start` | Servidor Express (usa `dist/` si `NODE_ENV=production`) |
 | `pnpm run build:vercel` | Build más salida para Vercel |
 | `pnpm run icons:generate` | Iconos PWA desde `src/images/icon.svg` |
@@ -59,7 +59,7 @@ La barra tiene cuatro vistas: **Dashboard, Planificador, Finanzas y Perfil**. Co
 | `/shopping` | Compras | Listas diaria, semanal, mensual y anual, con precio y reposo |
 | `/notes` | Notas | Texto o lista, fijar, archivar, agregar al final y recordatorio |
 | `/habits` | Hábitos | Frecuencia, meta semanal, racha, récord, saltar, pausar y calendario |
-| `/vision` | Vision Board | Metas con hasta 4 fotos, fecha objetivo y estado de lograda |
+| `/vision` | Vision Board | Metas con hasta 4 fotos, fecha objetivo y estado de lograda. Cada foto se tacha por separado |
 | `/settings` | Perfil | Nombre, tema, moneda, avisos, dominios, respaldo, limpiar caché y guía |
 | `/stats` | Estadísticas | Abre el Dashboard en el bloque de estadísticas |
 | `/focus` | Modo enfoque | Abre el panel de enfoque sobre el Dashboard |
@@ -69,6 +69,7 @@ La barra tiene cuatro vistas: **Dashboard, Planificador, Finanzas y Perfil**. Co
 - **Tareas:** urgencia, dominio, duración, fecha de inicio y tope, repetición diaria, semanal o mensual, franja horaria y pasos.
 - **Finanzas:** al marcar un movimiento como hecho se actualiza el saldo del método. Un método puede ser el fondo para repartir.
 - **Compras:** al marcar un artículo con precio se registra el egreso.
+- **Vision Board:** el botón ✓ de cada foto la tacha como lograda y la tarjeta muestra cuántas llevas. La meta completa se marca aparte.
 - **Notas:** pegar texto con viñetas lo convierte en lista.
 - **Respaldo:** exporta e importa todos los datos en JSON. Importar reemplaza lo que haya en el dispositivo.
 - **Avisos:** tareas vencidas, compras, hábitos con hora y notas con recordatorio.
@@ -106,7 +107,7 @@ Base IndexedDB `life-control` (versión 6).
 | `shopping` | Artículos con frecuencia y próxima fecha |
 | `notes` | Notas y listas |
 | `habits` | Hábitos y días hechos o saltados |
-| `vision` | Metas e imágenes |
+| `vision` | Metas, imágenes y cuáles están logradas (`imagesDone`) |
 | `meta` | Perfil y saldo total |
 
 Las preferencias de interfaz van en `localStorage` con prefijo `lc_`.
@@ -127,16 +128,17 @@ src/
 │   │   ├── sections/   # vistas y utilidades de dominio
 │   │   ├── forms/      # formularios y paneles del modal
 │   │   ├── atoms/      # TaskCard, TimeBlock, FocusOverlay…
-│   │   └── shell/      # Sidebar, ModalShell
+│   │   └── shell/      # AppShell, Sidebar, ModalShell
 │   ├── Service/        # datos, recordatorios y tipo de cambio
 │   ├── Utils/          # duraciones y franjas horarias
 │   └── Visual/         # componentes base de Slice
 ├── Themes/
-├── Styles/
+├── Styles/         # CSS publicado (tailwind.css es generado)
 ├── routes.js
 └── service-worker.js
 api/                # funciones de Vercel y middleware local
 server/             # Express: desarrollo y producción local
+styles/             # fuentes de Tailwind (no se publican)
 scripts/            # build, Vercel e iconos
 tests/
 ```
@@ -144,10 +146,17 @@ tests/
 - **Estado:** contexto `lifeControl`.
 - **Flujo:** la vista llama a un servicio, el servicio guarda en IndexedDB, actualiza el contexto y emite un evento.
 - **Modales:** eventos `ui:modal:open` y `ui:modal:close`.
+- **Arranque:** `AppShell` espera `window.lifeControlReady` (servicios de datos listos). La tasa de cambio y los avisos cargan después, para no retrasar la pantalla.
+
+### Reglas de Slice 4
+
+- No declares `update()` en un servicio: es un método del ciclo de vida y solo recibe un argumento. Para modificar datos usa `edit(id, cambios)`.
+- No declares `sliceId` en `static props`: se pasa directamente a `slice.build`.
+- Cada carpeta dentro de una categoría de `sliceConfig.json` debe ser un componente.
 
 ## Despliegue (Vercel)
 
-`vercel.json` define `pnpm run build:vercel` con salida en `dist`. El build elimina los bundles de Slice porque fallan en producción y la app carga módulos ES.
+`vercel.json` define `pnpm run build:vercel` con salida en `dist`. El build genera bundles de Slice por vista, así la primera carga pide menos archivos.
 
 Si tras un despliegue no ves cambios: **Perfil** → **Limpiar caché y recargar**.
 

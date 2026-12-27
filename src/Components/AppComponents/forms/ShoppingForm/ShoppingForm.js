@@ -165,7 +165,7 @@ export default class ShoppingForm extends HTMLElement {
          return;
       }
 
-      const shoppingService = getService('shopping-service', ['create', 'update']);
+      const shoppingService = getService('shopping-service', ['create', 'edit']);
       if (!shoppingService) {
          showFormError(this.$error, 'Servicio de compras no disponible. Recarga la página.');
          return;
@@ -196,7 +196,7 @@ export default class ShoppingForm extends HTMLElement {
       hideFormError(this.$error);
       try {
          const saved = this.shoppingId
-            ? await shoppingService.update(this.shoppingId, payload)
+            ? await shoppingService.edit(this.shoppingId, payload)
             : await shoppingService.create(payload);
 
          if (saved) {

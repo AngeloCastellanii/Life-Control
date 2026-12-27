@@ -1,6 +1,5 @@
 export default class FocusSection extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'focus-section' },
       params: { type: 'object', default: {} },
       metadata: { type: 'object', default: {} }
    };

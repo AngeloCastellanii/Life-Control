@@ -1815,13 +1815,60 @@
     grid-template-rows: 1fr 1fr;
   }
 
-  .vision-section__media--3 .vision-section__cell:first-child {
+  .vision-section__media--3 .vision-section__tile:first-child {
     grid-row: 1 / span 2;
   }
 
   .vision-section__media--4 {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
+  }
+
+  .vision-section__tile {
+    @apply relative min-h-0 min-w-0 overflow-hidden;
+  }
+
+  .vision-section__tile[hidden] {
+    display: none;
+  }
+
+  .vision-section__tile--done img {
+    filter: grayscale(1);
+    opacity: 0.5;
+  }
+
+  /* Línea que cruza la foto lograda; no bloquea el toque para ampliarla. */
+  .vision-section__tile--done::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - 3px),
+      rgb(0 0 0 / 0.55) calc(50% - 3px),
+      #fff calc(50% - 1.5px),
+      #fff calc(50% + 1.5px),
+      rgb(0 0 0 / 0.55) calc(50% + 3px),
+      transparent calc(50% + 3px)
+    );
+  }
+
+  .vision-section__check {
+    @apply absolute right-1.5 bottom-1.5 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full p-0 text-base font-bold;
+    border: 2px solid #fff;
+    background: rgb(0 0 0 / 0.45);
+    color: rgb(255 255 255 / 0.6);
+  }
+
+  .vision-section__check[aria-pressed='true'] {
+    background: var(--primary-color);
+    color: var(--primary-color-contrast, #fff);
+  }
+
+  .vision-section__progress {
+    @apply m-0 text-xs font-semibold;
+    color: var(--primary-color);
   }
 
   .vision-section__cell {

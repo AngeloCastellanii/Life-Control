@@ -23,7 +23,6 @@ const VIEWS = [
 
 export default class SearchPanel extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'search-panel' }
    };
 
    constructor(props) {

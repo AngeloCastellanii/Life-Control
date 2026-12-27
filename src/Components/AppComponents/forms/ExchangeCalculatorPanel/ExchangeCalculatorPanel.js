@@ -1,6 +1,5 @@
 export default class ExchangeCalculatorPanel extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'exchange-calculator-panel' }
    };
 
    constructor(props) {

@@ -39,6 +39,7 @@ export default class VisionForm extends HTMLElement {
       this.$clearImage = this.querySelector('[data-role="clear-image"]');
       this.$error = this.querySelector('[data-role="error"]');
       this._images = [];
+      this._done = [];
       this._buttonsReady = false;
       slice.controller.setComponentProps(this, props);
    }
@@ -84,6 +85,7 @@ export default class VisionForm extends HTMLElement {
          this.$imageFile.value = '';
          this.$imageUrl.value = '';
          this._images = [];
+         this._done = [];
          this.renderThumbs();
          hideFormError(this.$error);
       });
@@ -107,6 +109,7 @@ export default class VisionForm extends HTMLElement {
 
    removeAt(index) {
       this._images.splice(index, 1);
+      this._done.splice(index, 1);
       this.renderThumbs();
    }
 
@@ -171,6 +174,7 @@ export default class VisionForm extends HTMLElement {
       this.$imageFile.value = '';
       this.$imageUrl.value = '';
       this._images = [];
+      this._done = [];
       this.renderThumbs();
       if (this.visionId) {
          this.loadItem(this.visionId);
@@ -187,6 +191,7 @@ export default class VisionForm extends HTMLElement {
       this.$description.value = item.description ?? '';
       this.$date.value = item.targetDate ?? '';
       this._images = [...(item.images?.length ? item.images : item.image ? [item.image] : [])];
+      this._done = [...(item.imagesDone ?? [])];
       this.renderThumbs();
    }
 
@@ -194,7 +199,7 @@ export default class VisionForm extends HTMLElement {
       if (this._submitting) {
          return;
       }
-      const service = getService('vision-service', ['create', 'update']);
+      const service = getService('vision-service', ['create', 'edit']);
       if (!service) {
          showFormError(this.$error, 'Servicio no disponible. Recarga la página.');
          return;
@@ -210,6 +215,7 @@ export default class VisionForm extends HTMLElement {
          title,
          description: this.$description.value.trim(),
          images: this._images,
+         imagesDone: this._images.map((_, index) => Boolean(this._done[index])),
          targetDate: this.$date.value || null
       };
 
@@ -217,7 +223,7 @@ export default class VisionForm extends HTMLElement {
       hideFormError(this.$error);
       try {
          const saved = this.visionId
-            ? await service.update(this.visionId, payload)
+            ? await service.edit(this.visionId, payload)
             : await service.create(payload);
          if (saved) {
             closeModal();

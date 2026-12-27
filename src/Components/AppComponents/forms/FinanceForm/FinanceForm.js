@@ -127,7 +127,7 @@ export default class FinanceForm extends HTMLElement {
          return;
       }
 
-      const financeService = getService('finance-service', ['create', 'update']);
+      const financeService = getService('finance-service', ['create', 'edit']);
       if (!financeService) {
          showFormError(this.$error, 'Servicio de finanzas no disponible. Recarga la página.');
          return;
@@ -162,7 +162,7 @@ export default class FinanceForm extends HTMLElement {
          };
 
          const saved = this.financeId
-            ? await financeService.update(this.financeId, payload)
+            ? await financeService.edit(this.financeId, payload)
             : await financeService.create(payload);
 
          if (saved) {

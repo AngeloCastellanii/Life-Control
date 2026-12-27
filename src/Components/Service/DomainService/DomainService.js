@@ -56,7 +56,7 @@ export default class DomainService {
       return domain;
    }
 
-   async update(id, patch) {
+   async edit(id, patch) {
       const domains = await this.storage.getAll(STORE);
       const existing = domains.find((d) => d.id === id);
       if (!existing) {
@@ -99,7 +99,7 @@ export default class DomainService {
 
       for (const task of tasks.filter((item) => item.domainId === id)) {
          if (fallback?.id) {
-            await taskService.update(task.id, { domainId: fallback.id });
+            await taskService.edit(task.id, { domainId: fallback.id });
          }
       }
 

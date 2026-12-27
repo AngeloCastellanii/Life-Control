@@ -81,7 +81,7 @@ export default class DomainForm extends HTMLElement {
          return;
       }
 
-      const domainService = getService('domain-service', ['create', 'update']);
+      const domainService = getService('domain-service', ['create', 'edit']);
       if (!domainService) {
          showFormError(this.$error, 'Servicio de dominios no disponible. Recarga la página.');
          return;
@@ -103,7 +103,7 @@ export default class DomainForm extends HTMLElement {
       hideFormError(this.$error);
       try {
          const saved = this.domainId
-            ? await domainService.update(this.domainId, payload)
+            ? await domainService.edit(this.domainId, payload)
             : await domainService.create(payload);
 
          if (saved) {

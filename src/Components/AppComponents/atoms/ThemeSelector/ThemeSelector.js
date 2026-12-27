@@ -2,7 +2,6 @@ const THEMES = ['Light', 'Dark', 'Pink', 'Purple', 'Wine', 'Slice', 'Obsidian'];
 
 export default class ThemeSelector extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'theme-selector' }
    };
 
    constructor(props) {

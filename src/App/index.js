@@ -2,7 +2,19 @@ import { installFetchCacheBust } from './fetchCacheBust.js';
 
 installFetchCacheBust();
 
+// El router se arranca solo a los 50 ms; AppShell espera esta promesa para no
+// construir las vistas antes de que existan los servicios.
+let markServicesReady;
+window.lifeControlReady = new Promise((resolve) => {
+   markServicesReady = resolve;
+});
+
 import Slice from '/Slice/Slice.js';
+
+slice.router.afterEach((to) => {
+   document.title = `${to.metadata?.title ?? 'Life Control'} · Life Control`;
+   window.setTimeout(syncOfflineCache, 600);
+});
 
 // Forzar tema fresco desde /Themes (sin CSS viejo en memoria/localStorage).
 try {
@@ -70,13 +82,7 @@ async function bootstrapLifeControl() {
    await initService('NotesService', 'notes-service');
    await initService('HabitsService', 'habits-service');
    await initService('VisionService', 'vision-service');
-   await initService('ReminderService', 'reminder-service');
 }
-
-slice.router.afterEach((to) => {
-   document.title = `${to.metadata?.title ?? 'Life Control'} · Life Control`;
-   window.setTimeout(syncOfflineCache, 600);
-});
 
 registerServiceWorker();
 
@@ -85,8 +91,13 @@ try {
 } catch (error) {
    console.error('Error al iniciar Life Control:', error);
 } finally {
+   markServicesReady();
    slice.loading?.stop();
 }
+
+// Los avisos esperan al Service Worker y al sistema: corren aparte para no
+// retrasar ni bloquear las vistas.
+initService('ReminderService', 'reminder-service');
 
 // Arrancamos el router SIEMPRE: aunque algún servicio haya fallado, la app
 // se muestra (mejor una vista parcial que una pantalla en blanco).

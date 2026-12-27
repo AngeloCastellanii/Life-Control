@@ -1,7 +1,7 @@
 export default class NotFound extends HTMLElement {
 
    static props = {
-      // No props needed for this component
+      params: { type: 'object', default: {} }
    };
 
    constructor(props) {

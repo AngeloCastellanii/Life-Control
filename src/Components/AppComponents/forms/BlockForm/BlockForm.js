@@ -80,7 +80,7 @@ export default class BlockForm extends HTMLElement {
    }
 
    getTimeBlockService() {
-      return getService('time-block-service', ['getAll', 'create', 'update']);
+      return getService('time-block-service', ['getAll', 'create', 'edit']);
    }
 
    findBlock(blockId) {
@@ -185,7 +185,7 @@ export default class BlockForm extends HTMLElement {
          };
 
          const saved = this.blockId
-            ? await this.timeBlockService.update(this.blockId, payload)
+            ? await this.timeBlockService.edit(this.blockId, payload)
             : await this.timeBlockService.create(payload);
 
          if (saved) {

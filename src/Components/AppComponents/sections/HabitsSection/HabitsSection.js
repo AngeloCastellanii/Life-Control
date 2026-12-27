@@ -30,7 +30,6 @@ function frequencyLabel(habit) {
 
 export default class HabitsSection extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'habits-section' },
       params: { type: 'object', default: {} },
       metadata: { type: 'object', default: {} }
    };
@@ -247,7 +246,7 @@ export default class HabitsSection extends HTMLElement {
          pauseBtn.type = 'button';
          pauseBtn.className = 'habits-section__edit';
          pauseBtn.textContent = habit.paused ? 'Reanudar' : 'Pausar';
-         pauseBtn.addEventListener('click', () => this.habitsService.update(habit.id, { paused: !habit.paused }));
+         pauseBtn.addEventListener('click', () => this.habitsService.edit(habit.id, { paused: !habit.paused }));
 
          const editBtn = document.createElement('button');
          editBtn.type = 'button';

@@ -182,7 +182,7 @@ export default class PaymentMethodService {
       return method;
    }
 
-   async update(id, patch) {
+   async edit(id, patch) {
       const existing = this.getById(id);
       if (!existing) {
          return null;
@@ -234,7 +234,7 @@ export default class PaymentMethodService {
    }
 
    async setBalance(id, balance) {
-      return this.update(id, { balance: Number(balance) || 0 });
+      return this.edit(id, { balance: Number(balance) || 0 });
    }
 
    async adjustBalance(id, delta) {

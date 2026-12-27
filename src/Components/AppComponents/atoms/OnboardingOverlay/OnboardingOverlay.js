@@ -80,7 +80,6 @@ export function shouldShowOnboarding() {
 
 export default class OnboardingOverlay extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'onboarding-overlay' }
    };
 
    constructor(props) {

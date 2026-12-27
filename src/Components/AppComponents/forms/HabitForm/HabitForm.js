@@ -155,7 +155,7 @@ export default class HabitForm extends HTMLElement {
          return;
       }
 
-      const habitsService = getService('habits-service', ['create', 'update']);
+      const habitsService = getService('habits-service', ['create', 'edit']);
       if (!habitsService) {
          showFormError(this.$error, 'Servicio de hábitos no disponible. Recarga la página.');
          return;
@@ -181,7 +181,7 @@ export default class HabitForm extends HTMLElement {
       };
       try {
          const saved = this.habitId
-            ? await habitsService.update(this.habitId, payload)
+            ? await habitsService.edit(this.habitId, payload)
             : await habitsService.create(payload);
 
          if (saved) {

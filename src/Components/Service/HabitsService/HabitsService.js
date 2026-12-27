@@ -204,7 +204,7 @@ export default class HabitsService {
       return habit;
    }
 
-   async update(id, patch) {
+   async edit(id, patch) {
       const existing = this.getById(id);
       if (!existing) {
          return null;
@@ -241,7 +241,7 @@ export default class HabitsService {
          done.add(day);
          skipped.delete(day);
       }
-      return this.update(id, { doneDates: [...done], skippedDates: [...skipped] });
+      return this.edit(id, { doneDates: [...done], skippedDates: [...skipped] });
    }
 
    async skipDate(id, iso = todayISO()) {
@@ -258,7 +258,7 @@ export default class HabitsService {
          skipped.add(day);
          done.delete(day);
       }
-      return this.update(id, { doneDates: [...done], skippedDates: [...skipped] });
+      return this.edit(id, { doneDates: [...done], skippedDates: [...skipped] });
    }
 
    async remove(id) {

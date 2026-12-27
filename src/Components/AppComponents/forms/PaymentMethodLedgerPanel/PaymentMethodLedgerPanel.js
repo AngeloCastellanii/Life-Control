@@ -3,7 +3,6 @@ import { toISO } from '../../sections/plannerDates.js';
 
 export default class PaymentMethodLedgerPanel extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'payment-method-ledger-panel' },
       paymentMethodId: { type: 'string', default: null }
    };
 

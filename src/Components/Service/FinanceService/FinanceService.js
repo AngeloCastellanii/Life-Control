@@ -202,7 +202,7 @@ export default class FinanceService {
       return item;
    }
 
-   async update(id, patch) {
+   async edit(id, patch) {
       const items = await this.storage.getAll(STORE);
       const existing = items.find((item) => item.id === id);
       if (!existing) {

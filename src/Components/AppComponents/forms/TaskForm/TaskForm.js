@@ -487,7 +487,7 @@ export default class TaskForm extends HTMLElement {
          return;
       }
 
-      const taskService = getService('task-service', ['create', 'update']);
+      const taskService = getService('task-service', ['create', 'edit']);
       const timeBlockService = getService('time-block-service', ['assignTask', 'unassignTask']);
       if (!taskService) {
          showFormError(this.$error, 'Servicio de tareas no disponible. Recarga la página.');
@@ -548,7 +548,7 @@ export default class TaskForm extends HTMLElement {
       try {
          if (this.taskId) {
             const existing = taskService.getById(this.taskId);
-            const saved = await taskService.update(this.taskId, payload);
+            const saved = await taskService.edit(this.taskId, payload);
             if (!saved) {
                showFormError(this.$error, 'No se pudo guardar la tarea. Revisa los datos.');
                return;
@@ -559,7 +559,7 @@ export default class TaskForm extends HTMLElement {
                if (blockId && blockId !== previousBlock) {
                   await timeBlockService.assignTask(blockId, this.taskId);
                   if (slotResult.slotStart && slotResult.slotEnd) {
-                     await taskService.update(this.taskId, {
+                     await taskService.edit(this.taskId, {
                         slotStart: slotResult.slotStart,
                         slotEnd: slotResult.slotEnd,
                         minutes
@@ -583,7 +583,7 @@ export default class TaskForm extends HTMLElement {
          if (blockId && timeBlockService) {
             await timeBlockService.assignTask(blockId, saved.id);
             if (slotResult.slotStart && slotResult.slotEnd) {
-               await taskService.update(saved.id, {
+               await taskService.edit(saved.id, {
                   slotStart: slotResult.slotStart,
                   slotEnd: slotResult.slotEnd,
                   minutes

@@ -2,7 +2,6 @@ const CIRCUMFERENCE = 2 * Math.PI * 34;
 
 export default class CapacityRing extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'capacity-ring' },
       percent: { type: 'number', default: 0 }
    };
 

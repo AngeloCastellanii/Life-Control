@@ -1,7 +1,7 @@
-import { preloadModalForms } from '../forms/preloadForms.js';
-import { shouldShowOnboarding } from '../atoms/OnboardingOverlay/OnboardingOverlay.js';
-import { getNavItems, getNavPaths } from '../sections/navViews.js';
-import { mountInDock } from '../sections/floatDock.js';
+import { preloadModalForms } from '../../forms/preloadForms.js';
+import { shouldShowOnboarding } from '../../atoms/OnboardingOverlay/OnboardingOverlay.js';
+import { getNavItems, getNavPaths } from '../../sections/navViews.js';
+import { mountInDock } from '../../sections/floatDock.js';
 
 export default class AppShell extends HTMLElement {
    constructor(props) {
@@ -13,6 +13,9 @@ export default class AppShell extends HTMLElement {
    }
 
    async init() {
+      // FocusSection redirige a "/" antes de que exista el panel: recordar la ruta de entrada.
+      const openFocus = window.location.pathname.replace(/\/+$/, '') === '/focus';
+      await window.lifeControlReady;
       await preloadModalForms();
 
       this._sidebar = await slice.build('Sidebar', {
@@ -49,6 +52,9 @@ export default class AppShell extends HTMLElement {
 
       const focusOverlay = await slice.build('FocusOverlay', { sliceId: 'focus-overlay' });
       mountInDock(focusOverlay, 'prepend');
+      if (openFocus) {
+         slice.events.emit('ui:focus:open');
+      }
 
       this.setupSwipeNavigation();
       slice.events.subscribe('nav:items-changed', () => this.refreshNav(), { component: this });

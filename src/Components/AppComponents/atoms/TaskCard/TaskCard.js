@@ -3,7 +3,6 @@ import { formatDuration } from '../../../Utils/formatDuration.js';
 
 export default class TaskCard extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'task-card' },
       task: { type: 'object', default: null },
       domainColor: { type: 'string', default: '#71717a' },
       domainName: { type: 'string', default: '' },

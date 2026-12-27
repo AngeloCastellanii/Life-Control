@@ -10,7 +10,6 @@ const MODAL_BY_PATH = {
 
 export default class Fab extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'app-fab' }
    };
 
    constructor(props) {

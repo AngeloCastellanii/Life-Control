@@ -1,6 +1,5 @@
 export default class ModalShell extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'modal-shell' }
    };
 
    constructor(props) {
@@ -116,19 +115,22 @@ export default class ModalShell extends HTMLElement {
          return;
       }
 
-      const form = await slice.build(payload.form, {
-         sliceId: formSliceId,
-         blockId: payload.blockId ?? null,
-         taskId: payload.taskId ?? null,
-         domainId: payload.domainId ?? null,
-         shoppingId: payload.shoppingId ?? null,
-         financeId: payload.financeId ?? null,
-         noteId: payload.noteId ?? null,
-         habitId: payload.habitId ?? null,
-         visionId: payload.visionId ?? null,
-         paymentMethodId: payload.paymentMethodId ?? payload.ledgerAccountId ?? null,
-         entryType: payload.entryType ?? null
-      });
+      // Solo las props con valor: cada formulario declara las suyas.
+      const props = Object.fromEntries(
+         Object.entries({
+            blockId: payload.blockId,
+            taskId: payload.taskId,
+            domainId: payload.domainId,
+            shoppingId: payload.shoppingId,
+            financeId: payload.financeId,
+            noteId: payload.noteId,
+            habitId: payload.habitId,
+            visionId: payload.visionId,
+            paymentMethodId: payload.paymentMethodId ?? payload.ledgerAccountId,
+            entryType: payload.entryType
+         }).filter(([, value]) => value != null)
+      );
+      const form = await slice.build(payload.form, { sliceId: formSliceId, ...props });
 
       if (token !== this._openToken) {
          if (form?.sliceId) {

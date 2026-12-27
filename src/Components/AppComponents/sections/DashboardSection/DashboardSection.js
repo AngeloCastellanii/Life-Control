@@ -11,7 +11,6 @@ import { getDueStatus } from '../shoppingDue.js';
 
 export default class DashboardSection extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'dashboard-section' },
       params: { type: 'object', default: {} },
       metadata: { type: 'object', default: {} }
    };

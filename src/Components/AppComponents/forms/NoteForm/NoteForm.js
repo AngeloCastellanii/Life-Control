@@ -308,7 +308,7 @@ export default class NoteForm extends HTMLElement {
          return;
       }
 
-      const notesService = getService('notes-service', ['create', 'update']);
+      const notesService = getService('notes-service', ['create', 'edit']);
       if (!notesService) {
          showFormError(this.$error, 'Servicio de notas no disponible. Recarga la página.');
          return;
@@ -341,7 +341,7 @@ export default class NoteForm extends HTMLElement {
       hideFormError(this.$error);
       try {
          const saved = this.noteId
-            ? await notesService.update(this.noteId, payload)
+            ? await notesService.edit(this.noteId, payload)
             : await notesService.create(payload);
 
          if (saved) {

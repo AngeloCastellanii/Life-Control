@@ -125,7 +125,7 @@ export default class NotesService {
       return note;
    }
 
-   async update(id, patch) {
+   async edit(id, patch) {
       const existing = this.getById(id);
       if (!existing) {
          return null;
@@ -175,12 +175,12 @@ export default class NotesService {
                done: Boolean(item.done)
             }))
          ];
-         return this.update(id, { checklist });
+         return this.edit(id, { checklist });
       }
 
       const previous = existing.body ?? '';
       const body = previous.trim() ? `${previous.replace(/\s+$/, '')}\n${text}` : text;
-      return this.update(id, { body });
+      return this.edit(id, { body });
    }
 
    async togglePinned(id) {
@@ -188,7 +188,7 @@ export default class NotesService {
       if (!existing || existing.archived) {
          return null;
       }
-      return this.update(id, { pinned: !existing.pinned });
+      return this.edit(id, { pinned: !existing.pinned });
    }
 
    async toggleArchived(id) {
@@ -197,7 +197,7 @@ export default class NotesService {
          return null;
       }
       const archived = !existing.archived;
-      return this.update(id, {
+      return this.edit(id, {
          archived,
          archivedAt: archived ? nowISO() : null,
          pinned: archived ? false : existing.pinned
@@ -216,7 +216,7 @@ export default class NotesService {
       const checklist = existing.checklist.map((item) =>
          item.id === itemId ? { ...item, text: nextText } : item
       );
-      return this.update(noteId, { checklist });
+      return this.edit(noteId, { checklist });
    }
 
    async toggleChecklistItem(noteId, itemId) {
@@ -227,7 +227,7 @@ export default class NotesService {
       const checklist = existing.checklist.map((item) =>
          item.id === itemId ? { ...item, done: !item.done } : item
       );
-      return this.update(noteId, { checklist });
+      return this.edit(noteId, { checklist });
    }
 
    async markNotified(id) {

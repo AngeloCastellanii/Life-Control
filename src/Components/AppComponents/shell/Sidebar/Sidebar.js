@@ -36,7 +36,6 @@ function lerp(a, b, t) {
 
 export default class Sidebar extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'app-sidebar' },
       items: { type: 'array', default: [] }
    };
 

@@ -7,7 +7,6 @@ const URGENCY_LABELS = { high: 'Alta', medium: 'Media', low: 'Baja' };
 
 export default class TaskDetailPanel extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'task-detail-panel' },
       taskId: { type: 'string', default: null }
    };
 
@@ -152,11 +151,11 @@ export default class TaskDetailPanel extends HTMLElement {
 
    async toggleStep(stepId, done) {
       const task = this.task();
-      if (!task || !this.taskService?.update) {
+      if (!task || !this.taskService?.edit) {
          return;
       }
       const steps = (task.steps ?? []).map((step) => (step.id === stepId ? { ...step, done } : step));
-      await this.taskService.update(task.id, { steps });
+      await this.taskService.edit(task.id, { steps });
    }
 }
 

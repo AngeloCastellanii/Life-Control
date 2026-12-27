@@ -7,7 +7,6 @@ const TYPE_LABELS = {
 
 export default class FinanceDetailPanel extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'finance-detail-panel' },
       financeId: { type: 'string', default: null }
    };
 

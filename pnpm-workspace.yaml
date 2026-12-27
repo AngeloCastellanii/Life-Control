@@ -1,6 +1,7 @@
 allowBuilds:
   '@parcel/watcher': false
+  esbuild: true
   slicejs-cli: true
 minimumReleaseAgeExclude:
-  - slicejs-web-framework@3.3.1
-  - slicejs-cli@3.5.0
+  - slicejs-cli@4.10.0
+  - slicejs-web-framework@4.5.3

@@ -22,6 +22,8 @@ function normalize(item) {
       title: (item.title ?? '').trim(),
       description: item.description ?? '',
       images,
+      /** Una marca por foto, en el mismo orden que images. */
+      imagesDone: images.map((_, index) => Boolean(item.imagesDone?.[index])),
       /** @deprecated compat: primera imagen */
       image: images[0] ?? '',
       targetDate: item.targetDate ?? null,
@@ -96,7 +98,7 @@ export default class VisionService {
       return item;
    }
 
-   async update(id, patch) {
+   async edit(id, patch) {
       const existing = this.getById(id);
       if (!existing) {
          return null;
@@ -117,7 +119,16 @@ export default class VisionService {
       if (!existing) {
          return null;
       }
-      return this.update(id, { achieved: !existing.achieved });
+      return this.edit(id, { achieved: !existing.achieved });
+   }
+
+   async toggleImageDone(id, index) {
+      const existing = this.getById(id);
+      if (!existing || !(index >= 0 && index < existing.images.length)) {
+         return null;
+      }
+      const imagesDone = existing.imagesDone.map((done, i) => (i === index ? !done : done));
+      return this.edit(id, { imagesDone });
    }
 
    async remove(id) {

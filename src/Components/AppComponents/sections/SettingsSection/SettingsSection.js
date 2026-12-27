@@ -20,7 +20,6 @@ import { paintIconButton } from '../iconButtons.js';
 
 export default class SettingsSection extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'settings-section' },
       params: { type: 'object', default: {} },
       metadata: { type: 'object', default: {} }
    };

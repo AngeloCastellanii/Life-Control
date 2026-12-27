@@ -68,7 +68,6 @@ function formatCountdown(ms) {
 
 export default class FocusOverlay extends HTMLElement {
    static props = {
-      sliceId: { type: 'string', default: 'focus-overlay' }
    };
 
    constructor(props) {

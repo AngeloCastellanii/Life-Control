@@ -57,7 +57,8 @@ export default class ExchangeRateService {
             message: null
          });
       }
-      await this.fetchRate();
+      // Sin await: la tasa depende de la red y la pantalla se actualiza al llegar.
+      this.fetchRate();
    }
 
    syncToContext(exchangeRate) {

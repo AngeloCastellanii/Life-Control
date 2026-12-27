@@ -121,7 +121,7 @@ export default class TaskService {
       return task;
    }
 
-   async update(id, patch) {
+   async edit(id, patch) {
       const tasks = await this.storage.getAll(STORE);
       const existing = tasks.find((t) => t.id === id);
       if (!existing) {
@@ -184,9 +184,9 @@ export default class TaskService {
       const willComplete = !!completed;
       const existing = this.getById(id);
       const patch = { completed: willComplete, completedAt: willComplete ? todayISO() : null };
-      const updated = await this.update(id, patch);
+      const updated = await this.edit(id, patch);
 
-      if (willComplete && existing?.recurrence && existing.recurrence !== TASK_RECURRENCE.NONE) {
+      if (willComplete && !existing?.completed && existing?.recurrence && existing.recurrence !== TASK_RECURRENCE.NONE) {
          await this.spawnNextOccurrence(existing);
       }
 
@@ -198,14 +198,33 @@ export default class TaskService {
       const nextStart = task.startDate ? addPeriodISO(task.startDate, recurrence) : null;
       const nextDue = task.dueDate ? addPeriodISO(task.dueDate, recurrence) : null;
 
+      const startDate = nextStart ?? nextDue ?? todayISO();
+
+      // Desmarcar y volver a marcar no debe crear otra copia de la siguiente.
+      const stored = await this.storage.getAll(STORE);
+      const alreadySpawned = stored.some(
+         (item) =>
+            item.id === task.nextOccurrenceId ||
+            (item.id !== task.id &&
+               item.title === task.title &&
+               item.domainId === task.domainId &&
+               item.recurrence === recurrence &&
+               item.startDate === startDate &&
+               (item.dueDate ?? null) === nextDue)
+      );
+      if (alreadySpawned) {
+         return null;
+      }
+
       const clone = {
          ...task,
          id: crypto.randomUUID(),
+         nextOccurrenceId: null,
          completed: false,
          completedAt: null,
          dueNotified: false,
          dueNotifiedDate: null,
-         startDate: nextStart ?? nextDue ?? todayISO(),
+         startDate,
          dueDate: nextDue,
          scheduledDate: nextDue,
          steps: normalizeSteps(task.steps).map((step) => ({
@@ -216,6 +235,10 @@ export default class TaskService {
       };
 
       await this.storage.put(STORE, clone);
+      const source = stored.find((item) => item.id === task.id);
+      if (source) {
+         await this.storage.put(STORE, { ...source, nextOccurrenceId: clone.id });
+      }
 
       if (clone.blockId) {
          const blocks = await this.storage.getAll('timeBlocks');
@@ -290,6 +313,6 @@ export default class TaskService {
       if (!existing) {
          return null;
       }
-      return this.update(id, { dueNotified: true, dueNotifiedDate: dateISO });
+      return this.edit(id, { dueNotified: true, dueNotifiedDate: dateISO });
    }
 }
