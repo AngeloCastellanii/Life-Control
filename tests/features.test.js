@@ -199,3 +199,10 @@ test('si compartir el respaldo falla, se descarga', async () => {
    };
    await assert.rejects(downloadJsonBackup({ stores: {} }), { name: 'AbortError' });
 });
+
+test('el acceso acepta código o enlace del correo', async () => {
+   const { parseSignInInput } = await import('../src/Components/Utils/cloud.js');
+   assert.deepEqual(parseSignInInput('a@b.co', ' 123456 '), { type: 'email', email: 'a@b.co', token: '123456' });
+   assert.deepEqual(parseSignInInput('a@b.co', 'https://x.supabase.co/auth/v1/verify?token=abc&type=signup'), { type: 'signup', token_hash: 'abc' });
+   assert.equal(parseSignInInput('a@b.co', 'hola'), null);
+});

@@ -687,6 +687,33 @@ Indica hora de inicio y fin dentro del bloque.|Set a start and end time within t
 El horario debe estar entre {0} y {1}.|The time must be between {0} and {1}.|L'orario deve essere tra {0} e {1}.
 La hora de fin debe ser posterior al inicio.|The end time must be after the start.|La fine deve essere successiva all'inizio.
 NotFound|Not found|Non trovato
+Cuenta y respaldo en la nube|Account and cloud backup|Account e backup sul cloud
+Opcional. La app sigue funcionando sin cuenta.|Optional. The app keeps working without an account.|Facoltativo. L'app funziona anche senza account.
+Correo|Email|Email
+Enviarme el acceso|Email me a sign-in link|Inviami il link di accesso
+Enlace o código del correo|Link or code from the email|Link o codice dell'email
+Entrar|Sign in|Accedi
+Guardar en la nube|Save to the cloud|Salva sul cloud
+Restaurar desde la nube|Restore from the cloud|Ripristina dal cloud
+Cerrar sesión|Sign out|Esci
+Tu sesión caducó. Vuelve a entrar.|Your session expired. Sign in again.|La sessione è scaduta. Accedi di nuovo.
+Demasiados intentos. Espera un rato y prueba otra vez.|Too many attempts. Wait a while and try again.|Troppi tentativi. Attendi un po' e riprova.
+Este correo todavía no está autorizado para recibir el acceso.|This email isn't authorized to receive sign-in links yet.|Questa email non è ancora autorizzata a ricevere l'accesso.
+El código o enlace caducó o ya se usó. Pide otro.|The code or link expired or was already used. Request a new one.|Il codice o link è scaduto o già usato. Richiedine un altro.
+Sin conexión. Prueba cuando tengas internet.|You're offline. Try again when you have internet.|Sei offline. Riprova quando hai internet.
+No se pudo completar. Intenta de nuevo.|Couldn't complete. Try again.|Operazione non riuscita. Riprova.
+Sesión iniciada: {0}|Signed in: {0}|Accesso eseguito: {0}
+Escribe un correo válido.|Enter a valid email.|Inserisci un'email valida.
+Enviando…|Sending…|Invio…
+Revisa tu correo. Toca el enlace, o cópialo y pégalo aquí.|Check your email. Tap the link, or copy and paste it here.|Controlla l'email. Tocca il link, o copialo e incollalo qui.
+Pega el enlace completo o el código del correo.|Paste the full link or the code from the email.|Incolla il link completo o il codice dell'email.
+Comprobando…|Checking…|Verifica…
+Se reemplazará el respaldo que tengas en la nube. ¿Continuar?|This will replace your cloud backup. Continue?|Il backup sul cloud verrà sostituito. Continuare?
+Subiendo…|Uploading…|Caricamento…
+Respaldo guardado en la nube: {0}|Cloud backup saved: {0}|Backup salvato sul cloud: {0}
+Descargando…|Downloading…|Scaricamento…
+Todavía no hay ningún respaldo en la nube.|There's no cloud backup yet.|Non c'è ancora nessun backup sul cloud.
+Cerrando sesión…|Signing out…|Disconnessione…
 `;
 
 export const DICTIONARY = new Map(

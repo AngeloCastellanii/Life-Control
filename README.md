@@ -89,6 +89,19 @@ Las fechas y horas usan la zona horaria del dispositivo.
 
 ---
 
+## Cuenta y respaldo en la nube
+
+Opcional, en Perfil. Usa el proyecto Supabase `Life-Control`: entrada por enlace al correo y un respaldo por usuario (tabla `backups`, protegida con RLS). Guardar y restaurar son manuales; no hay sincronización automática.
+
+- `src/Components/Utils/cloud.js`: llamadas a Supabase con `fetch` (URL y clave publicable).
+- `supabase/migrations/`: esquema.
+
+En el panel de Supabase, **Authentication → URL Configuration**: pon la URL de producción como *Site URL* y añade en *Redirect URLs* `http://localhost:3001/**` y `https://<tu-dominio>/**`.
+
+El correo incluido en Supabase solo envía a miembros de la organización. Para otros usuarios hace falta configurar un SMTP propio.
+
+---
+
 ## Temas
 
 Se eligen en Perfil o en la guía inicial. La preferencia se guarda en `localStorage` (`sliceTheme`).

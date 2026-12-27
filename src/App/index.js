@@ -1,6 +1,9 @@
 import { installFetchCacheBust } from './fetchCacheBust.js';
+import { consumeAuthRedirect } from '../Components/Utils/cloud.js';
 
 installFetchCacheBust();
+// Antes de que el router toque la URL: recoge la sesión del enlace del correo.
+consumeAuthRedirect();
 
 // El router se arranca solo a los 50 ms; AppShell espera esta promesa para no
 // construir las vistas antes de que existan los servicios.
