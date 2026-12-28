@@ -191,11 +191,20 @@
   flex: 0 0 auto;
 }
 
-/* ---------- Botones flotantes en una sola fila ---------- */
+/* ---------- Botones flotantes apilados: Enfoque encima de Avisos ---------- */
 
 .lc-float-dock {
-  flex-direction: row;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.lc-float-dock > slice-focus-overlay > .lc-focus-root,
+.lc-float-dock > .lc-focus-root {
+  order: 1;
+}
+
+.lc-float-dock > .lc-notice-root {
+  order: 2;
 }
 
 .lc-float-dock .lc-notice-toggle,
@@ -208,13 +217,13 @@
 .lc-float-dock .lc-notice-panel {
   position: fixed;
   right: 1rem;
-  bottom: 9.5rem;
-  max-height: 60vh;
+  bottom: 12rem;
+  max-height: 55vh;
   overflow: auto;
 }
 
 .app-shell__content {
-  padding-bottom: 10rem;
+  padding-bottom: 12rem;
 }
 
 .settings-section__grid + * {
