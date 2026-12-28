@@ -1,5 +1,4 @@
 import { mountCloudPanel } from '../cloudPanel.js';
-import { markBackupDone } from '../backupReminder.js';
 import { t, tn, LANGUAGES, language, setLanguage } from '../../../Utils/i18n.js';
 import { removeWithUndo } from '../undo.js';
 import { clearAppCacheAndReload } from '../clearAppCache.js';
@@ -53,11 +52,7 @@ export default class SettingsSection extends HTMLElement {
          languageSelect.add(new Option(name, code, false, code === language));
       }
       languageSelect.addEventListener('change', () => setLanguage(languageSelect.value));
-      mountCloudPanel(this.querySelector('[data-role="cloud-card"]'), {
-         getBackup: async () => exportAppData(await this.ensureStorageService()),
-         restore: (data) => this.applyBackup(data),
-         onUploaded: markBackupDone
-      });
+      mountCloudPanel(this.querySelector('[data-role="cloud-card"]'));
       this.$hidePastBlocks = this.querySelector('[data-role="hide-past-blocks"]');
       this.$guide = this.querySelector('[data-role="guide"]');
       this.$replayGuide = this.querySelector('[data-role="replay-guide"]');

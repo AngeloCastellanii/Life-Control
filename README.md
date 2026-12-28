@@ -89,9 +89,16 @@ Las fechas y horas usan la zona horaria del dispositivo.
 
 ---
 
-## Cuenta y respaldo en la nube
+## Cuenta y sincronización
 
-Opcional, en Perfil. Usa el proyecto Supabase `Life-Control`: entrada por enlace al correo y un respaldo por usuario (tabla `backups`, protegida con RLS). Guardar y restaurar son manuales; no hay sincronización automática.
+Opcional, en Perfil. Usa el proyecto Supabase `Life-Control`: correo y contraseña (mínimo 8 caracteres), con recuperación por correo, y una copia completa por usuario (tabla `backups`, protegida con RLS).
+
+- Al crear la cuenta, lo que ya había en el dispositivo se sube a ella.
+- Los cambios se guardan solos a los pocos segundos. Al abrir o volver a la app se trae lo más nuevo.
+- Si el dispositivo y la cuenta cambiaron a la vez, la app pregunta cuál conservar.
+- Cerrar sesión deja los datos en el dispositivo.
+
+En la app instalada, los enlaces del correo se abren en el navegador: para recuperar la contraseña se puede copiar el enlace y pegarlo en Perfil.
 
 - `src/Components/Utils/cloud.js`: llamadas a Supabase con `fetch` (URL y clave publicable).
 - `supabase/migrations/`: esquema.

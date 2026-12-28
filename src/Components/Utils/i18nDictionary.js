@@ -35,34 +35,23 @@ Morado|Purple|Viola
 Verde|Green|Verde
 Obsidiana|Obsidian|Ossidiana
 Tu día, en un solo lugar|Your day, in one place|La tua giornata, in un solo posto
-Tareas, tiempo, dinero, compras, notas, hábitos y metas. Todo se guarda en este dispositivo.|Tasks, time, money, shopping, notes, habits and goals. Everything is saved on this device.|Attività, tempo, denaro, spese, note, abitudini e obiettivi. Tutto resta su questo dispositivo.
 Estilo|Style|Stile
 Elige un tema|Pick a theme|Scegli un tema
-Claro, oscuro, rosa, morado, wine o verde. Lo cambias cuando quieras desde Perfil.|Light, dark, pink, purple, wine or green. Change it anytime in Profile.|Chiaro, scuro, rosa, viola, wine o verde. Puoi cambiarlo quando vuoi dal Profilo.
 Inicio|Home|Home
 Dashboard|Dashboard|Dashboard
-Lo primero son las tareas de hoy. Más abajo, finanzas y compras por separado, el Vision Board y las estadísticas, que se pliegan.|Today's tasks come first. Below, finances and shopping, the Vision Board and collapsible statistics.|Prima le attività di oggi. Sotto, finanze e spese separate, la Vision Board e le statistiche richiudibili.
 Tiempo|Time|Tempo
 Planificador|Planner|Agenda
-Las tareas viven en bloques (mañana, tarde, noche). La urgencia las ordena. Si se repiten, al completarlas aparece la siguiente.|Tasks live in blocks (morning, afternoon, night), sorted by urgency. If one repeats, completing it creates the next.|Le attività stanno in blocchi (mattina, pomeriggio, sera), ordinate per urgenza. Se si ripetono, completandole appare la successiva.
 Dinero|Money|Denaro
 Finanzas|Finances|Finanze
-Cada método (Zelle, efectivo, banco) tiene su saldo. El fondo total es la suma. “Fondo para repartir” es opcional: si lo marcas en un método, al crear otro se puede descontar primero de ese saldo.|Each method (Zelle, cash, bank) has its own balance, and the total is their sum. “Pool to distribute” is optional: if you mark a method, new methods can take their balance from it.|Ogni metodo (Zelle, contanti, banca) ha il suo saldo e il totale è la somma. “Fondo da ripartire” è facoltativo: se lo attivi, i nuovi metodi possono prelevare da quel saldo.
 Compras|Shopping|Spesa
-Artículos con frecuencia, precio y fecha. Al marcar uno como comprado, se registra el egreso en Finanzas.|Items with frequency, price and date. Marking one as bought records the expense in Finances.|Articoli con frequenza, prezzo e data. Segnandone uno come comprato, la spesa viene registrata in Finanze.
 Notas|Notes|Note
 Notas y listas|Notes and lists|Note e liste
-Texto o lista. En una lista, toca el texto para editarlo. Fija las importantes, archiva las terminadas y pon un aviso a una hora.|Text or list. In a list, tap an item to edit it. Pin the important ones, archive the finished ones and set a timed reminder.|Testo o lista. In una lista tocca il testo per modificarlo. Fissa quelle importanti, archivia quelle finite e imposta un promemoria.
 Constancia|Consistency|Costanza
 Hábitos|Habits|Abitudini
-Frecuencia, meta de la semana y racha. El botón Enfoque, dentro de Hábitos, deja solo lo que toca hoy.|Frequency, weekly goal and streak. The Focus button in Habits shows only what is due today.|Frequenza, obiettivo settimanale e serie. Il pulsante Focus in Abitudini mostra solo quelle di oggi.
-El botón flotante abre el bloque en el que estás. Marca la tarea y sal cuando termines. En Hábitos muestra los de hoy.|The floating button opens your current block. Check off the task and leave when you are done. In Habits it shows today's.|Il pulsante flottante apre il blocco in corso. Spunta l'attività ed esci quando hai finito. In Abitudini mostra quelle di oggi.
 Metas|Goals|Obiettivi
 Vision Board|Vision Board|Vision Board
-Está en el inicio. Cada meta muestra la fecha a la izquierda y, a la derecha, cuántos días faltan.|It's on the home screen. Each goal shows its date on the left and the days remaining on the right.|È nella home. Ogni obiettivo mostra la data a sinistra e i giorni mancanti a destra.
 Ajustes|Settings|Impostazioni
 Perfil|Profile|Profilo
-Nombre, tema, avisos del teléfono y una copia de tus datos para pasarlos a otro dispositivo.|Name, theme, phone alerts and a copy of your data to move to another device.|Nome, tema, notifiche e una copia dei dati da portare su un altro dispositivo.
 Asignar|Assign|Assegna
 Elegir bloque|Choose block|Scegli blocco
 Asignar al bloque|Assign to block|Assegna al blocco
@@ -687,32 +676,70 @@ Indica hora de inicio y fin dentro del bloque.|Set a start and end time within t
 El horario debe estar entre {0} y {1}.|The time must be between {0} and {1}.|L'orario deve essere tra {0} e {1}.
 La hora de fin debe ser posterior al inicio.|The end time must be after the start.|La fine deve essere successiva all'inizio.
 NotFound|Not found|Non trovato
-Cuenta y respaldo en la nube|Account and cloud backup|Account e backup sul cloud
-Opcional. La app sigue funcionando sin cuenta.|Optional. The app keeps working without an account.|Facoltativo. L'app funziona anche senza account.
+Pagar el internet|Pay the internet bill|Pagare internet
+Comprar café|Buy coffee|Comprare il caffè
+Leer 20 minutos|Read 20 minutes|Leggere 20 minuti
+Tareas, dinero y hábitos juntos. Funciona sin internet y sin cuenta.|Tasks, money and habits together. Works offline and without an account.|Attività, soldi e abitudini insieme. Funziona offline e senza account.
+Hazla tuya|Make it yours|Rendila tua
+Qué vas a encontrar|What you'll find|Cosa troverai
+Lo de hoy, primero.|Today comes first.|Prima ciò che è di oggi.
+Tareas en bloques de mañana, tarde y noche.|Tasks in morning, afternoon and evening blocks.|Attività in blocchi di mattina, pomeriggio e sera.
+El saldo de cada método y el fondo total.|The balance of each method and the total.|Il saldo di ogni metodo e il totale.
+Lo que marcas como comprado se anota como gasto.|What you mark as bought is logged as an expense.|Ciò che segni come comprato diventa una spesa.
+Texto o listas, con avisos a una hora.|Text or lists, with timed reminders.|Testo o liste, con promemoria a orario.
+Tu meta de la semana y tus rachas.|Your weekly goal and streaks.|Il tuo obiettivo settimanale e le serie.
+Tus metas con fecha, en el inicio.|Your dated goals, on the home screen.|I tuoi obiettivi con data, nella home.
+El botón flotante muestra solo lo de ahora.|The floating button shows only what's on now.|Il pulsante mobile mostra solo ciò di adesso.
+Para usarla en varios dispositivos, crea una cuenta en Perfil.|To use it on several devices, create an account in Profile.|Per usarla su più dispositivi, crea un account nel Profilo.
+Empezar|Get started|Inizia
+Tu cuenta|Your account|Il tuo account
+Opcional. Con una cuenta, tus datos te siguen a cualquier dispositivo.|Optional. With an account, your data follows you to any device.|Facoltativo. Con un account, i tuoi dati ti seguono su ogni dispositivo.
+Contraseña|Password|Password
+Crear cuenta|Create account|Crea account
+Crear una cuenta|Create an account|Crea un account
+Ya tengo cuenta|I have an account|Ho già un account
+Olvidé mi contraseña|Forgot my password|Password dimenticata
+Enlace del correo|Link from the email|Link dell'email
+Usar enlace|Use link|Usa il link
+Contraseña nueva|New password|Nuova password
+Guardar contraseña|Save password|Salva password
+Este dispositivo y tu cuenta tienen datos distintos. Elige cuál conservar.|This device and your account have different data. Choose which to keep.|Questo dispositivo e il tuo account hanno dati diversi. Scegli quali tenere.
+Usar lo de mi cuenta|Use my account data|Usa i dati dell'account
+Usar lo de este dispositivo|Use this device's data|Usa i dati del dispositivo
+Sincronizar ahora|Sync now|Sincronizza ora
+Correo o contraseña incorrectos.|Wrong email or password.|Email o password errati.
+Confirma tu correo con el enlace que te enviamos y luego entra.|Confirm your email with the link we sent, then sign in.|Conferma l'email con il link inviato, poi accedi.
+Ese correo ya tiene cuenta. Entra o recupera la contraseña.|That email already has an account. Sign in or recover the password.|Questa email ha già un account. Accedi o recupera la password.
+La contraseña es muy débil. Usa una más larga.|The password is too weak. Use a longer one.|La password è troppo debole. Usane una più lunga.
+Usa una contraseña distinta a la anterior.|Use a password different from the previous one.|Usa una password diversa dalla precedente.
+El servicio de correo todavía no puede enviar a esta dirección.|The email service can't send to this address yet.|Il servizio email non può ancora inviare a questo indirizzo.
+El enlace caducó o ya se usó. Pide otro.|The link expired or was already used. Request a new one.|Il link è scaduto o già usato. Richiedine un altro.
+La contraseña necesita al menos {0} caracteres.|The password needs at least {0} characters.|La password richiede almeno {0} caratteri.
+Hay cambios por guardar.|There are unsaved changes.|Ci sono modifiche da salvare.
+Guardado en tu cuenta: {0}|Saved to your account: {0}|Salvato nel tuo account: {0}
+Creando cuenta…|Creating account…|Creazione account…
+Entrando…|Signing in…|Accesso…
+Cuenta creada. Confírmala con el enlace de tu correo y luego entra.|Account created. Confirm it with the link in your email, then sign in.|Account creato. Confermalo con il link nell'email, poi accedi.
+Te enviamos un enlace. Ábrelo, o cópialo y pégalo aquí.|We sent you a link. Open it, or copy and paste it here.|Ti abbiamo inviato un link. Aprilo, o copialo e incollalo qui.
+Pega el enlace completo del correo.|Paste the full link from the email.|Incolla il link completo dell'email.
+Guardando…|Saving…|Salvataggio…
+Contraseña actualizada.|Password updated.|Password aggiornata.
+Sincronizando…|Syncing…|Sincronizzazione…
+Se reemplazará lo de este dispositivo con lo de tu cuenta. ¿Continuar?|This device's data will be replaced by your account's. Continue?|I dati del dispositivo saranno sostituiti da quelli dell'account. Continuare?
+Se reemplazará lo de tu cuenta con lo de este dispositivo. ¿Continuar?|Your account data will be replaced by this device's. Continue?|I dati dell'account saranno sostituiti da quelli del dispositivo. Continuare?
+Hay dos versiones de tus datos. Elige cuál conservar en Perfil.|There are two versions of your data. Choose which to keep in Profile.|Ci sono due versioni dei tuoi dati. Scegli quale tenere nel Profilo.
 Correo|Email|Email
-Enviarme el acceso|Email me a sign-in link|Inviami il link di accesso
-Enlace o código del correo|Link or code from the email|Link o codice dell'email
 Entrar|Sign in|Accedi
-Guardar en la nube|Save to the cloud|Salva sul cloud
-Restaurar desde la nube|Restore from the cloud|Ripristina dal cloud
 Cerrar sesión|Sign out|Esci
 Tu sesión caducó. Vuelve a entrar.|Your session expired. Sign in again.|La sessione è scaduta. Accedi di nuovo.
 Demasiados intentos. Espera un rato y prueba otra vez.|Too many attempts. Wait a while and try again.|Troppi tentativi. Attendi un po' e riprova.
-Este correo todavía no está autorizado para recibir el acceso.|This email isn't authorized to receive sign-in links yet.|Questa email non è ancora autorizzata a ricevere l'accesso.
-El código o enlace caducó o ya se usó. Pide otro.|The code or link expired or was already used. Request a new one.|Il codice o link è scaduto o già usato. Richiedine un altro.
 Sin conexión. Prueba cuando tengas internet.|You're offline. Try again when you have internet.|Sei offline. Riprova quando hai internet.
 No se pudo completar. Intenta de nuevo.|Couldn't complete. Try again.|Operazione non riuscita. Riprova.
-Sesión iniciada: {0}|Signed in: {0}|Accesso eseguito: {0}
 Escribe un correo válido.|Enter a valid email.|Inserisci un'email valida.
 Enviando…|Sending…|Invio…
-Revisa tu correo. Toca el enlace, o cópialo y pégalo aquí.|Check your email. Tap the link, or copy and paste it here.|Controlla l'email. Tocca il link, o copialo e incollalo qui.
-Pega el enlace completo o el código del correo.|Paste the full link or the code from the email.|Incolla il link completo o il codice dell'email.
 Comprobando…|Checking…|Verifica…
-Se reemplazará el respaldo que tengas en la nube. ¿Continuar?|This will replace your cloud backup. Continue?|Il backup sul cloud verrà sostituito. Continuare?
 Subiendo…|Uploading…|Caricamento…
-Respaldo guardado en la nube: {0}|Cloud backup saved: {0}|Backup salvato sul cloud: {0}
 Descargando…|Downloading…|Scaricamento…
-Todavía no hay ningún respaldo en la nube.|There's no cloud backup yet.|Non c'è ancora nessun backup sul cloud.
 Cerrando sesión…|Signing out…|Disconnessione…
 `;
 

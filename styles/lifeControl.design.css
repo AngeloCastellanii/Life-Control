@@ -240,6 +240,27 @@
   gap: 0.75rem;
 }
 
+.settings-section__cloud-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.settings-section__cloud-links [hidden] {
+  display: none;
+}
+
+.settings-section__cloud-who {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.settings-section__cloud [hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-shell__content {
     transition: none;
@@ -253,6 +274,7 @@
 }
 
 /* Los botones flotantes no deben quedar encima de un modal abierto. */
-body:has(.modal-shell:not([hidden])) .lc-float-dock {
+body:has(.modal-shell:not([hidden])) .lc-float-dock,
+body:has(.onboarding:not([hidden])) .lc-float-dock {
   visibility: hidden;
 }

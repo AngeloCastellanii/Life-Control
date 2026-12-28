@@ -200,9 +200,20 @@ test('si compartir el respaldo falla, se descarga', async () => {
    await assert.rejects(downloadJsonBackup({ stores: {} }), { name: 'AbortError' });
 });
 
-test('el acceso acepta código o enlace del correo', async () => {
-   const { parseSignInInput } = await import('../src/Components/Utils/cloud.js');
-   assert.deepEqual(parseSignInInput('a@b.co', ' 123456 '), { type: 'email', email: 'a@b.co', token: '123456' });
-   assert.deepEqual(parseSignInInput('a@b.co', 'https://x.supabase.co/auth/v1/verify?token=abc&type=signup'), { type: 'signup', token_hash: 'abc' });
-   assert.equal(parseSignInInput('a@b.co', 'hola'), null);
+test('solo se admite el enlace completo del correo', async () => {
+   const { parseEmailLink } = await import('../src/Components/Utils/cloud.js');
+   assert.deepEqual(parseEmailLink('https://x.supabase.co/auth/v1/verify?token=abc&type=recovery'), { type: 'recovery', token_hash: 'abc' });
+   assert.equal(parseEmailLink('hola'), null);
+});
+
+test('la sincronización nunca pisa datos sin preguntar', async () => {
+   const { decide } = await import('../src/Components/AppComponents/sections/accountSync.js');
+   const base = { remote: 'r1', known: 'r1', dirty: false, linked: true, hasData: true };
+   assert.equal(decide({ ...base, remote: null }), 'push');
+   assert.equal(decide(base), 'none');
+   assert.equal(decide({ ...base, dirty: true }), 'push');
+   assert.equal(decide({ ...base, remote: 'r2' }), 'pull');
+   assert.equal(decide({ ...base, remote: 'r2', dirty: true }), 'choose');
+   assert.equal(decide({ ...base, linked: false }), 'choose');
+   assert.equal(decide({ ...base, linked: false, hasData: false }), 'pull');
 });

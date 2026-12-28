@@ -1,4 +1,5 @@
 import { t } from '../../../Utils/i18n.js';
+import { getSession } from '../../../Utils/cloud.js';
 const STORAGE_KEY = 'lc_onboarded';
 
 const THEME_OPTIONS = [
@@ -9,66 +10,6 @@ const THEME_OPTIONS = [
    { id: 'Wine', label: 'Wine', bg: '#ffffff', fg: '#1a0c10', accent: '#6e1224' },
    { id: 'Slice', label: t('Verde'), bg: '#b7cec0', fg: '#171717', accent: '#3f7359' },
    { id: 'Obsidian', label: t('Obsidiana'), bg: '#0b0f19', fg: '#e2e8f0', accent: '#22d3ee' }
-];
-
-const STEPS = [
-   {
-      kicker: 'Life Control',
-      title: t('Tu día, en un solo lugar'),
-      text: t('Tareas, tiempo, dinero, compras, notas, hábitos y metas. Todo se guarda en este dispositivo.'),
-      askName: true
-   },
-   {
-      kicker: t('Estilo'),
-      title: t('Elige un tema'),
-      text: t('Claro, oscuro, rosa, morado, wine o verde. Lo cambias cuando quieras desde Perfil.'),
-      chooseTheme: true
-   },
-   {
-      kicker: t('Inicio'),
-      title: t('Dashboard'),
-      text: t('Lo primero son las tareas de hoy. Más abajo, finanzas y compras por separado, el Vision Board y las estadísticas, que se pliegan.')
-   },
-   {
-      kicker: t('Tiempo'),
-      title: t('Planificador'),
-      text: t('Las tareas viven en bloques (mañana, tarde, noche). La urgencia las ordena. Si se repiten, al completarlas aparece la siguiente.')
-   },
-   {
-      kicker: t('Dinero'),
-      title: t('Finanzas'),
-      text: t('Cada método (Zelle, efectivo, banco) tiene su saldo. El fondo total es la suma. “Fondo para repartir” es opcional: si lo marcas en un método, al crear otro se puede descontar primero de ese saldo.')
-   },
-   {
-      kicker: t('Compras'),
-      title: t('Compras'),
-      text: t('Artículos con frecuencia, precio y fecha. Al marcar uno como comprado, se registra el egreso en Finanzas.')
-   },
-   {
-      kicker: t('Notas'),
-      title: t('Notas y listas'),
-      text: t('Texto o lista. En una lista, toca el texto para editarlo. Fija las importantes, archiva las terminadas y pon un aviso a una hora.')
-   },
-   {
-      kicker: t('Constancia'),
-      title: t('Hábitos'),
-      text: t('Frecuencia, meta de la semana y racha. El botón Enfoque, dentro de Hábitos, deja solo lo que toca hoy.')
-   },
-   {
-      kicker: t('Ahora'),
-      title: t('Enfoque'),
-      text: t('El botón flotante abre el bloque en el que estás. Marca la tarea y sal cuando termines. En Hábitos muestra los de hoy.')
-   },
-   {
-      kicker: t('Metas'),
-      title: t('Vision Board'),
-      text: t('Está en el inicio. Cada meta muestra la fecha a la izquierda y, a la derecha, cuántos días faltan.')
-   },
-   {
-      kicker: t('Ajustes'),
-      title: t('Perfil'),
-      text: t('Nombre, tema, avisos del teléfono y una copia de tus datos para pasarlos a otro dispositivo.')
-   }
 ];
 
 export function shouldShowOnboarding() {
@@ -87,17 +28,14 @@ export default class OnboardingOverlay extends HTMLElement {
       super();
       slice.attachTemplate(this);
       this.$root = this.querySelector('[data-role="root"]');
-      this.$dots = this.querySelector('[data-role="dots"]');
-      this.$step = this.querySelector('[data-role="step-indicator"]');
-      this.$title = this.querySelector('[data-role="title"]');
-      this.$text = this.querySelector('[data-role="text"]');
-      this.$points = this.querySelector('[data-role="points"]');
-      this.$nameField = this.querySelector('[data-role="name-field"]');
+      this.$progress = [...this.querySelectorAll('[data-role="progress"] span')];
+      this.$screens = [...this.querySelectorAll('[data-screen]')];
       this.$nameInput = this.querySelector('[data-role="name-input"]');
       this.$themeField = this.querySelector('[data-role="theme-field"]');
       this.$next = this.querySelector('[data-role="next"]');
       this.$back = this.querySelector('[data-role="back"]');
       this.$skip = this.querySelector('[data-role="skip"]');
+      this.$account = this.querySelector('[data-role="account"]');
       this._index = 0;
       slice.controller.setComponentProps(this, props);
    }
@@ -106,24 +44,20 @@ export default class OnboardingOverlay extends HTMLElement {
       this.$next.addEventListener('click', () => this.advance());
       this.$back.addEventListener('click', () => this.goBack());
       this.$skip.addEventListener('click', () => this.finish());
-      this.buildDots();
+      this.$account.addEventListener('click', () => this.goToAccount());
+      this.$root.addEventListener('keydown', (event) => {
+         if (event.key === 'Escape') {
+            this.finish();
+         }
+      });
+      this.$nameInput.value = slice.getComponent('profile-service')?.getDisplayName?.() ?? '';
       this.buildThemeOptions();
-      this.renderStep();
       this.open();
    }
 
    open() {
       this.$root.hidden = false;
-   }
-
-   buildDots() {
-      this.$dots.innerHTML = '';
-      this._dotEls = STEPS.map(() => {
-         const dot = document.createElement('span');
-         dot.className = 'onboarding__dot';
-         this.$dots.appendChild(dot);
-         return dot;
-      });
+      this.renderStep();
    }
 
    buildThemeOptions() {
@@ -173,54 +107,33 @@ export default class OnboardingOverlay extends HTMLElement {
    }
 
    renderStep() {
-      const step = STEPS[this._index];
-      this.$step.textContent = step.kicker || '';
-      this.$title.textContent = step.title;
-      this.$text.textContent = step.text || '';
-      this.$text.hidden = !step.text;
-
-      this.$points.innerHTML = '';
-      this.$points.hidden = !step.points;
-      for (const point of step.points ?? []) {
-         const li = document.createElement('li');
-         li.textContent = point;
-         this.$points.appendChild(li);
-      }
-
-      this.$nameField.hidden = !step.askName;
-      this.$themeField.hidden = !step.chooseTheme;
-
-      if (step.askName) {
-         const current = slice.getComponent('profile-service')?.getDisplayName?.() ?? '';
-         this.$nameInput.value = current;
-      }
-      if (step.chooseTheme) {
+      const first = this._index === 0;
+      const last = this._index === this.$screens.length - 1;
+      this.$screens.forEach((screen, index) => (screen.hidden = index !== this._index));
+      this.$progress.forEach((bar, index) => bar.classList.toggle('is-done', index <= this._index));
+      if (this._index === 1) {
          this.syncThemeActive();
       }
-
-      this.$back.hidden = this._index === 0;
-      this.$next.textContent = this._index === STEPS.length - 1 ? t('Comenzar') : t('Siguiente');
-
-      (this._dotEls ?? []).forEach((dot, index) => {
-         dot.classList.toggle('onboarding__dot--active', index === this._index);
-         dot.classList.toggle('onboarding__dot--done', index < this._index);
-      });
+      this.$back.hidden = first;
+      this.$account.hidden = !first || Boolean(getSession());
+      this.$next.textContent = first ? t('Empezar') : last ? t('Comenzar') : t('Siguiente');
+      // Tras pintarse: el botón principal queda a un Enter.
+      requestAnimationFrame(() => this.$next.focus({ preventScroll: true }));
    }
 
    async persistName() {
-      const step = STEPS[this._index];
-      if (!step.askName) {
-         return;
-      }
       const name = this.$nameInput.value.trim();
-      if (name) {
-         await slice.getComponent('profile-service')?.setDisplayName?.(name);
+      const profile = slice.getComponent('profile-service');
+      if (name && name !== profile?.getDisplayName?.()) {
+         await profile?.setDisplayName?.(name);
       }
    }
 
    async advance() {
-      await this.persistName();
-      if (this._index < STEPS.length - 1) {
+      if (this._index === 1) {
+         await this.persistName();
+      }
+      if (this._index < this.$screens.length - 1) {
          this._index += 1;
          this.renderStep();
          return;
@@ -233,6 +146,11 @@ export default class OnboardingOverlay extends HTMLElement {
          this._index -= 1;
          this.renderStep();
       }
+   }
+
+   goToAccount() {
+      this.finish();
+      slice.router.navigate('/settings');
    }
 
    finish() {

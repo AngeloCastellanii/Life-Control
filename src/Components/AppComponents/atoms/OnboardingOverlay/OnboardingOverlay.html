@@ -1,25 +1,50 @@
 <div class="onboarding" data-role="root" hidden>
-  <div class="onboarding__backdrop" data-role="backdrop"></div>
-  <div class="onboarding__card lc-card" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-    <div class="onboarding__dots" data-role="dots"></div>
-    <span class="onboarding__step" data-role="step-indicator"></span>
-    <h2 class="onboarding__title" id="onboarding-title" data-role="title"></h2>
-    <p class="onboarding__text" data-role="text"></p>
-    <ul class="onboarding__points" data-role="points" hidden></ul>
+  <div class="onboarding__backdrop"></div>
+  <div class="onboarding__card" role="dialog" aria-modal="true" aria-label="Presentación">
+    <header class="onboarding__top">
+      <div class="onboarding__progress" data-role="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+      <button type="button" class="onboarding__skip" data-role="skip">Omitir</button>
+    </header>
 
-    <label class="onboarding__field" data-role="name-field" hidden>
-      <span class="lc-label">¿Cómo te llamas?</span>
-      <input class="lc-input" type="text" data-role="name-input" placeholder="Tu nombre" />
-    </label>
+    <section class="onboarding__screen" data-screen="0">
+      <ol class="onboarding__day" aria-hidden="true">
+        <li><span class="onboarding__hour">8:00</span><span class="onboarding__event">Pagar el internet</span></li>
+        <li><span class="onboarding__hour">13:00</span><span class="onboarding__event">Comprar café</span></li>
+        <li><span class="onboarding__hour">21:00</span><span class="onboarding__event">Leer 20 minutos</span></li>
+      </ol>
+      <h2 class="onboarding__title">Tu día, en un solo lugar</h2>
+      <p class="onboarding__text">Tareas, dinero y hábitos juntos. Funciona sin internet y sin cuenta.</p>
+    </section>
 
-    <div class="onboarding__themes" data-role="theme-field" hidden></div>
+    <section class="onboarding__screen" data-screen="1" hidden>
+      <h2 class="onboarding__title">Hazla tuya</h2>
+      <label class="onboarding__field">
+        <span class="lc-label">¿Cómo te llamas?</span>
+        <input class="lc-input" type="text" data-role="name-input" placeholder="Tu nombre" autocomplete="given-name" />
+      </label>
+      <p class="lc-label onboarding__legend">Tema</p>
+      <div class="onboarding__themes" data-role="theme-field"></div>
+    </section>
 
-    <div class="onboarding__actions">
-      <button type="button" class="lc-btn-ghost" data-role="skip">Omitir</button>
-      <div class="onboarding__nav">
-        <button type="button" class="lc-btn-outline" data-role="back" hidden>Atrás</button>
-        <button type="button" class="onboarding__next" data-role="next">Siguiente</button>
-      </div>
-    </div>
+    <section class="onboarding__screen" data-screen="2" hidden>
+      <h2 class="onboarding__title">Qué vas a encontrar</h2>
+      <dl class="onboarding__list">
+        <div><dt>Inicio</dt><dd>Lo de hoy, primero.</dd></div>
+        <div><dt>Planificador</dt><dd>Tareas en bloques de mañana, tarde y noche.</dd></div>
+        <div><dt>Finanzas</dt><dd>El saldo de cada método y el fondo total.</dd></div>
+        <div><dt>Compras</dt><dd>Lo que marcas como comprado se anota como gasto.</dd></div>
+        <div><dt>Notas</dt><dd>Texto o listas, con avisos a una hora.</dd></div>
+        <div><dt>Hábitos</dt><dd>Tu meta de la semana y tus rachas.</dd></div>
+        <div><dt>Vision Board</dt><dd>Tus metas con fecha, en el inicio.</dd></div>
+        <div><dt>Enfoque</dt><dd>El botón flotante muestra solo lo de ahora.</dd></div>
+      </dl>
+      <p class="onboarding__text">Para usarla en varios dispositivos, crea una cuenta en Perfil.</p>
+    </section>
+
+    <footer class="onboarding__actions">
+      <button type="button" class="lc-btn-outline" data-role="back" hidden>Atrás</button>
+      <button type="button" class="onboarding__next" data-role="next">Empezar</button>
+      <button type="button" class="onboarding__account" data-role="account">Ya tengo cuenta</button>
+    </footer>
   </div>
 </div>

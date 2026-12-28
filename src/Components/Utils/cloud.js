@@ -5,6 +5,7 @@
 const URL_BASE = 'https://hlakebjcwcwcqmwvwwud.supabase.co';
 const PUBLISHABLE_KEY = 'sb_publishable_GP_JeLgKevlk3jcMBKzjGA_ay2yH2bJ';
 const SESSION_KEY = 'lc_session';
+const RECOVERY_KEY = 'lc_recovery';
 
 export function getSession() {
    try {
@@ -19,16 +20,17 @@ function saveSession(data) {
       accessToken: data.access_token,
       refreshToken: data.refresh_token,
       expiresAt: Date.now() + Number(data.expires_in || 3600) * 1000,
-      email: data.user?.email ?? emailFromToken(data.access_token)
+      email: data.user?.email ?? claim(data.access_token, 'email'),
+      userId: data.user?.id ?? claim(data.access_token, 'sub')
    };
    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
    return session;
 }
 
-export function emailFromToken(token) {
+function claim(token, name) {
    try {
       const part = String(token).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-      return JSON.parse(atob(part)).email ?? '';
+      return JSON.parse(atob(part))[name] ?? '';
    } catch {
       return '';
    }
@@ -73,38 +75,65 @@ export function consumeAuthRedirect() {
          refresh_token: params.get('refresh_token'),
          expires_in: params.get('expires_in')
       });
+      if (params.get('type') === 'recovery') {
+         localStorage.setItem(RECOVERY_KEY, '1');
+      }
    }
    window.history.replaceState(null, '', window.location.pathname + window.location.search);
 }
 
-export function sendSignInEmail(email) {
-   const back = encodeURIComponent(`${window.location.origin}/settings`);
-   return request(`/auth/v1/otp?redirect_to=${back}`, { method: 'POST', body: { email, create_user: true } });
+const backHere = () => encodeURIComponent(`${window.location.origin}/settings`);
+
+/** @returns {Promise<boolean>} true si ya quedó dentro; false si falta confirmar el correo. */
+export async function signUp(email, password) {
+   const data = await request(`/auth/v1/signup?redirect_to=${backHere()}`, { method: 'POST', body: { email, password } });
+   if (data.access_token) {
+      saveSession(data);
+      return true;
+   }
+   // Supabase responde «bien» a un correo ya registrado, pero sin identidades.
+   if (Array.isArray(data.identities) && data.identities.length === 0) {
+      throw new CloudError(422, 'user_already_exists');
+   }
+   return false;
+}
+
+export async function signIn(email, password) {
+   return saveSession(await request('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }));
+}
+
+export function sendRecovery(email) {
+   return request(`/auth/v1/recover?redirect_to=${backHere()}`, { method: 'POST', body: { email } });
 }
 
 /**
- * Acepta el código del correo o el enlace copiado. Pegar el enlace sirve en la app
- * instalada del teléfono, donde tocarlo abriría el navegador en su lugar.
+ * Enlace copiado del correo. Pegarlo sirve en la app instalada, donde tocarlo
+ * abriría el navegador en su lugar.
  */
-export function parseSignInInput(email, input) {
-   const value = String(input ?? '').trim();
-   if (/^\d{6,10}$/.test(value)) {
-      return { type: 'email', email, token: value };
-   }
+export function parseEmailLink(input) {
    try {
-      const link = new URL(value);
+      const link = new URL(String(input ?? '').trim());
       const token = link.searchParams.get('token');
-      if (token) {
-         return { type: link.searchParams.get('type') || 'magiclink', token_hash: token };
-      }
+      return token ? { type: link.searchParams.get('type') || 'recovery', token_hash: token } : null;
    } catch {
-      /* no es un enlace */
+      return null;
    }
-   return null;
 }
 
-export async function verifySignIn(payload) {
-   return saveSession(await request('/auth/v1/verify', { method: 'POST', body: payload }));
+export async function openEmailLink(payload) {
+   saveSession(await request('/auth/v1/verify', { method: 'POST', body: payload }));
+   if (payload.type === 'recovery') {
+      localStorage.setItem(RECOVERY_KEY, '1');
+   }
+}
+
+export function needsNewPassword() {
+   return Boolean(getSession()) && localStorage.getItem(RECOVERY_KEY) === '1';
+}
+
+export async function updatePassword(password) {
+   await request('/auth/v1/user', { method: 'PUT', token: await accessToken(), body: { password } });
+   localStorage.removeItem(RECOVERY_KEY);
 }
 
 async function accessToken() {
@@ -138,17 +167,33 @@ export async function signOut() {
       /* aunque falle la red, se cierra en este dispositivo */
    }
    localStorage.removeItem(SESSION_KEY);
+   localStorage.removeItem(RECOVERY_KEY);
 }
 
-export async function uploadBackup(data) {
+/** @returns {Promise<string|null>} fecha del respaldo de la cuenta, o null si no hay. */
+export async function remoteStamp() {
+   const rows = await request('/rest/v1/backups?select=updated_at', { token: await accessToken() });
+   return rows[0]?.updated_at ?? null;
+}
+
+/**
+ * Guarda el respaldo. Con `expected` solo escribe si nadie lo cambió desde entonces.
+ * @returns {Promise<string|null>} la nueva fecha, o null si otro dispositivo se adelantó.
+ */
+export async function uploadBackup(data, expected = null) {
    const token = await accessToken();
-   const [row] = await request('/rest/v1/backups?on_conflict=user_id&select=updated_at', {
-      method: 'POST',
-      token,
-      headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
-      body: { data }
-   });
-   return row.updated_at;
+   const rows = expected
+      ? await request(
+           `/rest/v1/backups?user_id=eq.${getSession().userId}&updated_at=eq.${encodeURIComponent(expected)}&select=updated_at`,
+           { method: 'PATCH', token, headers: { Prefer: 'return=representation' }, body: { data } }
+        )
+      : await request('/rest/v1/backups?on_conflict=user_id&select=updated_at', {
+           method: 'POST',
+           token,
+           headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
+           body: { data }
+        });
+   return rows[0]?.updated_at ?? null;
 }
 
 /** @returns {Promise<{data: object, updated_at: string}|null>} */

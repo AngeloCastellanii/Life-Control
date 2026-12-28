@@ -2102,9 +2102,10 @@
     color: var(--font-secondary-color);
   }
 
-  /* Onboarding */
+  /* Onboarding: pantalla completa en el móvil, tarjeta en el escritorio */
   .onboarding {
-    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    @apply fixed inset-0 flex items-stretch justify-center sm:items-center sm:p-4;
+    z-index: 1000;
   }
 
   .onboarding__backdrop {
@@ -2114,80 +2115,159 @@
   }
 
   .onboarding__card {
-    @apply relative z-10 flex w-full max-w-lg flex-col gap-4 px-6 py-7;
-    max-height: min(88vh, 40rem);
-    overflow: auto;
-  }
-
-  .onboarding__points {
-    @apply m-0 flex list-none flex-col gap-2 p-0;
-  }
-
-  .onboarding__points li {
-    @apply rounded-xl px-3 py-2.5 text-sm;
-    background: color-mix(in srgb, var(--primary-color) 4%, var(--surface-elevated, transparent));
+    @apply relative z-10 flex w-full flex-col gap-5 overflow-hidden px-6 py-5 sm:max-w-md sm:rounded-2xl;
+    padding-top: max(1.25rem, env(safe-area-inset-top));
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    background: var(--secondary-background-color);
     color: var(--font-primary-color);
+    height: 100dvh;
   }
 
-  .onboarding__step {
-    @apply w-fit text-xs font-semibold uppercase tracking-wide;
+  @media (min-width: 40rem) {
+    .onboarding__card {
+      height: min(92vh, 38rem);
+    }
+  }
+
+  .onboarding__card [hidden] {
+    display: none;
+  }
+
+  .onboarding__top {
+    @apply flex items-center justify-between gap-4;
+  }
+
+  .onboarding__progress {
+    @apply flex gap-1.5;
+  }
+
+  .onboarding__progress span {
+    @apply h-1 w-7 rounded-full;
+    background: var(--tertiary-background-color);
+  }
+
+  .onboarding__progress span.is-done {
+    background: var(--primary-color);
+  }
+
+  .onboarding__skip,
+  .onboarding__account {
+    @apply min-h-11 cursor-pointer border-0 bg-transparent px-2 text-sm font-medium;
+    color: var(--font-secondary-color);
+  }
+
+  .onboarding__account {
+    @apply w-full;
     color: var(--primary-color);
   }
 
+  .onboarding__screen {
+    @apply flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto;
+  }
+
+  /* Un día de ejemplo */
+  .onboarding__day {
+    @apply m-0 mb-auto mt-auto flex list-none flex-col gap-3 p-0;
+  }
+
+  .onboarding__day li {
+    @apply flex items-center gap-3;
+  }
+
+  .onboarding__hour {
+    @apply w-12 shrink-0 text-right text-sm tabular-nums;
+    color: var(--font-secondary-color);
+  }
+
+  .onboarding__event {
+    @apply flex-1 rounded-xl px-4 py-3.5 text-sm font-medium;
+    background: color-mix(in srgb, var(--primary-color) 11%, var(--secondary-background-color));
+    border-left: 4px solid var(--primary-color);
+  }
+
+  .onboarding__day li:nth-child(2) .onboarding__event {
+    margin-left: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .onboarding__day li {
+      animation: onboarding-in 420ms ease-out both;
+    }
+
+    .onboarding__day li:nth-child(2) {
+      animation-delay: 120ms;
+    }
+
+    .onboarding__day li:nth-child(3) {
+      animation-delay: 240ms;
+    }
+  }
+
+  @keyframes onboarding-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
   .onboarding__title {
-    @apply m-0 text-[1.75rem] font-semibold leading-[1.15];
-    font-family: Fraunces, Georgia, serif;
-    letter-spacing: -0.03em;
-    color: var(--font-primary-color);
+    @apply m-0 text-[2rem] font-semibold leading-[1.1];
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   .onboarding__text {
-    @apply m-0 text-sm leading-relaxed;
+    @apply m-0 text-[0.9375rem] leading-relaxed;
     color: var(--font-secondary-color);
   }
 
   .onboarding__field {
-    @apply mt-1 flex flex-col gap-1;
+    @apply flex flex-col gap-1.5;
+  }
+
+  .onboarding__legend {
+    @apply m-0;
+  }
+
+  .onboarding__list {
+    @apply m-0 flex flex-col;
+  }
+
+  .onboarding__list div {
+    @apply flex gap-3 py-2 text-sm;
+    border-bottom: 1px solid var(--tertiary-background-color);
+  }
+
+  .onboarding__list dt {
+    @apply w-28 shrink-0 font-semibold;
+  }
+
+  .onboarding__list dd {
+    @apply m-0;
+    color: var(--font-secondary-color);
   }
 
   .onboarding__actions {
-    @apply mt-2 flex items-center justify-between gap-3;
+    @apply flex flex-wrap items-center gap-2;
   }
 
   .onboarding__next {
-    @apply cursor-pointer rounded-xl border-0 px-5 py-2.5 text-sm font-semibold;
+    @apply min-h-12 flex-1 cursor-pointer rounded-xl border-0 px-5 text-base font-semibold;
     background: var(--primary-color);
     color: var(--primary-color-contrast);
   }
 
-  .onboarding__nav {
-    @apply flex items-center gap-2;
-  }
-
-  .onboarding__dots {
-    @apply flex flex-wrap items-center gap-1.5;
-  }
-
-  .onboarding__dot {
-    @apply h-1.5 w-1.5 rounded-full transition-all;
-    background: var(--tertiary-background-color);
-  }
-
-  .onboarding__dot--active {
-    @apply w-5;
-    background: var(--primary-color);
-  }
-
-  .onboarding__dot--done {
-    background: color-mix(in srgb, var(--primary-color) 55%, transparent);
+  .onboarding button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
   }
 
   .onboarding__themes {
-    @apply grid grid-cols-3 gap-2;
+    @apply grid grid-cols-4 gap-2;
   }
 
   .onboarding__theme {
-    @apply flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 p-3 transition-colors;
+    @apply flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border-2 p-2 transition-colors;
     border-color: var(--tertiary-background-color);
     background: var(--secondary-background-color);
   }
