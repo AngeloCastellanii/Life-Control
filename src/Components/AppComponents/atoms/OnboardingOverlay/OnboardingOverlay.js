@@ -1,5 +1,6 @@
 import { t } from '../../../Utils/i18n.js';
 import { getSession } from '../../../Utils/cloud.js';
+import { openAuth } from '../../sections/authModal.js';
 const STORAGE_KEY = 'lc_onboarded';
 
 const THEME_OPTIONS = [
@@ -44,7 +45,9 @@ export default class OnboardingOverlay extends HTMLElement {
       this.$next.addEventListener('click', () => this.advance());
       this.$back.addEventListener('click', () => this.goBack());
       this.$skip.addEventListener('click', () => this.finish());
-      this.$account.addEventListener('click', () => this.goToAccount());
+      this.$account.addEventListener('click', () => this.signIn('login'));
+      this.querySelector('[data-role="login"]').addEventListener('click', () => this.signIn('login'));
+      this.querySelector('[data-role="signup"]').addEventListener('click', () => this.signIn('signup'));
       this.$root.addEventListener('keydown', (event) => {
          if (event.key === 'Escape') {
             this.finish();
@@ -116,7 +119,9 @@ export default class OnboardingOverlay extends HTMLElement {
       }
       this.$back.hidden = first;
       this.$account.hidden = !first || Boolean(getSession());
-      this.$next.textContent = first ? t('Empezar') : last ? t('Comenzar') : t('Siguiente');
+      const signedIn = Boolean(getSession());
+      this.querySelector('[data-role="signin"]').hidden = signedIn;
+      this.$next.textContent = first ? t('Empezar') : !last ? t('Siguiente') : signedIn ? t('Comenzar') : t('Usar sin cuenta');
       // Tras pintarse: el botón principal queda a un Enter.
       requestAnimationFrame(() => this.$next.focus({ preventScroll: true }));
    }
@@ -148,9 +153,9 @@ export default class OnboardingOverlay extends HTMLElement {
       }
    }
 
-   goToAccount() {
+   signIn(mode) {
       this.finish();
-      slice.router.navigate('/settings');
+      openAuth(mode);
    }
 
    finish() {

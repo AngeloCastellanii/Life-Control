@@ -4,7 +4,7 @@
  * la persona: nunca se pisa nada sin preguntar.
  */
 import { t } from '../../Utils/i18n.js';
-import { getSession, remoteStamp, uploadBackup, downloadBackup, signOut } from '../../Utils/cloud.js';
+import { getSession, remoteStamp, uploadBackup, downloadBackup, signIn, signOut } from '../../Utils/cloud.js';
 import { exportAppData, importAppData } from './dataBackup.js';
 import { markBackupDone } from './backupReminder.js';
 
@@ -45,6 +45,14 @@ export function decide({ remote, known, dirty, linked, hasData }) {
    return dirty ? 'push' : 'none';
 }
 
+/** Al iniciar sesión manda la cuenta; si eso borra algo local, antes se pregunta. */
+export function decideSignIn({ remote, linked, hasData }) {
+   if (!remote || linked) {
+      return 'sync';
+   }
+   return hasData ? 'confirm' : 'pull';
+}
+
 async function hasLocalData() {
    for (const name of CONTENT_STORES) {
       if ((await storage.getAll(name)).length) {
@@ -55,7 +63,7 @@ async function hasLocalData() {
    return methods.some((method) => Number(method.balance) !== 0);
 }
 
-function notify(text) {
+export function notify(text) {
    document.querySelector('.lc-undo')?.remove();
    const toast = document.createElement('div');
    toast.className = 'lc-undo';
@@ -149,6 +157,27 @@ export function syncNow() {
 
 function syncQuietly() {
    syncNow().catch((error) => console.warn('No se pudo sincronizar:', error));
+}
+
+/** @returns {Promise<boolean>} false si prefirió no reemplazar lo de este dispositivo. */
+export function signInAndSync(email, password) {
+   return enqueue(async () => {
+      const session = await signIn(email, password);
+      const remote = await remoteStamp();
+      const linked = readState().userId === session.userId;
+      const action = decideSignIn({ remote, linked, hasData: await hasLocalData() });
+      if (action === 'sync') {
+         await syncOnce();
+         return true;
+      }
+      const question = t('Se mostrarán los datos de tu cuenta y se borrará lo que hay ahora en este dispositivo. ¿Continuar?');
+      if (action === 'confirm' && !window.confirm(question)) {
+         await signOut();
+         return false;
+      }
+      await pull();
+      return true;
+   });
 }
 
 /** La persona eligió qué versión conservar. */

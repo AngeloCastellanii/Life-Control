@@ -72,7 +72,7 @@ Las fechas que se guardaron antes del arreglo no se modifican.
 
 - Capa común en `styles/lifeControl.design.css`: superficies sin brillo, títulos sin icono, Dashboard compacto, acciones discretas y botones flotantes en fila.
 - Se mantiene la tipografía del sistema. Caché `life-control-v12`.
-- Idiomas es/en/it (ver README). Cuentas con correo y contraseña y sincronización automática en Supabase (proyecto Life-Control). Presentación de inicio de 3 pantallas. Pendiente: configurar URLs de retorno y SMTP propio, probar el correo real, fotos en Storage.
+- Idiomas es/en/it (ver README). Cuentas con correo y contraseña y sincronización automática en Supabase (proyecto Life-Control). Acceso en ventana propia y presentación de inicio de 6 pantallas. Pendiente: configurar URLs de retorno y SMTP propio, probar el correo real, fotos en Storage.
 - `ModalShell` no aplica la clase `app-shell--modal-open` (visto, sin corregir).
 
 ## Pendiente

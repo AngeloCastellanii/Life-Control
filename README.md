@@ -91,14 +91,15 @@ Las fechas y horas usan la zona horaria del dispositivo.
 
 ## Cuenta y sincronización
 
-Opcional, en Perfil. Usa el proyecto Supabase `Life-Control`: correo y contraseña (mínimo 8 caracteres), con recuperación por correo, y una copia completa por usuario (tabla `backups`, protegida con RLS).
+Opcional. Se entra desde el botón «Iniciar sesión» del inicio, la presentación o Perfil, en una ventana propia. Usa el proyecto Supabase `Life-Control`: correo y contraseña (mínimo 8 caracteres), con recuperación por correo, y una copia completa por usuario (tabla `backups`, protegida con RLS).
 
 - Al crear la cuenta, lo que ya había en el dispositivo se sube a ella.
+- Al iniciar sesión se muestran los datos de la cuenta; si el dispositivo tenía otros, pide confirmación antes de reemplazarlos.
 - Los cambios se guardan solos a los pocos segundos. Al abrir o volver a la app se trae lo más nuevo.
 - Si el dispositivo y la cuenta cambiaron a la vez, la app pregunta cuál conservar.
 - Cerrar sesión deja los datos en el dispositivo.
 
-En la app instalada, los enlaces del correo se abren en el navegador: para recuperar la contraseña se puede copiar el enlace y pegarlo en Perfil.
+En la app instalada, los enlaces del correo se abren en el navegador: para recuperar la contraseña se puede copiar el enlace y pegarlo en la ventana de acceso.
 
 - `src/Components/Utils/cloud.js`: llamadas a Supabase con `fetch` (URL y clave publicable).
 - `supabase/migrations/`: esquema.

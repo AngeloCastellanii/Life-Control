@@ -270,6 +270,170 @@
   display: none;
 }
 
+.lc-account-btn {
+  margin-left: auto;
+  flex: none;
+  min-height: 2.75rem;
+  cursor: pointer;
+  border: 1px solid var(--primary-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary-color);
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.lc-account-btn[hidden] {
+  display: none;
+}
+
+/* ---------- Ventana de acceso ---------- */
+
+.lc-auth {
+  margin: auto;
+  width: 100%;
+  max-width: 26rem;
+  max-height: 92dvh;
+  border: 0;
+  border-radius: 1.25rem;
+  padding: 0;
+  background: var(--secondary-background-color);
+  color: var(--font-primary-color);
+}
+
+.lc-auth::backdrop {
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(3px);
+}
+
+@media (max-width: 40rem) {
+  .lc-auth {
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+.lc-auth__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: max(1.25rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.lc-auth__body [hidden] {
+  display: none;
+}
+
+.lc-auth__top,
+.lc-auth__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lc-auth__brand {
+  font-weight: 600;
+}
+
+.lc-auth__logo {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: var(--primary-color);
+  color: var(--primary-color-contrast);
+  font-size: 0.8rem;
+}
+
+.lc-auth__title {
+  margin: 1.25rem 0 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lc-auth__lead {
+  margin: 0 0 0.5rem;
+  color: var(--font-secondary-color);
+}
+
+.lc-auth__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.lc-auth__password {
+  position: relative;
+}
+
+.lc-auth__password .lc-input {
+  width: 100%;
+  padding-right: 5rem;
+}
+
+.lc-auth__reveal {
+  position: absolute;
+  inset: 0 0 0 auto;
+  min-width: 4.5rem;
+}
+
+.lc-auth__close,
+.lc-auth__reveal,
+.lc-auth__link {
+  min-height: 2.75rem;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: var(--primary-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.lc-auth__close {
+  color: var(--font-secondary-color);
+}
+
+.lc-auth__link--end {
+  align-self: flex-end;
+  margin-top: -0.5rem;
+}
+
+.lc-auth__submit {
+  min-height: 3rem;
+  cursor: pointer;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--primary-color);
+  color: var(--primary-color-contrast);
+  font-weight: 600;
+}
+
+.lc-auth__submit:disabled {
+  opacity: 0.6;
+}
+
+.lc-auth button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.lc-auth__status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--font-secondary-color);
+}
+
+.lc-auth__status--error {
+  color: var(--danger-color);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-shell__content {
     transition: none;

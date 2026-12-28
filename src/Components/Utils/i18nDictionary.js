@@ -676,27 +676,60 @@ Indica hora de inicio y fin dentro del bloque.|Set a start and end time within t
 El horario debe estar entre {0} y {1}.|The time must be between {0} and {1}.|L'orario deve essere tra {0} e {1}.
 La hora de fin debe ser posterior al inicio.|The end time must be after the start.|La fine deve essere successiva all'inizio.
 NotFound|Not found|Non trovato
+Inicia sesión|Sign in|Accedi
+Iniciar sesión|Sign in|Accedi
+Verás los datos guardados en tu cuenta.|You'll see the data saved in your account.|Vedrai i dati salvati nel tuo account.
+Crea tu cuenta|Create your account|Crea il tuo account
+Lo que ya tienes en este dispositivo se guarda en ella.|What you already have on this device is saved to it.|Ciò che hai su questo dispositivo viene salvato lì.
+Recupera tu contraseña|Recover your password|Recupera la password
+Te enviamos un enlace a tu correo.|We'll email you a link.|Ti invieremo un link via email.
+Enviar enlace|Send link|Invia link
+Elige la que usarás a partir de ahora.|Choose the one you'll use from now on.|Scegli quella che userai d'ora in poi.
+Ver|Show|Mostra
+Ocultar|Hide|Nascondi
+¿No tienes cuenta? Créala|No account? Create one|Non hai un account? Crealo
+¿Ya tienes cuenta? Inicia sesión|Have an account? Sign in|Hai già un account? Accedi
+Volver a iniciar sesión|Back to sign in|Torna all'accesso
+Sesión iniciada.|Signed in.|Accesso effettuato.
+No se cambió nada en este dispositivo.|Nothing changed on this device.|Nulla è cambiato su questo dispositivo.
+Cuenta creada. Tus datos quedaron guardados.|Account created. Your data is saved.|Account creato. I tuoi dati sono salvati.
+Se mostrarán los datos de tu cuenta y se borrará lo que hay ahora en este dispositivo. ¿Continuar?|Your account's data will be shown and what's on this device now will be erased. Continue?|Verranno mostrati i dati del tuo account e quelli del dispositivo saranno cancellati. Continuare?
+Organiza tu día|Plan your day|Organizza la giornata
+Por la mañana|Morning|Mattina
+Por la tarde|Afternoon|Pomeriggio
+Por la noche|Evening|Sera
+Reparte las tareas en bloques. Las urgentes van primero y las que se repiten vuelven solas.|Split tasks into blocks. Urgent ones go first and repeating ones come back on their own.|Dividi le attività in blocchi. Le urgenti vanno prima e quelle ripetute tornano da sole.
+Un botón flotante muestra solo lo que toca ahora.|A floating button shows only what's due now.|Un pulsante mobile mostra solo ciò che tocca ora.
+Cuida tu dinero|Look after your money|Cura i tuoi soldi
+Efectivo|Cash|Contanti
+Banco|Bank|Banca
+Total|Total|Totale
+Cada método tiene su saldo y el total se suma solo.|Each method has its balance and the total adds up by itself.|Ogni metodo ha il suo saldo e il totale si somma da solo.
+Al marcar algo como comprado, se anota el gasto.|Marking something as bought logs the expense.|Segnando un acquisto si registra la spesa.
+Sé constante|Keep it up|Sii costante
+4 de 5 esta semana|4 of 5 this week|4 su 5 questa settimana
+Lista para el fin de semana|Weekend list|Lista per il weekend
+Viajar: faltan 90 días|Travel: 90 days left|Viaggiare: mancano 90 giorni
+Pon una meta semanal y mira tu racha.|Set a weekly goal and watch your streak.|Fissa un obiettivo settimanale e segui la serie.
+Tus metas con foto y fecha, en el inicio.|Your goals with photo and date, on the home screen.|I tuoi obiettivi con foto e data, nella home.
+Llévalo contigo|Take it with you|Portala con te
+Teléfono|Phone|Telefono
+Laptop|Laptop|Portatile
+Tus datos|Your data|I tuoi dati
+Los mismos datos|The same data|Gli stessi dati
+La cuenta es opcional. Con ella, tus datos se guardan solos y aparecen en todos tus dispositivos. Sin ella, se quedan en este.|The account is optional. With it, your data saves itself and appears on all your devices. Without it, it stays on this one.|L'account è facoltativo. Con esso i dati si salvano da soli e compaiono su tutti i dispositivi. Senza, restano su questo.
+Usar sin cuenta|Use without an account|Usa senza account
 Pagar el internet|Pay the internet bill|Pagare internet
 Comprar café|Buy coffee|Comprare il caffè
 Leer 20 minutos|Read 20 minutes|Leggere 20 minuti
 Tareas, dinero y hábitos juntos. Funciona sin internet y sin cuenta.|Tasks, money and habits together. Works offline and without an account.|Attività, soldi e abitudini insieme. Funziona offline e senza account.
 Hazla tuya|Make it yours|Rendila tua
-Qué vas a encontrar|What you'll find|Cosa troverai
-Lo de hoy, primero.|Today comes first.|Prima ciò che è di oggi.
-Tareas en bloques de mañana, tarde y noche.|Tasks in morning, afternoon and evening blocks.|Attività in blocchi di mattina, pomeriggio e sera.
-El saldo de cada método y el fondo total.|The balance of each method and the total.|Il saldo di ogni metodo e il totale.
-Lo que marcas como comprado se anota como gasto.|What you mark as bought is logged as an expense.|Ciò che segni come comprato diventa una spesa.
 Texto o listas, con avisos a una hora.|Text or lists, with timed reminders.|Testo o liste, con promemoria a orario.
-Tu meta de la semana y tus rachas.|Your weekly goal and streaks.|Il tuo obiettivo settimanale e le serie.
-Tus metas con fecha, en el inicio.|Your dated goals, on the home screen.|I tuoi obiettivi con data, nella home.
-El botón flotante muestra solo lo de ahora.|The floating button shows only what's on now.|Il pulsante mobile mostra solo ciò di adesso.
-Para usarla en varios dispositivos, crea una cuenta en Perfil.|To use it on several devices, create an account in Profile.|Per usarla su più dispositivi, crea un account nel Profilo.
 Empezar|Get started|Inizia
 Tu cuenta|Your account|Il tuo account
 Opcional. Con una cuenta, tus datos te siguen a cualquier dispositivo.|Optional. With an account, your data follows you to any device.|Facoltativo. Con un account, i tuoi dati ti seguono su ogni dispositivo.
 Contraseña|Password|Password
 Crear cuenta|Create account|Crea account
-Crear una cuenta|Create an account|Crea un account
 Ya tengo cuenta|I have an account|Ho già un account
 Olvidé mi contraseña|Forgot my password|Password dimenticata
 Enlace del correo|Link from the email|Link dell'email
@@ -729,7 +762,6 @@ Se reemplazará lo de este dispositivo con lo de tu cuenta. ¿Continuar?|This de
 Se reemplazará lo de tu cuenta con lo de este dispositivo. ¿Continuar?|Your account data will be replaced by this device's. Continue?|I dati dell'account saranno sostituiti da quelli del dispositivo. Continuare?
 Hay dos versiones de tus datos. Elige cuál conservar en Perfil.|There are two versions of your data. Choose which to keep in Profile.|Ci sono due versioni dei tuoi dati. Scegli quale tenere nel Profilo.
 Correo|Email|Email
-Entrar|Sign in|Accedi
 Cerrar sesión|Sign out|Esci
 Tu sesión caducó. Vuelve a entrar.|Your session expired. Sign in again.|La sessione è scaduta. Accedi di nuovo.
 Demasiados intentos. Espera un rato y prueba otra vez.|Too many attempts. Wait a while and try again.|Troppi tentativi. Attendi un po' e riprova.

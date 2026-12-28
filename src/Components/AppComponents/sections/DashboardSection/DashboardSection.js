@@ -2,6 +2,8 @@ import { t, tn } from '../../../Utils/i18n.js';
 import { formatDayLong, taskShowsOnCalendarDay, todayISO, taskDateRange } from '../plannerDates.js';
 import { domainForTask } from '../domainLookup.js';
 import { greetingForName } from '../profileGreeting.js';
+import { openAuth } from '../authModal.js';
+import { getSession } from '../../../Utils/cloud.js';
 import {
    DASHBOARD_TASK_FILTERS,
    getDashboardTaskFilter,
@@ -54,6 +56,11 @@ export default class DashboardSection extends HTMLElement {
    }
 
    async init() {
+      const account = this.querySelector('[data-role="account-button"]');
+      const showAccount = () => (account.hidden = Boolean(getSession()));
+      account.addEventListener('click', () => openAuth('login'));
+      window.addEventListener('lc:sync', showAccount);
+      showAccount();
       this.taskService = slice.getComponent('task-service');
       this.timeBlockService = slice.getComponent('time-block-service');
       this.exchangeRateService = slice.getComponent('exchange-rate-service');

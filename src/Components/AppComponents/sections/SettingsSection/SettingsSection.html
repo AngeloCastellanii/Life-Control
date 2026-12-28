@@ -16,36 +16,10 @@
         </div>
       </div>
 
-      <form class="settings-section__cloud" data-cloud="signed-out" novalidate>
-        <label class="settings-section__field" for="cloud-email">
-          <span class="lc-label">Correo</span>
-          <input class="lc-input" id="cloud-email" type="email" autocomplete="username" data-cloud="email" />
-        </label>
-        <label class="settings-section__field" for="cloud-password">
-          <span class="lc-label">Contraseña</span>
-          <input class="lc-input" id="cloud-password" type="password" data-cloud="password" />
-        </label>
-        <button type="submit" class="settings-section__save" data-cloud="submit">Entrar</button>
-        <div class="settings-section__cloud-links">
-          <button type="button" class="lc-btn-ghost" data-cloud="toggle">Crear una cuenta</button>
-          <button type="button" class="lc-btn-ghost" data-cloud="forgot">Olvidé mi contraseña</button>
-        </div>
-        <div class="settings-section__cloud" data-cloud="link-step" hidden>
-          <label class="settings-section__field" for="cloud-link">
-            <span class="lc-label">Enlace del correo</span>
-            <input class="lc-input" id="cloud-link" type="url" data-cloud="link" />
-          </label>
-          <button type="button" class="lc-btn-outline" data-cloud="open-link">Usar enlace</button>
-        </div>
-      </form>
-
-      <form class="settings-section__cloud" data-cloud="recovery" novalidate hidden>
-        <label class="settings-section__field" for="cloud-new-password">
-          <span class="lc-label">Contraseña nueva</span>
-          <input class="lc-input" id="cloud-new-password" type="password" autocomplete="new-password" data-cloud="new-password" />
-        </label>
-        <button type="submit" class="settings-section__save">Guardar contraseña</button>
-      </form>
+      <div class="settings-section__cloud" data-cloud="signed-out">
+        <button type="button" class="settings-section__save" data-cloud="login">Iniciar sesión</button>
+        <button type="button" class="lc-btn-outline" data-cloud="signup">Crear cuenta</button>
+      </div>
 
       <div class="settings-section__cloud" data-cloud="signed-in" hidden>
         <p class="settings-section__cloud-who" data-cloud="who"></p>

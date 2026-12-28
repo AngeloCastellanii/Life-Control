@@ -206,6 +206,14 @@ test('solo se admite el enlace completo del correo', async () => {
    assert.equal(parseEmailLink('hola'), null);
 });
 
+test('al iniciar sesión manda la cuenta y se pregunta antes de borrar', async () => {
+   const { decideSignIn } = await import('../src/Components/AppComponents/sections/accountSync.js');
+   assert.equal(decideSignIn({ remote: null, linked: false, hasData: true }), 'sync');
+   assert.equal(decideSignIn({ remote: 'r1', linked: true, hasData: true }), 'sync');
+   assert.equal(decideSignIn({ remote: 'r1', linked: false, hasData: true }), 'confirm');
+   assert.equal(decideSignIn({ remote: 'r1', linked: false, hasData: false }), 'pull');
+});
+
 test('la sincronización nunca pisa datos sin preguntar', async () => {
    const { decide } = await import('../src/Components/AppComponents/sections/accountSync.js');
    const base = { remote: 'r1', known: 'r1', dirty: false, linked: true, hasData: true };

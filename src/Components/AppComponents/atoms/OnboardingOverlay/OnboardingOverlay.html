@@ -2,7 +2,7 @@
   <div class="onboarding__backdrop"></div>
   <div class="onboarding__card" role="dialog" aria-modal="true" aria-label="Presentación">
     <header class="onboarding__top">
-      <div class="onboarding__progress" data-role="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="onboarding__progress" data-role="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <button type="button" class="onboarding__skip" data-role="skip">Omitir</button>
     </header>
 
@@ -27,18 +27,56 @@
     </section>
 
     <section class="onboarding__screen" data-screen="2" hidden>
-      <h2 class="onboarding__title">Qué vas a encontrar</h2>
+      <ol class="onboarding__day onboarding__day--wide" aria-hidden="true">
+        <li><span class="onboarding__hour">Por la mañana</span><span class="onboarding__event">Pagar el internet</span></li>
+        <li><span class="onboarding__hour">Por la tarde</span><span class="onboarding__event">Comprar café</span></li>
+        <li><span class="onboarding__hour">Por la noche</span><span class="onboarding__event">Leer 20 minutos</span></li>
+      </ol>
+      <h2 class="onboarding__title">Organiza tu día</h2>
       <dl class="onboarding__list">
-        <div><dt>Inicio</dt><dd>Lo de hoy, primero.</dd></div>
-        <div><dt>Planificador</dt><dd>Tareas en bloques de mañana, tarde y noche.</dd></div>
-        <div><dt>Finanzas</dt><dd>El saldo de cada método y el fondo total.</dd></div>
-        <div><dt>Compras</dt><dd>Lo que marcas como comprado se anota como gasto.</dd></div>
-        <div><dt>Notas</dt><dd>Texto o listas, con avisos a una hora.</dd></div>
-        <div><dt>Hábitos</dt><dd>Tu meta de la semana y tus rachas.</dd></div>
-        <div><dt>Vision Board</dt><dd>Tus metas con fecha, en el inicio.</dd></div>
-        <div><dt>Enfoque</dt><dd>El botón flotante muestra solo lo de ahora.</dd></div>
+        <div><dt>Planificador</dt><dd>Reparte las tareas en bloques. Las urgentes van primero y las que se repiten vuelven solas.</dd></div>
+        <div><dt>Enfoque</dt><dd>Un botón flotante muestra solo lo que toca ahora.</dd></div>
       </dl>
-      <p class="onboarding__text">Para usarla en varios dispositivos, crea una cuenta en Perfil.</p>
+    </section>
+
+    <section class="onboarding__screen" data-screen="3" hidden>
+      <ol class="onboarding__day onboarding__day--wide" aria-hidden="true">
+        <li><span class="onboarding__hour">Efectivo</span><span class="onboarding__event">$40</span></li>
+        <li><span class="onboarding__hour">Banco</span><span class="onboarding__event">$120</span></li>
+        <li><span class="onboarding__hour">Total</span><span class="onboarding__event">$160</span></li>
+      </ol>
+      <h2 class="onboarding__title">Cuida tu dinero</h2>
+      <dl class="onboarding__list">
+        <div><dt>Finanzas</dt><dd>Cada método tiene su saldo y el total se suma solo.</dd></div>
+        <div><dt>Compras</dt><dd>Al marcar algo como comprado, se anota el gasto.</dd></div>
+      </dl>
+    </section>
+
+    <section class="onboarding__screen" data-screen="4" hidden>
+      <ol class="onboarding__day onboarding__day--wide" aria-hidden="true">
+        <li><span class="onboarding__hour">Hábito</span><span class="onboarding__event">4 de 5 esta semana</span></li>
+        <li><span class="onboarding__hour">Nota</span><span class="onboarding__event">Lista para el fin de semana</span></li>
+        <li><span class="onboarding__hour">Meta</span><span class="onboarding__event">Viajar: faltan 90 días</span></li>
+      </ol>
+      <h2 class="onboarding__title">Sé constante</h2>
+      <dl class="onboarding__list">
+        <div><dt>Hábitos</dt><dd>Pon una meta semanal y mira tu racha.</dd></div>
+        <div><dt>Notas</dt><dd>Texto o listas, con avisos a una hora.</dd></div>
+        <div><dt>Vision Board</dt><dd>Tus metas con foto y fecha, en el inicio.</dd></div>
+      </dl>
+    </section>
+
+    <section class="onboarding__screen" data-screen="5" hidden>
+      <ol class="onboarding__day onboarding__day--wide" aria-hidden="true">
+        <li><span class="onboarding__hour">Teléfono</span><span class="onboarding__event">Tus datos</span></li>
+        <li><span class="onboarding__hour">Laptop</span><span class="onboarding__event">Los mismos datos</span></li>
+      </ol>
+      <h2 class="onboarding__title">Llévalo contigo</h2>
+      <p class="onboarding__text">La cuenta es opcional. Con ella, tus datos se guardan solos y aparecen en todos tus dispositivos. Sin ella, se quedan en este.</p>
+      <div class="onboarding__signin" data-role="signin">
+        <button type="button" class="lc-btn-outline" data-role="signup">Crear cuenta</button>
+        <button type="button" class="lc-btn-outline" data-role="login">Iniciar sesión</button>
+      </div>
     </section>
 
     <footer class="onboarding__actions">

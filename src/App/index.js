@@ -1,6 +1,7 @@
 import { installFetchCacheBust } from './fetchCacheBust.js';
 import { consumeAuthRedirect } from '../Components/Utils/cloud.js';
 import { startSync } from '../Components/AppComponents/sections/accountSync.js';
+import { initAuth } from '../Components/AppComponents/sections/authModal.js';
 
 installFetchCacheBust();
 // Antes de que el router toque la URL: recoge la sesión del enlace del correo.
@@ -112,6 +113,7 @@ try {
 
 // Con sesión iniciada, los datos se guardan y se traen solos.
 startSync(slice.getComponent('storage-service'));
+initAuth();
 
 // Los avisos esperan al Service Worker y al sistema: corren aparte para no
 // retrasar ni bloquear las vistas.

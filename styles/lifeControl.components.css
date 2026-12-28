@@ -2210,6 +2210,18 @@
     }
   }
 
+  .onboarding__day--wide .onboarding__hour {
+    @apply w-24;
+  }
+
+  .onboarding__signin {
+    @apply flex flex-col gap-2;
+  }
+
+  .onboarding__signin button {
+    @apply min-h-11;
+  }
+
   .onboarding__title {
     @apply m-0 text-[2rem] font-semibold leading-[1.1];
     letter-spacing: -0.02em;
@@ -2239,7 +2251,7 @@
   }
 
   .onboarding__list dt {
-    @apply w-28 shrink-0 font-semibold;
+    @apply w-24 shrink-0 font-semibold;
   }
 
   .onboarding__list dd {
