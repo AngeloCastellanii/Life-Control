@@ -676,14 +676,21 @@ Indica hora de inicio y fin dentro del bloque.|Set a start and end time within t
 El horario debe estar entre {0} y {1}.|The time must be between {0} and {1}.|L'orario deve essere tra {0} e {1}.
 La hora de fin debe ser posterior al inicio.|The end time must be after the start.|La fine deve essere successiva all'inizio.
 NotFound|Not found|Non trovato
+Te enviamos un correo para cambiarla.|We'll email you so you can change it.|Ti inviamo un'email per cambiarla.
+Enviar correo|Send email|Invia email
+Revisa tu correo|Check your email|Controlla l'email
+Si trae un código, escríbelo aquí. Si trae un enlace, tócalo una sola vez y crea la contraseña en la página que se abre.|If it has a code, type it here. If it has a link, tap it just once and create the password on the page that opens.|Se contiene un codice, scrivilo qui. Se contiene un link, toccalo una sola volta e crea la password nella pagina che si apre.
+Código del correo|Code from the email|Codice dell'email
+Escribe el código numérico del correo.|Type the numeric code from the email.|Scrivi il codice numerico dell'email.
+El código es incorrecto o caducó. Pide otro.|The code is wrong or expired. Request a new one.|Il codice è errato o scaduto. Richiedine un altro.
+Correo o contraseña incorrectos. Si nunca creaste una contraseña, usa «Olvidé mi contraseña».|Wrong email or password. If you never created a password, use “Forgot my password”.|Email o password errati. Se non hai mai creato una password, usa «Password dimenticata».
+Se alcanzó el límite de correos. Espera una hora y pide otro.|Email limit reached. Wait an hour and request another.|Limite di email raggiunto. Attendi un'ora e richiedine un'altra.
 Inicia sesión|Sign in|Accedi
 Iniciar sesión|Sign in|Accedi
 Verás los datos guardados en tu cuenta.|You'll see the data saved in your account.|Vedrai i dati salvati nel tuo account.
 Crea tu cuenta|Create your account|Crea il tuo account
 Lo que ya tienes en este dispositivo se guarda en ella.|What you already have on this device is saved to it.|Ciò che hai su questo dispositivo viene salvato lì.
 Recupera tu contraseña|Recover your password|Recupera la password
-Te enviamos un enlace a tu correo.|We'll email you a link.|Ti invieremo un link via email.
-Enviar enlace|Send link|Invia link
 Elige la que usarás a partir de ahora.|Choose the one you'll use from now on.|Scegli quella che userai d'ora in poi.
 Ver|Show|Mostra
 Ocultar|Hide|Nascondi
@@ -732,29 +739,23 @@ Contraseña|Password|Password
 Crear cuenta|Create account|Crea account
 Ya tengo cuenta|I have an account|Ho già un account
 Olvidé mi contraseña|Forgot my password|Password dimenticata
-Enlace del correo|Link from the email|Link dell'email
-Usar enlace|Use link|Usa il link
 Contraseña nueva|New password|Nuova password
 Guardar contraseña|Save password|Salva password
 Este dispositivo y tu cuenta tienen datos distintos. Elige cuál conservar.|This device and your account have different data. Choose which to keep.|Questo dispositivo e il tuo account hanno dati diversi. Scegli quali tenere.
 Usar lo de mi cuenta|Use my account data|Usa i dati dell'account
 Usar lo de este dispositivo|Use this device's data|Usa i dati del dispositivo
 Sincronizar ahora|Sync now|Sincronizza ora
-Correo o contraseña incorrectos.|Wrong email or password.|Email o password errati.
 Confirma tu correo con el enlace que te enviamos y luego entra.|Confirm your email with the link we sent, then sign in.|Conferma l'email con il link inviato, poi accedi.
 Ese correo ya tiene cuenta. Entra o recupera la contraseña.|That email already has an account. Sign in or recover the password.|Questa email ha già un account. Accedi o recupera la password.
 La contraseña es muy débil. Usa una más larga.|The password is too weak. Use a longer one.|La password è troppo debole. Usane una più lunga.
 Usa una contraseña distinta a la anterior.|Use a password different from the previous one.|Usa una password diversa dalla precedente.
 El servicio de correo todavía no puede enviar a esta dirección.|The email service can't send to this address yet.|Il servizio email non può ancora inviare a questo indirizzo.
-El enlace caducó o ya se usó. Pide otro.|The link expired or was already used. Request a new one.|Il link è scaduto o già usato. Richiedine un altro.
 La contraseña necesita al menos {0} caracteres.|The password needs at least {0} characters.|La password richiede almeno {0} caratteri.
 Hay cambios por guardar.|There are unsaved changes.|Ci sono modifiche da salvare.
 Guardado en tu cuenta: {0}|Saved to your account: {0}|Salvato nel tuo account: {0}
 Creando cuenta…|Creating account…|Creazione account…
 Entrando…|Signing in…|Accesso…
 Cuenta creada. Confírmala con el enlace de tu correo y luego entra.|Account created. Confirm it with the link in your email, then sign in.|Account creato. Confermalo con il link nell'email, poi accedi.
-Te enviamos un enlace. Ábrelo, o cópialo y pégalo aquí.|We sent you a link. Open it, or copy and paste it here.|Ti abbiamo inviato un link. Aprilo, o copialo e incollalo qui.
-Pega el enlace completo del correo.|Paste the full link from the email.|Incolla il link completo dell'email.
 Guardando…|Saving…|Salvataggio…
 Contraseña actualizada.|Password updated.|Password aggiornata.
 Sincronizando…|Syncing…|Sincronizzazione…

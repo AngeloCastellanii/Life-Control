@@ -1,5 +1,5 @@
 // Life Control — Service Worker (offline PWA + notificaciones)
-const CACHE = 'life-control-v16';
+const CACHE = 'life-control-v17';
 const PLAN_CACHE = 'life-control-plan-v1';
 const APP_SHELL = '/App/index.html';
 const PLAN_URL = '/__lc-reminder-plan';

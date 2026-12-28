@@ -200,12 +200,6 @@ test('si compartir el respaldo falla, se descarga', async () => {
    await assert.rejects(downloadJsonBackup({ stores: {} }), { name: 'AbortError' });
 });
 
-test('solo se admite el enlace completo del correo', async () => {
-   const { parseEmailLink } = await import('../src/Components/Utils/cloud.js');
-   assert.deepEqual(parseEmailLink('https://x.supabase.co/auth/v1/verify?token=abc&type=recovery'), { type: 'recovery', token_hash: 'abc' });
-   assert.equal(parseEmailLink('hola'), null);
-});
-
 test('al iniciar sesión manda la cuenta y se pregunta antes de borrar', async () => {
    const { decideSignIn } = await import('../src/Components/AppComponents/sections/accountSync.js');
    assert.equal(decideSignIn({ remote: null, linked: false, hasData: true }), 'sync');

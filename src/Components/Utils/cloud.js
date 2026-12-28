@@ -106,25 +106,10 @@ export function sendRecovery(email) {
    return request(`/auth/v1/recover?redirect_to=${backHere()}`, { method: 'POST', body: { email } });
 }
 
-/**
- * Enlace copiado del correo. Pegarlo sirve en la app instalada, donde tocarlo
- * abriría el navegador en su lugar.
- */
-export function parseEmailLink(input) {
-   try {
-      const link = new URL(String(input ?? '').trim());
-      const token = link.searchParams.get('token');
-      return token ? { type: link.searchParams.get('type') || 'recovery', token_hash: token } : null;
-   } catch {
-      return null;
-   }
-}
-
-export async function openEmailLink(payload) {
-   saveSession(await request('/auth/v1/verify', { method: 'POST', body: payload }));
-   if (payload.type === 'recovery') {
-      localStorage.setItem(RECOVERY_KEY, '1');
-   }
+/** El código numérico del correo de recuperación. Sirve una sola vez. */
+export async function verifyRecoveryCode(email, code) {
+   saveSession(await request('/auth/v1/verify', { method: 'POST', body: { type: 'recovery', email, token: code } }));
+   localStorage.setItem(RECOVERY_KEY, '1');
 }
 
 export function needsNewPassword() {

@@ -99,7 +99,7 @@ Opcional. Se entra desde el botón «Iniciar sesión» del inicio, la presentaci
 - Si el dispositivo y la cuenta cambiaron a la vez, la app pregunta cuál conservar.
 - Cerrar sesión deja los datos en el dispositivo.
 
-En la app instalada, los enlaces del correo se abren en el navegador: para recuperar la contraseña se puede copiar el enlace y pegarlo en la ventana de acceso.
+Recuperar la contraseña: la ventana de acceso acepta el código numérico del correo; si el correo trae un enlace, se toca una sola vez y se crea la contraseña en la página que se abre. Para que el correo traiga el código hace falta un SMTP propio en Supabase y añadir `{{ .Token }}` a la plantilla «Reset password».
 
 - `src/Components/Utils/cloud.js`: llamadas a Supabase con `fetch` (URL y clave publicable).
 - `supabase/migrations/`: esquema.
